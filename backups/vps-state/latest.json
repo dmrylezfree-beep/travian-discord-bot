@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-28T17:13:03.519277+00:00",
+  "created_at": "2026-11-28T18:13:07.278254+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -409,8 +409,8 @@
             "coordinates": "43 47",
             "arena": 9,
             "troops": {
-              "phalanx": 10500,
-              "druidrider": 5300,
+              "phalanx": 10900,
+              "druidrider": 5500,
               "haeduan": 100
             },
             "hero": {
@@ -421,7 +421,7 @@
             "coordinates": "47 45",
             "arena": 9,
             "troops": {
-              "haeduan": 965,
+              "haeduan": 1050,
               "phalanx": 0,
               "druidrider": 0
             },
@@ -1118,6 +1118,10 @@
         "defence_send_account": {
           "request_id": 52,
           "owner_id": 1445386224
+        },
+        "last_request_confirmation": {
+          "submission_key": "telegram:-1002493230303:108683:1704827799",
+          "request_id": 104
         }
       },
       "9243659840": {
@@ -5285,7 +5289,7 @@
         "attack_time": "2026-11-28 23:51:12",
         "attack_time_display": "28.11.2026 23:51:12",
         "required_def": 35000,
-        "status": "active",
+        "status": "closed",
         "created_at": "2026-11-28 16:54:30",
         "optimal_plan_updated_at": "2026-11-28 16:59:35",
         "contributions": [
@@ -5305,12 +5309,70 @@
             "def_points": 21000,
             "plan": [],
             "created_at": "2026-11-28 16:59:34"
+          },
+          {
+            "platform": "discord",
+            "user_id": "267444682638884864",
+            "player_name": "Craft",
+            "def_points": 4000,
+            "plan": [],
+            "created_at": "2026-11-28 17:17:09"
           }
         ],
-        "collected_def": 31000,
-        "optimal_plan_message_id": 108665,
-        "optimal_plan_chat_id": -1002493230303,
-        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #103</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=104&amp;y=137\">104 137</a> — <b>Kenny</b>\n⚔️ Атака: <b>28.11.2026 23:51:12</b>\n🛡 Осталось закрыть: <b>4000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>96 67</b> — Баунт\n🚶 <b>4000</b> Фаланги\n📏 70.5 поля · отправить до <b>19:29:40</b>\n\n📊 План: <b>4000 / 4000</b>\n🚶 Пехота: <b>4000</b> · 🐎 Конница: <b>0</b>\n✅ Заявка теоретически закрывается только пехотой.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+        "collected_def": 35000,
+        "closed_at": "2026-11-28 17:17:09"
+      },
+      {
+        "id": 104,
+        "submission_key": "telegram:-1002493230303:108683:1704827799",
+        "requester_id": 1704827799,
+        "requester_username": "Evgmat0",
+        "requester_first_name": "НАТЕ111",
+        "target_x": 155,
+        "target_y": 136,
+        "target_player": "Stellar",
+        "attack_time": "2026-11-28 22:24:24",
+        "attack_time_display": "28.11.2026 22:24:24",
+        "required_def": 20000,
+        "status": "closed",
+        "created_at": "2026-11-28 17:48:24",
+        "optimal_plan_updated_at": "2026-11-28 17:53:03",
+        "contributions": [
+          {
+            "telegram_id": 916527950,
+            "username": "",
+            "first_name": "CrazyDaizy",
+            "def_points": 10000,
+            "plan": [
+              {
+                "village_idx": 0,
+                "village": "43 47",
+                "def_points": 10000,
+                "speed_mode": "h0b0m30",
+                "gear_label": "🦸 Герой · 🗺 +30%",
+                "deadline_at": "2026-11-28 18:24:35",
+                "deadline": "18:24:35",
+                "reminder_at": "2026-11-28 18:19:35",
+                "reminder_at_ms": 1795889975576,
+                "deadline_at_ms": 1795890275576,
+                "reminder_time": "18:19:35",
+                "reminder_sent": false
+              }
+            ],
+            "created_at": "2026-11-28 17:53:02"
+          },
+          {
+            "telegram_id": 500556389,
+            "username": "svetlanak2603",
+            "first_name": "Agasha",
+            "def_points": 15000,
+            "timing_mode": "none",
+            "plan": [],
+            "created_at": "2026-11-28 18:01:54"
+          }
+        ],
+        "collected_def": 25000,
+        "closed_at": "2026-11-28 18:01:55"
       }
     ],
     "data/defence/state.json": {
@@ -9388,6 +9450,7 @@
             "offset": -3,
             "reminder_minute_sent_for": "2026-11-28T16:46:17+00:00",
             "reminder_sent_for": "2026-11-28T16:46:17+00:00",
+            "sent_at": "2026-11-28T18:01:39+00:00",
             "speed": 3,
             "target_key": "35|60",
             "wave_plan": [
@@ -9743,6 +9806,8 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-28T17:42:32+00:00",
+            "reminder_sent_for": "2026-11-28T17:42:32+00:00",
             "speed": 3,
             "target_key": "22|146",
             "wave_plan": [
@@ -9765,6 +9830,9 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-28T17:58:45+00:00",
+            "reminder_sent_for": "2026-11-28T17:58:45+00:00",
+            "sent_at": "2026-11-28T17:59:21+00:00",
             "speed": 3,
             "target_key": "26|143",
             "wave_plan": [
@@ -9985,6 +10053,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:47:24+00:00",
+            "reminder_sent_for": "2026-11-28T17:47:24+00:00",
+            "sent_at": "2026-11-28T17:47:48+00:00",
             "speed": 3,
             "target_key": "137|142",
             "wave_plan": [
@@ -10013,6 +10084,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:42:24+00:00",
+            "reminder_sent_for": "2026-11-28T17:42:24+00:00",
+            "sent_at": "2026-11-28T17:42:45+00:00",
             "speed": 3,
             "target_key": "137|143",
             "wave_plan": [
@@ -10035,6 +10109,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T18:03:59+00:00",
+            "reminder_sent_for": "2026-11-28T18:03:59+00:00",
+            "sent_at": "2026-11-28T18:04:23+00:00",
             "speed": 3,
             "target_key": "183|95",
             "wave_plan": [
@@ -10063,6 +10140,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:41:13+00:00",
+            "reminder_sent_for": "2026-11-28T17:41:13+00:00",
+            "sent_at": "2026-11-28T17:41:39+00:00",
             "speed": 3,
             "target_key": "186|98",
             "wave_plan": [
@@ -10147,6 +10227,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:58:14+00:00",
+            "reminder_sent_for": "2026-11-28T17:58:14+00:00",
+            "sent_at": "2026-11-28T17:58:34+00:00",
             "speed": 3,
             "target_key": "190|83",
             "wave_plan": [
@@ -10169,6 +10252,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:49:26+00:00",
+            "reminder_sent_for": "2026-11-28T17:49:26+00:00",
+            "sent_at": "2026-11-28T17:49:52+00:00",
             "speed": 3,
             "target_key": "190|87",
             "wave_plan": [
@@ -10191,6 +10277,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:25:15+00:00",
+            "reminder_sent_for": "2026-11-28T17:25:15+00:00",
+            "sent_at": "2026-11-28T17:25:39+00:00",
             "speed": 3,
             "target_key": "196|84",
             "wave_plan": [
@@ -11045,6 +11134,8 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-28T17:37:52+00:00",
+            "reminder_sent_for": "2026-11-28T17:37:52+00:00",
             "speed": 3,
             "target_key": "183|95",
             "wave_plan": [
@@ -11102,6 +11193,8 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-28T17:18:24+00:00",
+            "reminder_sent_for": "2026-11-28T17:18:24+00:00",
             "speed": 3,
             "target_key": "186|98",
             "wave_plan": [
@@ -11184,6 +11277,8 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-28T17:23:14+00:00",
+            "reminder_sent_for": "2026-11-28T17:23:14+00:00",
             "speed": 3,
             "target_key": "190|83",
             "wave_plan": [
@@ -11206,6 +11301,7 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-28T17:17:46+00:00",
             "reminder_sent_for": "2026-11-28T17:17:46+00:00",
             "speed": 3,
             "target_key": "190|87",
@@ -12482,6 +12578,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-28T17:31:41+00:00",
+            "reminder_sent_for": "2026-11-28T17:31:41+00:00",
+            "sent_at": "2026-11-28T17:32:02+00:00",
             "speed": 3,
             "target_key": "22|146",
             "wave_plan": [
@@ -12504,6 +12603,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-28T17:49:09+00:00",
+            "reminder_sent_for": "2026-11-28T17:49:09+00:00",
+            "sent_at": "2026-11-28T17:49:32+00:00",
             "speed": 3,
             "target_key": "26|143",
             "wave_plan": [
@@ -13020,6 +13122,7 @@
             "offer_id": "545074834",
             "offer_player": "OneWayTicket",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T17:15:54+00:00",
             "reminder_sent_for": "2026-11-28T17:15:54+00:00",
             "speed": 3,
             "target_key": "26|143",
@@ -13467,6 +13570,7 @@
             "offset": 0,
             "reminder_minute_sent_for": "2026-11-28T17:13:03+00:00",
             "reminder_sent_for": "2026-11-28T17:13:03+00:00",
+            "sent_at": "2026-11-28T17:13:25+00:00",
             "speed": 3,
             "target_key": "183|95",
             "wave_plan": [
@@ -13974,6 +14078,7 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-28T17:15:32+00:00",
             "reminder_sent_for": "2026-11-28T17:15:32+00:00",
             "speed": 3,
             "target_key": "183|95",
@@ -14858,7 +14963,7 @@
       "-16|38": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:27:20+03:00",
         "map_missing": false,
@@ -14877,7 +14982,7 @@
       "-1|-47": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:28:29+03:00",
         "map_missing": false,
@@ -14896,7 +15001,7 @@
       "-25|66": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:26:44+03:00",
         "map_missing": false,
@@ -14915,7 +15020,7 @@
       "-5|71": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:29:58+03:00",
         "map_missing": false,
@@ -14934,7 +15039,7 @@
       "107|194": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T12:55:10+00:00",
         "map_missing": false,
@@ -14953,7 +15058,7 @@
       "10|-25": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:03:51+03:00",
         "map_missing": false,
@@ -14972,7 +15077,7 @@
       "10|-35": {
         "alliance": "",
         "alliance_id": 0,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:16:32+03:00",
         "map_missing": false,
@@ -14991,7 +15096,7 @@
       "11|36": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:03:33+00:00",
         "map_missing": false,
@@ -15010,7 +15115,7 @@
       "137|142": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:55:21+00:00",
         "map_missing": false,
@@ -15029,7 +15134,7 @@
       "137|143": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T12:56:11+00:00",
         "map_missing": false,
@@ -15048,7 +15153,7 @@
       "13|-19": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:02:40+03:00",
         "map_missing": false,
@@ -15067,7 +15172,7 @@
       "15|-33": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:09:05+03:00",
         "map_missing": false,
@@ -15086,7 +15191,7 @@
       "17|-25": {
         "alliance": "RK2",
         "alliance_id": 44,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:05:57+03:00",
         "map_missing": false,
@@ -15105,7 +15210,7 @@
       "17|-30": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:07:57+03:00",
         "map_missing": false,
@@ -15124,7 +15229,7 @@
       "183|95": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:57:22+00:00",
         "map_missing": false,
@@ -15143,7 +15248,7 @@
       "186|98": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:59:29+00:00",
         "map_missing": false,
@@ -15162,7 +15267,7 @@
       "189|178": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:58:37+00:00",
         "map_missing": false,
@@ -15181,7 +15286,7 @@
       "18|-34": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:09:50+03:00",
         "map_missing": false,
@@ -15200,7 +15305,7 @@
       "190|178": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:00:43+00:00",
         "map_missing": false,
@@ -15219,7 +15324,7 @@
       "190|83": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:56:46+00:00",
         "map_missing": false,
@@ -15238,7 +15343,7 @@
       "190|87": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:57:45+00:00",
         "map_missing": false,
@@ -15257,7 +15362,7 @@
       "196|84": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:02:17+00:00",
         "map_missing": false,
@@ -15276,7 +15381,7 @@
       "19|-32": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:11:57+03:00",
         "map_missing": false,
@@ -15295,7 +15400,7 @@
       "21|60": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:08:45+00:00",
         "map_missing": false,
@@ -15314,7 +15419,7 @@
       "22|146": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:22+00:00",
         "map_missing": false,
@@ -15333,7 +15438,7 @@
       "24|-29": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:12:53+03:00",
         "map_missing": false,
@@ -15352,7 +15457,7 @@
       "25|-28": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:15:43+03:00",
         "map_missing": false,
@@ -15371,7 +15476,7 @@
       "26|-27": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:14:44+03:00",
         "map_missing": false,
@@ -15390,7 +15495,7 @@
       "26|143": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:02+00:00",
         "map_missing": false,
@@ -15409,7 +15514,7 @@
       "30|-20": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:17:43+03:00",
         "map_missing": false,
@@ -15428,7 +15533,7 @@
       "30|57": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:04:49+00:00",
         "map_missing": false,
@@ -15447,7 +15552,7 @@
       "31|60": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:07:09+00:00",
         "map_missing": false,
@@ -15466,7 +15571,7 @@
       "32|-22": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:18:52+03:00",
         "map_missing": false,
@@ -15485,7 +15590,7 @@
       "32|56": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:07:45+00:00",
         "map_missing": false,
@@ -15504,7 +15609,7 @@
       "35|60": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-27T13:04:05+00:00",
         "map_missing": false,
@@ -15523,7 +15628,7 @@
       "75|72": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T09:00:39+00:00",
         "map_missing": false,
@@ -15542,7 +15647,7 @@
       "76|66": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-24T09:00:05+00:00",
         "map_missing": false,
@@ -15561,7 +15666,7 @@
       "9|-33": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-27.sql",
+        "alliance_snapshot": "map_2026-11-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:07:24+03:00",
         "map_missing": false,
@@ -33327,5 +33432,5 @@
       ]
     }
   },
-  "queue_sqlite_base64": "U1FMaXRlIGZvcm1hdCAzABAAAgIAQCAgAAAAAQAAAAQAAAAAAAAAAAAAAAEAAAAEAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAC52iQ0P+AADDrYADv4Pzw62AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEYDBhcdFQFpaW5kZXhqb2JzX2R1ZWpvYnMEQ1JFQVRFIElOREVYIGpvYnNfZHVlIE9OIGpvYnMoZHVlLGxlYXNlX3VudGlsKYFOAQcXFRUBgn90YWJsZWpvYnNqb2JzAkNSRUFURSBUQUJMRSBqb2JzICgKICAgICAgaWQgVEVYVCBQUklNQVJZIEtFWSwgYm9keSBURVhUIE5PVCBOVUxMLCBkdWUgSU5URUdFUiBOT1QgTlVMTCwKICAgICAgdHJpZXMgSU5URUdFUiBOT1QgTlVMTCBERUZBVUxUIDAsIG93bmVyIFRFWFQsIGxlYXNlX3VudGlsIElOVEVHRVIgTk9UIE5VTEwgREVGQVVMVCAwCiAgICApJwIGFzsVAQBpbmRleHNxbGl0ZV9hdXRvaW5kZXhfam9ic18xam9icwMAAAAIAAAAAA0AAAACDqwAD1YOrA43DGUOOQ5jC/MMaA26AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIQYAghVhwUFCFUFMTk3NTAwNTMtNTNjNi00YzNlLWJkMDctMDQzZTVjZDFhNjRjeyJwbGF0Zm9ybSI6ImRpc2NvcmQiLCJkaXNjb3JkX2lkIjoiNDQ1NDQ3MTcwMzODg2IICFWGGQUIVQUxMTMwYTM0NS1lZTllLTQyNjMtYTYyOS0xYmIzNzA1ODA0YjB7InJlcXVlc3RfaWQiOjU0LCJ0ZWxlZ3JhbV9pZCI6NTAwNTU2Mzg5LCJwcml2YXRlX2NoYXRfaWQiOjUwMDU1NjM4OSwidmlsbGFnZSI6IjUwIDEzIiwiZGVmX3BvaW50cyI6NDEwMCwic3BlZWRfbW9kZSI6ImgxNWIwbTAiLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMDEgMTk6MTY6MTQiLCJyZW1pbmRlcl9hdF9tcyI6MTc5MzU2MDU3NDcwNCwiZGVhZGxpbmVfYXRfbXMiOjE3OTM1NjA4NzQ3MDQsImRlYWRsaW5lX2F0IjoiMjAyNi0xMS0wMSAxOToyMToxNCIsImRlYWRsaW5lIjoiMTk6MjE6MTQiLCJ0YXJnZXRfeCI6NywidGFyZ2V0X3kiOjcsImF0dGFja190aW1lIjqEHAcIVYcNBQhVBWQxMDQzZGQ5LTNiYTAtNDQwZC1hMGMwLThiZWNkZjZmMDlhNnsicGxhdGZvcm0iOiJkaXNjb3JkIiwiZGlzY29yZF9pZCI6IjI2NzQ0NDY4MjYzODg4NDg2NCIsImxhbmd1YWdlIjoiZW4iLCJyZXF1ZXN0X2lkIjo4NywidGFyZ2V0X3giOjE5MSwidGFyZ2V0X3kiOjUxLCJhdHRhY2tfdGltZSI6IjIwMjYtMTEtMDkgMDg6NTc6MDAiLCJhdHRhY2tfdGltZV9kaXNwbGF5IjoiMDkuMTEuMjAyNiAwODo1NzowMCIsInZpbGxhZ2UiOiIxMTAgNSIsImRlZl9wb2ludHMiOjM2MDAsInNwZWVkX21vZGUiOiJub3JtYWwiLCJnZWFyX2xhYmVsIjoi4pqhIE5vIGhlcm8iLCJkZWFkbGluZSI6IjA2OjEwOjMzIiwiZGVhZGxpbmVfYXQiOiIyMDI2LTExLTA5IDA2OjEwOjMzIiwicmVtaW5kZXJfYXQiOiIyMDI2LTExLTA5IDA2OjA1OjMzIiwicmVtaW5kZXJfYXRfbXMiOjE3OTQyMDQzMzM3MTguODAwMywiZGVhZGxpbmVfYXRfbXMiOjE3OTQyMDQ2MzM3MTguODAwM30Bob7peleDcwYIVYY7BQhVBTIyZWRlM2NjLTA3ZDMtNGU2Zi05YjY5LWVjNTUxYjdmZDE2OXsicmVxdWVzdF9pZCI6ODgsImxhbmd1YWdlIjoicnUiLCJ0ZWxlZ3JhbV9pZCI6OTE2NTI3OTUwLCJwcml2YXRlX2NoYXRfaWQiOjkxNjUyNzk1MCwidmlsbGFnZSI6IjQzIDQ3IiwiZGVmX3BvaW50cyI6NDUwMCwic3BlZWRfbW9kZSI6Im5vcm1hbCIsInJlbWluZGVyX2F0IjoiMjAyNi0xMS0wOSAwNzoxMToyNCIsInJlbWluZGVyX2F0X21zIjoxNzk0MjA4Mjg0NTIxLCJkZWFkbGluZV9hdF9tcyI6MTc5NDIwODU4NDUyMSwiZGWBUAMIVYF1BQhVBTZlNmNiMGE0LWMxOWQtNDc1Ni1hNDc4LTE2ZDQxODk5MDIwZnsia2luZCI6ImRpc2NvcmRfcmVxdWVzdF9leHBpcnkiLCJyZXF1ZXN0X2lkIjo4NiwicmVtaW5kZXJfYXQiOiIyMDI2LTExLTA5IDA3OjU3OjAwIiwicwQHVT0FCFUFNzQ3Y2Q5MzQtMjE5My00OGQ4LTgxNWQtN2QwODJlZDJlNDZleyJ0eXBlIjoidGVsZWdyYW1fc3luYyJ9AaHX3IYcg3sDg3YDCFWGQQUIVQU2ZGIxOGMyYS1lN2Y5LTRlM2UtOThmMi1lOWEyNjNhZTE2ZjF7InJlcXVlc3RfaWQiOjEwMSwibGFuZ3VhZ2UiOiJydSIsInRlbGVncmFtX2lkIjpzAwdVPQUIVQU5ZjZmMDIxYi0xYjA4LTQ1YWItOWRlZC04ZjY4YTVlYWVjYjF7InR5cGUiOiJ0ZWxlZ3JhbV9zeW5jIn0BoiL02PSDdgIIVYZBBQhVBWY4YmRjMzU3LWY3YWItNGRjNi04ZWZhLWMxMjNmMjM0MGZlYXsicmVxdWVzdF9pZCI6MTAyLCJsYW5ndWFnZSI6InJ1IiwidGVsZWdyYW1faWQiOjkxNjUyNzk1MCwicHJpdmF0ZV9jaGF0X2lkIjo5MTY1Mjc5NTAsInZpbGxhZ2UiOiI0MyA0NyIsImRlZl9wb2ludHMiOjUwMDAsInNwZWVkX21vZGUiOiJub3JtYWwiLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMjggMXMDB1U9BQhVBWNmNGU0ZGI4LTdiMWMtNGYyOS05M2VkLTJkZjJjMDgwZjVlZXsidHlwZSI6InRlbGVncmFtX3N5bmMifQGiIxtCiDQzMjAxOGFhLTU1ODktNGY5Yi04N2NlLWZiNTFlMDc2MDYxMAGiIx0YboEnAghVgXcFCAAIYmJkYzNkNjYtNDg0Mi00NjU0LTlkNDYtNzQ3YmJkMDY0NzVjeyJraW5kIjoiZGlzY29yZF9yZXF1ZXN0X2V4cGlyeSIsInJlcXVlc3RfaWQiOjEwMywicmVtaW5kZXJfYXQiOiIyMDI2LTExLTI4IDIzOjUxOjEyIiwicmVtaW5kZXJfYXRfbXMiOjE3OTU5MDk4NzIwMDB9AaIkkemggScBCFWBdwUIAAg2NDg1ZTgzZS1hZjk1LTQzYzItOWNhMS1lYmY3MDc0NDVjOTB7ImtpbmQiOiJkaXNjb3JkX3JlcXVlc3RfZXhwaXJ5IiwicmVxdWVzdF9pZCI6MTAyLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMjggMjM6NTE6MTIiLCJyZW1pbmRlcl9hdF9tcyI6MTc5NTkwOTg3MjAwMH0BoiSR7EcKAAAAAg+vAA/YD68Phg+GD68Prw+vDrkP2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDVQE3YzI2YzYxMi00NGM4LTQyYjAtYmYxNS03NTJjNTUxNmQ0YjcLKANVATU1OWM4MjQ2LWYwYTMtNGJmYi1iNjQwLWJiNWM3MWIzYWYwMwgoA1UBNjA0OTRkOTctODU3Yi00M2I1LWIyOWYtMmY1ZTY2OWEwOTI3BygDVQExZDhmNWFmOC1kZmMyLTRiNTktOGE3Mi1kM2I5NTcyNGJmNGYGAAAAo2Y0ZWZkODYzLTFjNWMtNGUwNC04NGViLTk0NzllY2FiYjhiZQcoA1UBNzQ3Y2Q5MzQtMjE5My00OGQ4LTgxNWQtN2QwODJlZDJlNDZlBCgDVQFjZjRlNGRiOC03YjFjLTRmMjktOTNlZC0yZGYyYzA4MGY1ZWUDKANVAWJiZGMzZDY2LTQ4NDItNDY1NC05ZDQ2LTc0N2JiZDA2NDc1YwInA1UJNjQ4NWU4M2UtYWY5NS00M2MyLTljYTEtZWJmNzA3NDQ1YzkwCgAAAAIP6QAP6Q/1D/UP9Q+5D7kPuQ/FD48AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARBAUFAQELBAUIAQGhEQQFBQEBoZpacTEBoZpdyToLBAUIAQGhvyffewgRBAUFAQGhv09+xgGhv1IknQcLBAUIAQGhwHJzTQYAAAA7AQERCwQFCAEBofmBEswRBAUFAQGiIxtCiAGiIx0YbgMLBAUIAQGiJJHpoAIKBAUICQGiJJHsRw=="
+  "queue_sqlite_base64": "U1FMaXRlIGZvcm1hdCAzABAAAgIAQCAgAAAAAQAAAAQAAAAAAAAAAAAAAAEAAAAEAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAC52iQ0P+AADDrYADv4Pzw62AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEYDBhcdFQFpaW5kZXhqb2JzX2R1ZWpvYnMEQ1JFQVRFIElOREVYIGpvYnNfZHVlIE9OIGpvYnMoZHVlLGxlYXNlX3VudGlsKYFOAQcXFRUBgn90YWJsZWpvYnNqb2JzAkNSRUFURSBUQUJMRSBqb2JzICgKICAgICAgaWQgVEVYVCBQUklNQVJZIEtFWSwgYm9keSBURVhUIE5PVCBOVUxMLCBkdWUgSU5URUdFUiBOT1QgTlVMTCwKICAgICAgdHJpZXMgSU5URUdFUiBOT1QgTlVMTCBERUZBVUxUIDAsIG93bmVyIFRFWFQsIGxlYXNlX3VudGlsIElOVEVHRVIgTk9UIE5VTEwgREVGQVVMVCAwCiAgICApJwIGFzsVAQBpbmRleHNxbGl0ZV9hdXRvaW5kZXhfam9ic18xam9icwMAAAAIAAAAAA0AAAAEDDEAD1YOrA4CDDELvA5jC/MMaA26AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIQYAghVhwUFCFUFMTk3NTAwNTMtNTNjNi00YzNlLWJkMDctMDQzZTVjZDFhNjRjeyJwbGF0Zm9ybSI6ImRpc2NvcmQiLCJkaXNjb3JkX2lkIjoiNDQ1NDQ3MTcwMzODg2IICFWGGQUIVQUxMTMwYTM0NS1lZTllLTQyNjMtYTYyOS0xYmIzNzA1ODA0YjB7InJlcXVlc3RfaWQiOjU0LCJ0ZWxlZ3JhbV9pZCI6NTAwNTU2Mzg5LCJwcml2YXRlX2NoYXRfaWQiOjUwMDU1NjM4OSwidmlsbGFnZSI6IjUwIDEzIiwiZGVmX3BvaW50cyI6NDEwMCwic3BlZWRfbW9kZSI6ImgxNWIwbTAiLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMDEgMTk6MTY6MTQiLCJyZW1pbmRlcl9hdF9tcyI6MTc5MzU2MDU3NDcwNCwiZGVhZGxpbmVfYXRfbXMiOjE3OTM1NjA4NzQ3MDQsImRlYWRsaW5lX2F0IjoiMjAyNi0xMS0wMSAxOToyMToxNCIsImRlYWRsaW5lIjoiMTk6MjE6MTQiLCJ0YXJnZXRfeCI6NywidGFyZ2V0X3kiOjcsImF0dGFja190aW1lIjqEHAcIVYcNBQhVBWQxMDQzZGQ5LTNiYTAtNDQwZC1hMGMwLThiZWNkZjZmMDlhNnsicGxhdGZvcm0iOiJkaXNjb3JkIiwiZGlzY29yZF9pZCI6IjI2NzQ0NDY4MjYzODg4NDg2NCIsImxhbmd1YWdlIjoiZW4iLCJyZXF1ZXN0X2lkIjo4NywidGFyZ2V0X3giOjE5MSwidGFyZ2V0X3kiOjUxLCJhdHRhY2tfdGltZSI6IjIwMjYtMTEtMDkgMDg6NTc6MDAiLCJhdHRhY2tfdGltZV9kaXNwbGF5IjoiMDkuMTEuMjAyNiAwODo1NzowMCIsInZpbGxhZ2UiOiIxMTAgNSIsImRlZl9wb2ludHMiOjM2MDAsInNwZWVkX21vZGUiOiJub3JtYWwiLCJnZWFyX2xhYmVsIjoi4pqhIE5vIGhlcm8iLCJkZWFkbGluZSI6IjA2OjEwOjMzIiwiZGVhZGxpbmVfYXQiOiIyMDI2LTExLTA5IDA2OjEwOjMzIiwicmVtaW5kZXJfYXQiOiIyMDI2LTExLTA5IDA2OjA1OjMzIiwicmVtaW5kZXJfYXRfbXMiOjE3OTQyMDQzMzM3MTguODAwMywiZGVhZGxpbmVfYXRfbXMiOjE3OTQyMDQ2MzM3MTguODAwM30Bob7peleDcwYIVYY7BQhVBTIyZWRlM2NjLTA3ZDMtNGU2Zi05YjY5LWVjNTUxYjdmZDE2OXsicmVxdWVzdF9pZCI6ODgsImxhbmd1YWdlIjoicnUiLCJ0ZWxlZ3JhbV9pZCI6OTE2NTI3OTUwLCJwcml2YXRlX2NoYXRfaWQiOjkxNjUyNzk1MCwidmlsbGFnZSI6IjQzIDQ3IiwiZGVmX3BvaW50cyI6NDUwMCwic3BlZWRfbW9kZSI6Im5vcm1hbCIsInJlbWluZGVyX2F0IjoiMjAyNi0xMS0wOSAwNzoxMToyNCIsInJlbWluZGVyX2F0X21zIjoxNzk0MjA4Mjg0NTJzBQdVPQUIVQU1MTgwNTk3YS0wYzIwLTQzY2QtOWU0Zi1jMjcwMTRiMDU1NzB7InR5cGUiOiJ0ZWxlZ3JhbV9zeW5jIn0BoiNUWrY0MzIwMThhYS01NTg5LTRmOWItODdjZS1mYjUxZTA3NjA2MTABoiNWL4uDTgQIVYZFBQgACDA3NmEwYjRhLThhZTctNGZiNS1iMDI4LWFhNzFhMDEzNjlmMXsicmVxdWVzdF9pZCI6MTA0LCJsYW5ndWFnZSI6InJ1IiwidGVsZWdyYW1faWQiOjkxNjUyNzk1MCwicHJpdmF0ZV9jaGF0X2lkIjo5MTY1Mjc5NTAsInZpbGxhZ2UiOiI0MyA0NyIsImRlZl9wb2ludHMiOjEwMDAwLCJzcGVlZF9tb2RlIjoiaDBiMG0zMCIsInJlbWluZGVyX2F0IjoiMjAyNi0xMS0yOCAxODoxOTozNSIsInJlbWluZGVyX2F0X21zIjoxNzk1ODg5OTc1NTc2LCJkZWFkbGluZV9hdF9tcyI6MTc5NTg5MDI3NTU3NiwiZGVhZGxpbmVfYXQiOiIyMDI2LTExLTI4IDE4OjI0OjM1IiwiZGVhZGxpbmUiOiIxODoyNDozNSIsInRhcmdldF94IjoxNTUsInRhcmdldF95IjoxMzYsImF0dGFja190aW1lIjoiMjAyNi0xMS0yOCAyMjoyNDoyNCIsImF0dGFja190aW1lX2Rpc3BsYXkiOiIyOC4xMS4yMDI2IDIyOjI0OjI0In0BoiNiUzOBJwMIVYF3BQgACDI3MTMwODhkLWMxNDItNGFkMy05MWViLWJkZmYwYzhhYmYzMnsia2luZCI6ImRpc2NvcmRfcmVxdWVzdF9leHBpcnkiLCJyZXF1ZXN0X2lkIjoxMDQsInJlbWluZGVyX2F0IjoiMjAyNi0xMS0yOCAyMjoyNDoyNCIsInJlbWluZGVyX2F0X21zIjoxNzk1OTA0NjY0MDAwfQGiJEJ1ToEnAghVgXcFCAAIYmJkYzNkNjYtNDg0Mi00NjU0LTlkNDYtNzQ3YmJkMDY0NzVjeyJraW5kIjoiZGlzY29yZF9yZXF1ZXN0X2V4cGlyeSIsInJlcXVlc3RfaWQiOjEwMywicmVtaW5kZXJfYXQiOiIyMDI2LTExLTI4IDIzOjUxOjEyIiwicmVtaW5kZXJfYXRfbXMiOjE3OTU5MDk4NzIwMDB9AaIkkemggScBCFWBdwUIAAg2NDg1ZTgzZS1hZjk1LTQzYzItOWNhMS1lYmY3MDc0NDVjOTB7ImtpbmQiOiJkaXNjb3JkX3JlcXVlc3RfZXhwaXJ5IiwicmVxdWVzdF9pZCI6MTAyLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMjggMjM6NTE6MTIiLCJyZW1pbmRlcl9hdF9tcyI6MTc5NTkwOTg3MjAwMH0BoiSR7EcKAAAABA9dAA9dD4YP2A+vD68Prw+vDrkP2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDVQE3YzI2YzYxMi00NGM4LTQyYjAtYmYxNS03NTJjNTUxNmQ0YjcLKANVATU1OWM4MjQ2LWYwYTMtNGJmYi1iNjQwLWJiNWM3MWIzYWYwMwgoA1UBNjA0OTRkOTctODU3Yi00M2I1LWIyOWYtMmY1ZTY2OWEwOTI3BygDVQExZDhmNWFmOC1kZmMyLTRiNTktOGE3Mi1kM2I5NTcyNGJmNGYGKANVATUxODA1OTdhLTBjMjAtNDNjZC05ZTRmLWMyNzAxNGIwNTU3MAUoA1UBMDc2YTBiNGEtOGFlNy00ZmI1LWIwMjgtYWE3MWEwMTM2OWYxBCgDVQEyNzEzMDg4ZC1jMTQyLTRhZDMtOTFlYi1iZGZmMGM4YWJmMzIDKANVAWJiZGMzZDY2LTQ4NDItNDY1NC05ZDQ2LTc0N2JiZDA2NDc1YwInA1UJNjQ4NWU4M2UtYWY5NS00M2MyLTljYTEtZWJmNzA3NDQ1YzkwCgAAAAQP0QAP0Q/dD+kP9Q/1D7kPuQ/FD48AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARBAUFAQELBAUIAQGhEQQFBQEBoZpacTEBoZpdyToLBAUIAQGhvyffewgRBAUFAQGhv09+xgGhv1IknQcLBAUIAQERBAUFAQGiI1RatgGiI1YviwULBAUIAQGiI2JTMwQLBAUIAQGiJEJ1TgMLBAUIAQGiJJHpoAIKBAUICQGiJJHsRw=="
 }
