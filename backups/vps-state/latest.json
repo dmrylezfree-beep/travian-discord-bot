@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-28T12:11:51.405149+00:00",
+  "created_at": "2026-11-28T13:12:16.718571+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -6695,7 +6695,7 @@
       "268694088_6029fb0a": {
         "alliance": "Сокол",
         "alliance_id": 8,
-        "arena": 12,
+        "arena": 14,
         "army": {
           "troops": {
             "Вождь": 0,
@@ -8065,6 +8065,7 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
+            "reminder_sent_for": "2026-11-28T13:13:52+00:00",
             "speed": 3,
             "target_key": "22|146",
             "wave_plan": [
@@ -8243,6 +8244,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-28T12:17:39+00:00",
+            "reminder_sent_for": "2026-11-28T12:17:39+00:00",
+            "sent_at": "2026-11-28T13:02:54+00:00",
             "speed": 3,
             "target_key": "107|194",
             "wave_plan": [
@@ -8728,7 +8732,7 @@
             "waves": 2
           },
           "163": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8750,7 +8754,7 @@
             "waves": 2
           },
           "164": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8772,7 +8776,7 @@
             "waves": 2
           },
           "165": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8800,7 +8804,7 @@
             "waves": 4
           },
           "166": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8822,7 +8826,7 @@
             "waves": 2
           },
           "167": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8850,7 +8854,7 @@
             "waves": 4
           },
           "168": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8878,7 +8882,7 @@
             "waves": 4
           },
           "169": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8934,7 +8938,7 @@
             "waves": 4
           },
           "170": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8956,7 +8960,7 @@
             "waves": 2
           },
           "171": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -8978,7 +8982,7 @@
             "waves": 2
           },
           "172": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9000,7 +9004,7 @@
             "waves": 2
           },
           "173": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9022,7 +9026,7 @@
             "waves": 2
           },
           "174": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9044,7 +9048,7 @@
             "waves": 2
           },
           "175": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9066,7 +9070,7 @@
             "waves": 2
           },
           "176": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9094,7 +9098,7 @@
             "waves": 4
           },
           "177": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9116,7 +9120,7 @@
             "waves": 2
           },
           "178": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9144,7 +9148,7 @@
             "waves": 4
           },
           "179": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9194,7 +9198,7 @@
             "waves": 2
           },
           "180": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "29.11.2026 08:59:57",
             "arrival_iso": "2026-11-29T08:59:57+00:00",
             "comment": "",
@@ -9903,6 +9907,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T12:25:28+00:00",
+            "reminder_sent_for": "2026-11-28T12:25:28+00:00",
+            "sent_at": "2026-11-28T12:25:56+00:00",
             "speed": 3,
             "target_key": "189|178",
             "wave_plan": [
@@ -9931,6 +9938,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-28T12:22:10+00:00",
+            "reminder_sent_for": "2026-11-28T12:22:10+00:00",
+            "sent_at": "2026-11-28T12:22:47+00:00",
             "speed": 3,
             "target_key": "190|178",
             "wave_plan": [
@@ -10922,6 +10932,7 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -1,
+            "reminder_sent_for": "2026-11-28T13:15:51+00:00",
             "speed": 3,
             "target_key": "189|178",
             "wave_plan": [
@@ -10950,6 +10961,8 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-28T13:12:23+00:00",
+            "reminder_sent_for": "2026-11-28T13:12:23+00:00",
             "speed": 3,
             "target_key": "190|178",
             "wave_plan": [
@@ -11504,6 +11517,9 @@
             "offer_id": "1704827799",
             "offer_player": "НАТЕ111",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-28T12:18:10+00:00",
+            "reminder_sent_for": "2026-11-28T12:18:10+00:00",
+            "sent_at": "2026-11-28T12:19:58+00:00",
             "speed": 3,
             "target_key": "22|146",
             "wave_plan": [
@@ -11526,6 +11542,9 @@
             "offer_id": "1704827799",
             "offer_player": "НАТЕ111",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-28T12:45:50+00:00",
+            "reminder_sent_for": "2026-11-28T12:45:50+00:00",
+            "sent_at": "2026-11-28T12:47:50+00:00",
             "speed": 3,
             "target_key": "26|143",
             "wave_plan": [
@@ -11785,6 +11804,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-28T12:34:03+00:00",
+            "reminder_sent_for": "2026-11-28T12:34:03+00:00",
+            "sent_at": "2026-11-28T12:38:53+00:00",
             "speed": 3,
             "target_key": "183|95",
             "wave_plan": [
@@ -11815,6 +11837,7 @@
             "offset": 0,
             "reminder_minute_sent_for": "2026-11-28T12:11:53+00:00",
             "reminder_sent_for": "2026-11-28T12:11:53+00:00",
+            "sent_at": "2026-11-28T12:12:33+00:00",
             "speed": 3,
             "target_key": "186|98",
             "wave_plan": [
@@ -11899,6 +11922,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-28T12:23:43+00:00",
+            "reminder_sent_for": "2026-11-28T12:23:43+00:00",
+            "sent_at": "2026-11-28T12:24:22+00:00",
             "speed": 3,
             "target_key": "190|83",
             "wave_plan": [
@@ -11944,7 +11970,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-28T12:15:48+00:00",
             "reminder_sent_for": "2026-11-28T12:15:48+00:00",
+            "sent_at": "2026-11-28T12:16:33+00:00",
             "speed": 3,
             "target_key": "190|87",
             "wave_plan": [
@@ -13926,7 +13954,7 @@
             "y": 49
           },
           "268694088_6029fb0a": {
-            "arena": 12,
+            "arena": 14,
             "army_snapshot": {
               "troops": {
                 "Вождь": 0,
