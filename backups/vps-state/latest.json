@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-29T06:14:35.952936+00:00",
+  "created_at": "2026-11-29T07:14:39.462626+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -11023,6 +11023,8 @@
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-29T07:03:24+00:00",
+            "reminder_sent_for": "2026-11-29T07:03:24+00:00",
             "speed": 3,
             "target_key": "21|60",
             "wave_plan": [
