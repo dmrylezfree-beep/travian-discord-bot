@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-29T03:14:23.709082+00:00",
+  "created_at": "2026-11-29T04:14:27.894355+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -7941,6 +7941,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-29T03:19:59+00:00",
+            "reminder_sent_for": "2026-11-29T03:19:59+00:00",
             "speed": 3,
             "target_key": "35|60",
             "wave_plan": [
@@ -9952,6 +9954,8 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-29T04:02:42+00:00",
+            "reminder_sent_for": "2026-11-29T04:02:42+00:00",
             "speed": 3,
             "target_key": "21|60",
             "wave_plan": [
@@ -12810,6 +12814,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-29T04:13:39+00:00",
+            "reminder_sent_for": "2026-11-29T04:13:39+00:00",
+            "sent_at": "2026-11-29T04:14:08+00:00",
             "speed": 3,
             "target_key": "21|60",
             "wave_plan": [
@@ -14175,6 +14182,9 @@
             "offer_id": "880862977",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-29T03:43:46+00:00",
+            "reminder_sent_for": "2026-11-29T03:43:46+00:00",
+            "sent_at": "2026-11-29T03:44:46+00:00",
             "speed": 3,
             "target_key": "31|60",
             "wave_plan": [
