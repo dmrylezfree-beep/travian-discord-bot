@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-29T16:16:00.238602+00:00",
+  "created_at": "2026-11-29T17:16:14.194410+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -69,6 +69,67 @@
             "troops": {},
             "hero": {
               "present": true
+            }
+          },
+          {
+            "coordinates": "62 74",
+            "arena": 14,
+            "troops": {
+              "praetorian": 14000,
+              "equites_caesaris": 1100
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "65 74",
+            "arena": 6,
+            "troops": {
+              "praetorian": 600
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "62 81",
+            "arena": 4,
+            "troops": {
+              "praetorian": 3400
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "68 79",
+            "arena": 5,
+            "troops": {
+              "praetorian": 4000
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "61 75",
+            "arena": 3,
+            "troops": {
+              "praetorian": 2750
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "57 82",
+            "arena": 0,
+            "troops": {
+              "praetorian": 2800
+            },
+            "hero": {
+              "present": false
             }
           }
         ],
