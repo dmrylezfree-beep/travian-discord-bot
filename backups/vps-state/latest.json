@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-29T02:14:10.225373+00:00",
+  "created_at": "2026-11-29T03:14:23.709082+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -5407,10 +5407,10 @@
         "required_def": 5000,
         "status": "active",
         "created_at": "2026-11-28 19:45:28",
-        "optimal_plan_updated_at": "2026-11-29 02:08:08",
-        "optimal_plan_message_id": 108831,
+        "optimal_plan_updated_at": "2026-11-29 02:28:53",
+        "optimal_plan_message_id": 108835,
         "optimal_plan_chat_id": -1002493230303,
-        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #105</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=163&amp;y=76\">163 76</a> — <b>Pinokio</b>\n⚔️ Атака: <b>29.11.2026 04:16:37</b>\n🛡 Осталось закрыть: <b>5000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>180 137</b> — ZoHaN\n🐎 <b>2500</b> Друиды + герой = <b>5000</b> очков\n📏 63.3 поля · отправить до <b>02:27:55</b>\n\n📊 План: <b>5000 / 5000</b>\n🚶 Пехота: <b>0</b> · 🐎 Конница: <b>5000</b>\n⚠️ Для полного закрытия по текущему расчёту требуется конница.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #105</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=163&amp;y=76\">163 76</a> — <b>Pinokio</b>\n⚔️ Атака: <b>29.11.2026 04:16:37</b>\n🛡 Осталось закрыть: <b>5000</b> очков\n\n📊 План: <b>0 / 5000</b>\n🚶 Пехота: <b>0</b> · 🐎 Конница: <b>0</b>\n⚠️ По указанным в настройках войскам не хватает: <b>5000</b> очков\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
       },
       {
         "id": 106,
@@ -5426,7 +5426,7 @@
         "required_def": 30000,
         "status": "active",
         "created_at": "2026-11-28 20:02:24",
-        "optimal_plan_updated_at": "2026-11-29 02:11:17",
+        "optimal_plan_updated_at": "2026-11-29 02:39:19",
         "contributions": [
           {
             "platform": "discord",
@@ -5438,9 +5438,9 @@
           }
         ],
         "collected_def": 4700,
-        "optimal_plan_message_id": 108832,
+        "optimal_plan_message_id": 108837,
         "optimal_plan_chat_id": -1002493230303,
-        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #106</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=164&amp;y=76\">164 76</a> — <b>Pinokio</b>\n⚔️ Атака: <b>29.11.2026 04:25:51</b>\n🛡 Осталось закрыть: <b>25300</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>180 137</b> — ZoHaN\n🐎 <b>4500</b> Друиды = <b>9000</b> очков\n📏 63.1 поля · отправить до <b>02:17:01</b>\n\n🏘 <b>96 68</b> — Баунт\n🐎 <b>4000</b> Друиды = <b>8000</b> очков\n📏 68.5 поля · отправить до <b>02:20:21</b>\n\n🏘 <b>96 67</b> — Баунт\n🐎 <b>4150</b> Друиды = <b>8300</b> очков\n📏 68.6 поля · отправить до <b>02:32:53</b>\n\n📊 План: <b>25300 / 25300</b>\n🚶 Пехота: <b>0</b> · 🐎 Конница: <b>25300</b>\n⚠️ Для полного закрытия по текущему расчёту требуется конница.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #106</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=164&amp;y=76\">164 76</a> — <b>Pinokio</b>\n⚔️ Атака: <b>29.11.2026 04:25:51</b>\n🛡 Осталось закрыть: <b>25300</b> очков\n\n📊 План: <b>0 / 25300</b>\n🚶 Пехота: <b>0</b> · 🐎 Конница: <b>0</b>\n⚠️ По указанным в настройках войскам не хватает: <b>25300</b> очков\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
       },
       {
         "id": 107,
@@ -7857,6 +7857,7 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-29T02:17:11+00:00",
             "reminder_sent_for": "2026-11-29T02:17:11+00:00",
             "speed": 3,
             "target_key": "30|57",
@@ -7880,6 +7881,7 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-29T02:17:11+00:00",
             "reminder_sent_for": "2026-11-29T02:17:11+00:00",
             "speed": 3,
             "target_key": "31|60",
@@ -7909,6 +7911,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-11-29T02:51:12+00:00",
+            "reminder_sent_for": "2026-11-29T02:51:12+00:00",
             "speed": 3,
             "target_key": "32|56",
             "wave_plan": [
@@ -10025,6 +10029,7 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-29T02:15:55+00:00",
             "reminder_sent_for": "2026-11-29T02:15:55+00:00",
             "speed": 3,
             "target_key": "30|57",
@@ -10715,6 +10720,7 @@
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-29T02:18:33+00:00",
             "reminder_sent_for": "2026-11-29T02:18:33+00:00",
             "speed": 3,
             "target_key": "11|36",
@@ -11197,6 +11203,8 @@
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-11-29T03:05:37+00:00",
+            "reminder_sent_for": "2026-11-29T03:05:37+00:00",
             "speed": 3,
             "target_key": "35|60",
             "wave_plan": [
@@ -12880,6 +12888,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-29T02:59:27+00:00",
+            "reminder_sent_for": "2026-11-29T02:59:27+00:00",
+            "sent_at": "2026-11-29T03:00:26+00:00",
             "speed": 3,
             "target_key": "30|57",
             "wave_plan": [
@@ -12902,6 +12913,7 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-29T02:15:54+00:00",
             "reminder_sent_for": "2026-11-29T02:15:54+00:00",
             "speed": 3,
             "target_key": "31|60",
@@ -12931,6 +12943,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-11-29T02:35:18+00:00",
+            "reminder_sent_for": "2026-11-29T02:35:18+00:00",
+            "sent_at": "2026-11-29T03:02:47+00:00",
             "speed": 3,
             "target_key": "32|56",
             "wave_plan": [
@@ -13405,6 +13420,8 @@
             "offer_id": "545074834",
             "offer_player": "OneWayTicket",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-29T02:23:58+00:00",
+            "reminder_sent_for": "2026-11-29T02:23:58+00:00",
             "speed": 3,
             "target_key": "30|57",
             "wave_plan": [
@@ -13457,6 +13474,8 @@
             "offer_id": "545074834",
             "offer_player": "OneWayTicket",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-29T03:06:07+00:00",
+            "reminder_sent_for": "2026-11-29T03:06:07+00:00",
             "speed": 3,
             "target_key": "32|56",
             "wave_plan": [
@@ -13485,6 +13504,8 @@
             "offer_id": "545074834",
             "offer_player": "OneWayTicket",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-11-29T02:35:15+00:00",
+            "reminder_sent_for": "2026-11-29T02:35:15+00:00",
             "speed": 3,
             "target_key": "35|60",
             "wave_plan": [
@@ -14872,6 +14893,7 @@
           "268694088": "2026-11-29T01:42:09+00:00",
           "304355451": "2026-11-28T09:03:10+00:00",
           "5846903291": "2026-11-28T16:58:22+00:00",
+          "6284198504": "2026-11-29T03:00:36+00:00",
           "880862977": "2026-11-27T21:15:37+00:00",
           "907765051": "2026-11-28T01:01:47+00:00"
         },
