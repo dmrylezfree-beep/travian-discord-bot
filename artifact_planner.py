@@ -1,0 +1,235 @@
+"""Pure, deterministic scheduling primitives; no Telegram or game requests.
+
+One sortie per registered village and one hero per Telegram account per operation.
+Attack thresholds are supplied by the coordinator, not a combat simulation.
+Small cases use exhaustive search; large cases return a bounded beam incumbent.
+"""
+import math
+import time
+
+KINDS = {'cata': 'Катоточка', 'off': 'Оффка с катапультами',
+         'horse': 'Конка', 'treasury': 'Сокровищница'}
+SIZES = {'small': 'малый', 'large': 'большой', 'unique': 'уникальный'}
+
+
+def distance(a, b):
+    dx, dy = abs(a['x'] - b['x']), abs(a['y'] - b['y'])
+    return math.hypot(min(dx, 401 - dx), min(dy, 401 - dy))
+
+
+def travel(point, target):
+    d = distance(point, target)
+    speed = point['speed'] * point.get('multiplier', 1)
+    bonus = 1 + .2 * point['arena'] + (point.get('boots', 0) if point.get('hero') else 0)
+    return max(1, math.floor(3600 * (min(d, 20) / speed + max(0, d - 20) / speed / bonus) + .5))
+
+
+def resources(point, hero=None):
+    r = {f"v:{point['x']}:{point['y']}"}
+    if point.get('hero') if hero is None else hero:
+        r.add(f"h:{point['owner']}")
+    return r
+
+
+def validate_point(p):
+    if p.get('kind') not in KINDS:
+        raise ValueError('Неизвестный тип точки.')
+    if not all(type(p.get(k)) is int and -200 <= p[k] <= 200 for k in ('x', 'y')):
+        raise ValueError('Координаты должны быть целыми числами от −200 до 200.')
+    if not 0 <= p.get('arena', -1) <= 20 or not 1 <= p.get('speed', 0) <= 100:
+        raise ValueError('Арена: 0–20. Базовая скорость: 1–100.')
+    if p.get('boots', 0) not in (0, .25, .5, .75) or p.get('multiplier', 1) not in (1, 1.5, 2):
+        raise ValueError('Неверный бонус скорости.')
+    if not 0 <= p.get('cats', 0) <= 1000000 or not 0 <= p.get('power', 0) <= 10**10:
+        raise ValueError('Неверная сила армии или число катапульт.')
+    if p.get('treasury', 0) not in (0, 10, 20):
+        raise ValueError('Сокровищница: 0, 10 или 20.')
+    if p['kind'] in ('off', 'horse') and not p.get('power'):
+        raise ValueError('Для пробоя укажите силу атаки.')
+    if p['kind'] == 'off' and not p.get('cats'):
+        raise ValueError('У оффки с катапультами должны быть катапульты.')
+    if p['kind'] == 'horse' and p.get('cats', 0):
+        raise ValueError('Конка не должна содержать катапульты.')
+    if p['kind'] == 'cata' and not p.get('cats'):
+        raise ValueError('Укажите число катапульт.')
+    if p['kind'] == 'treasury' and (not p.get('hero') or not p.get('treasury')):
+        raise ValueError('Для захватчика нужны герой и пустая сокровищница.')
+    if p['kind'] in ('cata', 'off') and p['speed'] > 3:
+        raise ValueError('Базовая скорость волны с катапультами на ×1 не выше 3. Бонус артефакта указывается отдельно.')
+    if not math.isfinite(p.get('ready', 0)) or p.get('ready', 0) < 0:
+        raise ValueError('Неверное время готовности.')
+
+
+def candidates(points, target, settings, start, cap=160):
+    threshold = settings['power'].get(target['size'], 0)
+    if not threshold:
+        return [], 'Не задан минимальный пробой для этого размера.', False
+    gap = settings['gap']
+    cats_needed = settings['cats']
+    level = 10 if target['size'] == 'small' else 20
+    eligible = [p for p in points if p.get('active', True)]
+    cleaners = [p for p in eligible if p['kind'] in ('off', 'horse') and p['power'] >= threshold]
+    siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p['cats'] >= cats_needed]
+    holders = [p for p in eligible if p.get('hero') and p.get('treasury', 0) >= level]
+    if not cleaners:
+        return [], 'Нет свободного пробоя нужной силы.', False
+    if not siege:
+        return [], f'Нет точки с {cats_needed} катапультами.', False
+    if not holders:
+        return [], f'Нет захватчика с пустой сокровищницей {level}.', False
+    trimmed = any(len(role) > 24 for role in (cleaners, siege, holders))
+    def nearby(role):
+        return sorted(role, key=lambda p: (max(start, p.get('ready', 0)) + travel(p, target), p['id']))[:24]
+    cleaners, siege, holders = map(nearby, (cleaners, siege, holders))
+    result = []
+    times = {p['id']: travel(p, target) for p in eligible}
+
+    def earliest(p):
+        return max(start, p.get('ready', 0)) + times[p['id']]
+
+    def wave(p, role, arrival, hero=None):
+        return {'point': p['id'], 'owner': p['owner'], 'nick': p['nick'],
+                'x': p['x'], 'y': p['y'], 'role': role,
+                'hero': p.get('hero', False) if hero is None else hero,
+                'cats': p.get('cats', 0) if role in ('combined', 'cata', 'all') else 0,
+                'power': p.get('power', 0) if role != 'capture' else 0,
+                'depart': int(arrival - times[p['id']]), 'arrive': int(arrival),
+                'travel': times[p['id']]}
+
+    def add(used, waves, arrival, power):
+        if target.get('deadline') and arrival > target['deadline']:
+            return
+        result.append({'target': target['id'], 'priority': target['priority'],
+                       'resources': sorted(used), 'waves': waves,
+                       'arrival': int(arrival), 'power': power})
+
+    for p in cleaners:
+        if p in siege and p in holders:
+            a = earliest(p)
+            add(resources(p), [wave(p, 'all', a)], a, p['power'])
+        for s in siege:
+            combined = p['id'] == s['id']
+            rp, rs = resources(p), resources(s)
+            if not combined and rp & rs:
+                continue
+            used = rp | rs
+            for h in holders:
+                rh = resources(h)
+                if used & rh:
+                    continue
+                if combined:
+                    a = max(earliest(p) + gap, earliest(h))
+                    waves = [wave(p, 'combined', a - gap), wave(h, 'capture', a)]
+                else:
+                    a = max(earliest(p) + 2 * gap, earliest(s) + gap, earliest(h))
+                    waves = [wave(p, 'clean', a - 2 * gap), wave(s, 'cata', a - gap), wave(h, 'capture', a)]
+                add(used | rh, waves, a, p['power'])
+    if not result:
+        return [], 'Конфликт героя/деревни либо невозможно уложиться в срок.', trimmed
+    # One best route per exact resource set; a slower route has no benefit here.
+    best = {}
+    for c in result:
+        k = tuple(c['resources'])
+        if k not in best or (c['arrival'], c['power']) < (best[k]['arrival'], best[k]['power']):
+            best[k] = c
+    result = sorted(best.values(), key=lambda c: (c['arrival'], c['power'], c['resources']))
+    truncated = len(result) > cap
+    # Keep resource diversity, so slower participants are not eliminated wholesale.
+    if truncated:
+        chosen = result[:cap // 2]
+        seen = set(r for c in chosen for r in c['resources'])
+        for c in result[cap // 2:]:
+            if set(c['resources']) - seen:
+                chosen.append(c)
+                seen.update(c['resources'])
+                if len(chosen) == cap:
+                    break
+        if len(chosen) < cap:
+            keys = {tuple(c['resources']) for c in chosen}
+            chosen.extend(c for c in result if tuple(c['resources']) not in keys)
+        result = sorted(chosen[:cap], key=lambda c: (c['arrival'], c['power']))
+    return result, '', truncated or trimmed
+
+
+def score(choices, start):
+    counts, durations = [0, 0, 0], [0, 0, 0]
+    for c in choices:
+        i = c['priority'] - 1
+        counts[i] += 1
+        durations[i] += c['arrival'] - start
+    return tuple(-n for n in counts) + tuple(durations) + (sum(c['power'] for c in choices),)
+
+
+def solve(points, targets, settings, start, seconds=4, width=64):
+    """Lexicographic count by priority, then total capture time, then army power.
+
+    A beam incumbent is always returned. Exhaustive search is attempted only for
+    small target sets and reports optimality only when every branch was visited
+    and no candidates were removed. No army can be reused within one plan.
+    """
+    begin = time.monotonic()
+    options, reasons, clipped = {}, {}, False
+    for t in targets:
+        choices, why, cut = candidates(points, t, settings, start)
+        options[t['id']] = choices
+        clipped |= cut
+        if why:
+            reasons[str(t['id'])] = why
+    ordered = sorted(targets, key=lambda t: (t['priority'], len(options[t['id']]), t['id']))
+    # State: occupied resources and chosen candidates. Merge identical footprints.
+    states = [(frozenset(), [])]
+    for t in ordered:
+        merged = {}
+        for used, chosen in states:
+            possibilities = [(used, chosen)]
+            for c in options[t['id']]:
+                r = frozenset(c['resources'])
+                if not used & r:
+                    possibilities.append((used | r, chosen + [c]))
+            for r, cs in possibilities:
+                value = score(cs, start)
+                if r not in merged or value < merged[r][0]:
+                    merged[r] = (value, cs)
+        ranked = sorted(merged.items(), key=lambda item: item[1][0])[:width]
+        states = [(r, cs) for r, (_, cs) in ranked]
+    incumbent = min((cs for _, cs in states), key=lambda cs: score(cs, start))
+    optimal = False
+    if len(ordered) <= 10:
+        deadline = time.monotonic() + seconds
+        complete = True
+
+        def dfs(i, used, chosen):
+            nonlocal incumbent, complete
+            if time.monotonic() >= deadline:
+                complete = False
+                return
+            # Optimistic bound on capture counts, ignoring every conflict.
+            counts = [0, 0, 0]
+            for c in chosen:
+                counts[c['priority'] - 1] += 1
+            for t in ordered[i:]:
+                if options[t['id']]:
+                    counts[t['priority'] - 1] += 1
+            if tuple(-n for n in counts) > score(incumbent, start)[:3]:
+                return
+            if i == len(ordered):
+                if score(chosen, start) < score(incumbent, start):
+                    incumbent = list(chosen)
+                return
+            for c in options[ordered[i]['id']]:
+                r = set(c['resources'])
+                if not used & r:
+                    dfs(i + 1, used | r, chosen + [c])
+                if not complete:
+                    return
+            dfs(i + 1, used, chosen)
+
+        dfs(0, set(), [])
+        optimal = complete and not clipped
+    selected = {c['target'] for c in incumbent}
+    for t in targets:
+        if t['id'] not in selected and str(t['id']) not in reasons:
+            reasons[str(t['id'])] = 'Ресурсы назначены другим целям с учётом приоритетов.'
+    return {'choices': sorted(incumbent, key=lambda c: (c['priority'], c['arrival'], c['target'])),
+            'unassigned': reasons, 'optimal': optimal, 'candidate_limit': clipped,
+            'elapsed': round(time.monotonic() - begin, 3), 'start': int(start)}
