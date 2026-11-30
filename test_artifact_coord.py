@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from artifact_planner import distance, travel, solve, candidates, validate_point, score
-from artifact_coord_bot import Bot, OWNER, GROUP, TOPIC, ApiError, coords, parse_targets, parse_date
+from artifact_coord_bot import Bot, OWNER, GROUP, TOPIC, ApiError, coords, parse_targets, parse_date, parse_points, date
 
 NOW = 1806580800
 SETTINGS = {'power': {'small': 100000, 'large': 200000, 'unique': 300000}, 'cats': 55, 'gap': 2, 'release': NOW}
@@ -44,8 +44,13 @@ class TravelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             coords('201|0')
 
-    def test_msk(self):
+    def test_server_time(self):
         self.assertEqual(parse_date('30.11.2026 15:00:00') - parse_date('30.11.2026 14:00:00'), 3600)
+        from datetime import datetime, timezone
+        winter = int(datetime(2026,1,1,12,tzinfo=timezone.utc).timestamp())
+        self.assertEqual(parse_date('01.01.2026 12:00:00'), winter)
+        self.assertIn('12:00:00 сервер', date(winter))
+        self.assertEqual(parse_date('01.07.2026 12:00:00'), int(datetime(2026,7,1,11,tzinfo=timezone.utc).timestamp()))
 
 
 class PlannerTests(unittest.TestCase):
@@ -211,22 +216,93 @@ class BotTests(unittest.TestCase):
         self.bot.handle({'message': {'chat': {'id': GROUP, 'type': 'supergroup'}, 'message_thread_id': 9, 'text': '/art', 'from': {'id': 123}}})
         self.assertEqual(len(self.calls), before)
 
-    def test_wizard(self):
-        with self.bot.db:
-            self.bot.db.execute('INSERT INTO users VALUES(?,?)', (1, 'Test player'))
-        self.bot.new_point(1, 'treasury')
-        for text in ['(12|34)', '20', '14', '20', '0.5', '1', 'now']:
-            self.bot.input_point(1, text)
+    def test_quick_registration_without_nick(self):
+        self.bot.message(1, 'конка 74 17', nickname='Player')
         p = self.bot.points()[0]
-        self.assertEqual((p['treasury'], p['hero'], p['boots']), (20, True, .5))
+        self.assertEqual((p['kind'],p['x'],p['y'],p['nick']), ('horse',74,17,'Player'))
+        self.assertTrue(p['quick'])
         self.assertIsNone(self.bot.session(1))
+        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),1)
 
-    def test_old_wizard_button(self):
-        with self.bot.db:
-            self.bot.db.execute('INSERT INTO users VALUES(?,?)', (1, 'Test player'))
-        self.bot.new_point(1, 'treasury')
+    def test_quick_batch_and_levels(self):
+        self.bot.quick_register(1, 'конка 74 17\nкатоточка 75 18\nоффка с катапультами 76 19\nсокровищница + герой 10 77 20\nсокровищница + герой 20 (78|21)')
+        ps=self.bot.points()
+        self.assertEqual(len(ps),5)
+        self.assertEqual([p['treasury'] for p in ps[-2:]],[10,20])
+        self.assertTrue(all(p['hero'] for p in ps[-2:]))
+        self.bot.quick_register(1, 'сокровищница + герой 80 22')
+        self.assertEqual(self.bot.points()[-1]['treasury'],10)
+
+    def test_invalid_quick_batch_is_atomic(self):
         with self.assertRaises(ValueError):
-            self.bot.callback(1, 'input:old:0:1')
+            self.bot.quick_register(1, 'конка 74 17\nкатоточка 201 18')
+        self.assertEqual(self.bot.points(),[])
+        self.bot.quick_register(2, 'конка 74 17')
+        with self.assertRaises(ValueError):
+            self.bot.quick_register(1, 'конка 75 18\nконка 74 17')
+        self.assertEqual(len(self.bot.points()),1)
+
+    def test_quick_reregister_preserves_existing_parameters(self):
+        self.fixture()
+        with self.bot.db:
+            p=self.bot.points()[0]
+            p.update(treasury=20,hero=True)
+            self.bot.db.execute('UPDATE points SET data=? WHERE id=1',(json.dumps(p),))
+        before=self.bot.points()[0]
+        self.bot.quick_register(1,'оффка с катапультами 1 0')
+        after=self.bot.points()[0]
+        self.assertEqual(before,after)
+        self.assertEqual(len(self.bot.points()),2)
+
+    def test_add_and_legacy_buttons_use_one_message(self):
+        self.bot.callback(1,'add')
+        self.assertEqual(self.bot.session(1)['mode'],'quick')
+        self.bot.callback(1,'input:old:0:1')
+        self.assertEqual(self.bot.session(1)['mode'],'quick')
+        self.bot.message(1,'конка 74 17')
+        self.assertEqual(len(self.bot.points()),1)
+
+    def test_quick_edit_and_owner(self):
+        self.bot.quick_register(1,'конка 74 17')
+        self.bot.callback(OWNER,'edit:1')
+        self.bot.message(OWNER,'катоточка 75 18')
+        self.assertEqual((self.bot.points()[0]['kind'],self.bot.points()[0]['owner']),('cata',1))
+        with self.assertRaises(ValueError):
+            self.bot.quick_register(2,'конка 76 19',edit=1)
+
+    def test_quick_points_can_be_planned_as_provisional(self):
+        self.bot.quick_register(1,'оффка с катапультами 1 0')
+        self.bot.quick_register(2,'сокровищница + герой 20 2 0')
+        with self.bot.db:
+            self.bot.db.execute('INSERT INTO targets(data) VALUES(?)',(json.dumps(target()),))
+            self.bot.put('settings',dict(SETTINGS,power={'small':0,'large':0,'unique':0}))
+        self.bot.calculate(OWNER)
+        r=self.bot.plan(1)['data']
+        self.assertEqual(len(r['choices']),1)
+        self.assertTrue(all(w['provisional'] for w in r['choices'][0]['waves']))
+        self.assertTrue(any('Предварительный' in c[1].get('text','') for c in self.calls))
+
+    def test_optional_parameters(self):
+        self.bot.quick_register(1,'конка 74 17')
+        self.bot.message(OWNER,'/params 1 20 13 300000 0')
+        p=self.bot.points()[0]
+        self.assertEqual((p['arena'],p['speed'],p['power']),(20,13,300000))
+        self.assertFalse(p['quick'])
+        with self.assertRaises(ValueError):
+            self.bot.message(1,'/params 1 20 13 300000 0')
+
+    def test_timezone_migration_keeps_absolute_times(self):
+        self.publish()
+        before=json.loads(self.bot.db.execute('SELECT data FROM tasks WHERE id=1').fetchone()[0])
+        with self.bot.db:
+            self.bot.put('ui_version',1)
+            self.bot.db.execute("UPDATE outbox SET text='старое МСК' WHERE tag='task:1'")
+        self.bot.migrate_ui()
+        after=json.loads(self.bot.db.execute('SELECT data FROM tasks WHERE id=1').fetchone()[0])
+        self.assertEqual(before,after)
+        body=self.bot.db.execute("SELECT text FROM outbox WHERE tag='task:1'").fetchone()[0]
+        self.assertIn('сервер',body)
+        self.assertNotIn('МСК',body)
 
     def test_close_cancels_pending_delivery(self):
         self.publish()
