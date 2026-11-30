@@ -9,7 +9,8 @@ import sqlite3
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from artifact_planner import KINDS, SIZES, solve, validate_point
@@ -18,7 +19,7 @@ GROUP = -1002493230303
 TOPIC = 24395
 OWNER = 317595036
 USERNAME = 'art_coord_bot'
-MSK = timezone(timedelta(hours=3))
+SERVER_TZ = ZoneInfo('Europe/London')
 ROLE = {'all': 'Пробой + снос + захват', 'combined': 'Пробой + снос',
         'clean': 'Пробой', 'cata': 'Снос сокровищницы', 'capture': 'Захват героем'}
 STATUS = {'assigned': '⏳ Выдано', 'confirmed': '✅ Подтверждено', 'sent': '🚀 Отправлено',
@@ -30,14 +31,14 @@ def esc(s):
 
 
 def date(ts):
-    return datetime.fromtimestamp(ts, MSK).strftime('%d.%m %H:%M:%S МСК')
+    return datetime.fromtimestamp(ts, SERVER_TZ).strftime('%d.%m %H:%M:%S сервер')
 
 
 def parse_date(s):
     try:
-        d = datetime.strptime(s.strip(), '%d.%m.%Y %H:%M:%S').replace(tzinfo=MSK)
+        d = datetime.strptime(s.strip(), '%d.%m.%Y %H:%M:%S').replace(tzinfo=SERVER_TZ)
     except ValueError:
-        raise ValueError('Формат: ДД.ММ.ГГГГ ЧЧ:ММ:СС, московское время.') from None
+        raise ValueError('Формат: ДД.ММ.ГГГГ ЧЧ:ММ:СС, серверное время Travian (Europe/London).') from None
     return int(d.timestamp())
 
 
@@ -50,6 +51,38 @@ def coords(s):
     if not m or not all(-200 <= int(v) <= 200 for v in m.groups()):
         raise ValueError('Введите координаты от −200 до 200, например (74|17).')
     return tuple(map(int, m.groups()))
+
+
+QUICK_EXAMPLES = ('Отправьте тип и координаты через пробел:\n'
+                  '<code>конка 74 17\nкатоточка 75 18\nоффка с катапультами 76 19\n'
+                  'сокровищница + герой 10 77 20\nсокровищница + герой 20 78 21</code>\n'
+                  'Можно несколько строк сразу. Координаты (74|17) тоже подходят. '
+                  'Без уровня сокровищницы будет записан уровень 10.')
+
+
+def parse_points(text):
+    parsed = []
+    aliases = {'конка': ('horse', 0), 'катоточка': ('cata', 0),
+               'оффка': ('off', 0), 'оффка с катапультами': ('off', 0),
+               'сокровищница': ('treasury', 10), 'сокровищница + герой': ('treasury', 10),
+               'сокровищница 10': ('treasury', 10), 'сокровищница 20': ('treasury', 20),
+               'сокровищница + герой 10': ('treasury', 10), 'сокровищница + герой 20': ('treasury', 20)}
+    for i, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip():
+            continue
+        line = clean_text(raw).strip()
+        m = re.fullmatch(r'(.+?)\s+(\(?\s*[+-]?\d+\s*[|/,; ]\s*[+-]?\d+\s*\)?)', line)
+        if not m:
+            raise ValueError(f'Строка {i}: нужен тип и две координаты, например «конка 74 17».')
+        label = ' '.join(re.sub(r'\s*\+\s*', ' + ', m[1].casefold()).split())
+        if label not in aliases:
+            raise ValueError(f'Строка {i}: неизвестный тип. Используйте конка, катоточка, оффка с катапультами или сокровищница + герой 10/20.')
+        kind, level = aliases[label]
+        x, y = coords(m[2])
+        parsed.append({'kind': kind, 'treasury': level, 'x': x, 'y': y})
+    if not 1 <= len(parsed) <= 100:
+        raise ValueError('Введите от 1 до 100 точек.')
+    return parsed
 
 
 def button(label, data):
@@ -130,6 +163,30 @@ class Bot:
         ''')
         self.db.commit()
         self.members = {}
+        self.migrate_ui()
+
+    def migrate_ui(self):
+        if self.get('ui_version', 1) >= 2:
+            return
+        # Epoch values are already absolute: changing display must not move any wave.
+        with self.db:
+            self.db.execute('DELETE FROM sessions')
+            self.db.execute("UPDATE plans SET phase='superseded' WHERE phase='draft'")
+            for row in list(self.db.execute("SELECT id,tag FROM outbox WHERE delivered=0 AND (tag LIKE 'task:%' OR tag LIKE 'remind:%')")):
+                try:
+                    task_id = int(row['tag'].split(':')[1])
+                except (ValueError, IndexError):
+                    continue
+                task = self.db.execute('SELECT * FROM tasks WHERE id=?', (task_id,)).fetchone()
+                if task:
+                    prefix = '⏰ Напоминание. Время сервера Travian.\n' if row['tag'].startswith('remind:') else ''
+                    self.db.execute('UPDATE outbox SET text=?,rows=? WHERE id=?',
+                                    (prefix + self.task_text(task), json.dumps(self.task_rows(task)), row['id']))
+            for row in self.db.execute("SELECT DISTINCT t.owner FROM tasks t JOIN plans p ON p.id=t.plan WHERE p.phase='published'"):
+                self.queue(f'timezone-v2:{row[0]}', row[0],
+                           'Время в боте теперь серверное Travian (Europe/London). '
+                           'Моменты отправки и прихода существующих заданий не изменены. Откройте «Мои задания» для обновлённого отображения.')
+            self.put('ui_version', 2)
 
     def get(self, k, default=None):
         row = self.db.execute('SELECT v FROM meta WHERE k=?', (k,)).fetchone()
@@ -221,27 +278,20 @@ class Bot:
                      [button('⚙️ Настройки', 'settings'), button('🧮 Рассчитать', 'plan')],
                      [button('📊 Текущая операция', 'operation'), button('📣 Меню в тему', 'group')]]
         self.send(uid, '<b>🏺 Координатор артефактов</b>\n' +
-                  (f'Игровой ник: {esc(nick[0])}' if nick else 'Сначала укажите игровой ник.') +
-                  '\nВсе даты и времена — московские (МСК).\nБот рассчитывает задания. Отправка войск выполняется игроками вручную.', rows)
+                  (f'Игровой ник: {esc(nick[0])}' if nick else 'Точки можно добавить сразу; игровой ник — по желанию.') +
+                  '\nВсе даты и времена — серверные (Europe/London).\nБот рассчитывает задания. Отправка войск выполняется игроками вручную.', rows)
 
     def help(self, uid):
-        self.send(uid, '<b>Как участвовать</b>\n'
-                  '1. Укажите игровой ник. Один аккаунт Travian регистрируйте одним профилем Telegram.\n'
-                  '2. Добавьте катоточки, оффки, конки и деревни с пустыми сокровищницами.\n'
-                  '3. Введите арену и БАЗОВУЮ скорость самого медленного участника волны, включая героя. '
-                  'Для катапульт на ×1 — 3. Бонус действующего артефакта указывается отдельно.\n'
-                  '4. Сила пробоя — итоговая сила атаки запланированного состава, с учётом героя, оружия и рога натара. '
-                  'Бот не заменяет симулятор боя.\n'
-                  '5. У сокровищницы должен находиться доступный герой; сокровищница должна быть пустой. '
-                  'Если герой указан в нескольких деревнях одного аккаунта, бот выберет не более одной. '
-                  'Каждая указанная деревня должна быть реально доступна к её времени готовности.\n'
-                  '6. После выдачи проверьте личное задание, подтвердите и отметьте отправку сразу после отправления.\n'
-                  'Катапультные волны отправляйте с сопровождением, целью ставьте только сокровищницу. '
-                  'Захват — обычная атака с выжившим героем.\n\n'
-                  'Версия 1: один пробой, одна катоволна и один захватчик на цель; волны могут объединяться. '
-                  'Армии не суммируются и повторно в одной операции не используются. '
-                  'Выданный план фиксируется до завершения операции. /cancel отменяет текущий ввод.',
-                  [[button('🏠 Меню', 'menu')]])
+        self.send(uid, '<b>Регистрация одним сообщением</b>\n' + QUICK_EXAMPLES +
+                  '\n\nИгровой ник можно указать отдельно, это необязательно. '
+                  'Один игровой аккаунт регистрируйте одним профилем Telegram: герой у аккаунта один. '
+                  'Бот распределяет задачи по типам и координатам; силу пробоя и наличие катапульт проверяет координатор. '
+                  'Без дополнительных данных время предварительное: арена 0, конка 9, катапульты 3, герой 14 клеток/час. '
+                  'Перед отправкой сверяйте время пути в игре. '
+                  'Координатор может уточнить параметры одной командой /params (подсказка при вводе команды). '
+                  'Ранее введённые подробные параметры сохранены.\n'
+                  'Все часы — серверные Travian (Europe/London), включая ввод дат. '
+                  '/cancel отменяет текущий ввод.', [[button('🏠 Меню', 'menu')]])
 
     def point_list(self, uid, all_points=False, page=0):
         if all_points:
@@ -265,116 +315,56 @@ class Bot:
         self.send(uid, text, rows)
 
     def point_text(self, p):
-        return (f'<b>#{p["id"]} {esc(p["nick"])} · {KINDS[p["kind"]]}</b>\n'
-                f'({p["x"]}|{p["y"]}) · {"активна" if p.get("active", True) else "выключена"}\n'
-                f'Арена {p["arena"]} · базовая скорость {p["speed"]} · множитель {p.get("multiplier", 1)}\n'
-                f'Сила атаки {p["power"]:,} · катапульт {p["cats"]}\n'
-                f'Герой: {"да" if p["hero"] else "нет"} · сапоги +{int(p["boots"] * 100)}% · сокровищница {p["treasury"]}\n'
-                f'Готовность: {date(p["ready"]) if p["ready"] else "сейчас"}')
+        text = (f'<b>#{p["id"]} {esc(p["nick"])} · {KINDS[p["kind"]]}</b>\n'
+                f'({p["x"]}|{p["y"]}) · {"активна" if p.get("active", True) else "выключена"}')
+        if p['kind'] == 'treasury':
+            text += f' · сокровищница {p["treasury"]} + герой'
+        if p.get('quick'):
+            return text + '\nРегистрация по типу и координатам; время предварительное.'
+        return text + f'\nАрена {p["arena"]} · скорость {p["speed"]} · сила {p["power"]:,} · катапульт {p["cats"]}'
 
-    def fields(self, kind):
-        fields = ['coords', 'arena', 'speed']
-        if kind in ('off', 'horse'):
-            fields += ['power']
-        if kind in ('off', 'cata'):
-            fields += ['cats']
-        if kind != 'treasury':
-            fields += ['hero']
-        if kind in ('off', 'horse', 'treasury'):
-            fields += ['treasury']
-        fields += ['boots', 'multiplier', 'ready']
-        return fields
-
-    def ask_point(self, uid, s):
-        f = self.fields(s['point']['kind'])[s['step']]
-        prompts = {
-            'coords': 'Координаты деревни, например (74|17).', 'arena': 'Уровень арены: 0–20.',
-            'speed': 'Базовая скорость самого медленного юнита/героя в волне, без арены, сапог и артефакта. Для катапульт на ×1 — 3.',
-            'power': 'Итоговая сила атаки пробоя целым числом. Возьмите её из расчёта состава с героем и снаряжением. Это не число воинов.',
-            'cats': 'Сколько катапульт доступно для этой волны?',
-            'hero': 'Герой участвует в этой волне? Тогда он будет занят этой задачей на всю операцию.',
-            'treasury': 'Уровень ПУСТОЙ сокровищницы в этой деревне. Для захвата здесь должен быть доступен герой.',
-            'boots': 'Бонус сапог после первых 20 клеток. Без героя выберите 0.',
-            'multiplier': 'Множитель скорости от уже активного артефакта. Обычно 1.',
-            'ready': 'Когда эта точка и указанный герой будут готовы к отправке? Нажмите «Сейчас» либо введите ДД.ММ.ГГГГ ЧЧ:ММ:СС (МСК).'}
-        choices = {'hero': [('Да', '1'), ('Нет', '0')],
-                   'treasury': [('Нет', '0'), ('10', '10'), ('20', '20')],
-                   'boots': [('0', '0'), ('25%', '0.25'), ('50%', '0.5'), ('75%', '0.75')],
-                   'multiplier': [('1', '1'), ('1.5', '1.5'), ('2', '2')], 'ready': [('Сейчас', 'now')]}
-        if s['point']['kind'] == 'treasury' and f == 'treasury':
-            choices[f] = [('10', '10'), ('20', '20')]
-        rows = [[button(a, f'input:{s["nonce"]}:{s["step"]}:{v}') for a, v in choices[f]]] if f in choices else None
-        self.session(uid, s)
-        self.send(uid, f'<b>{KINDS[s["point"]["kind"]]} · шаг {s["step"]+1}/{len(self.fields(s["point"]["kind"]))}</b>\n' + prompts[f], rows)
-
-    def input_point(self, uid, text):
+    def quick_register(self, uid, text, nickname=None, edit=None):
         self.mutable()
-        s = self.session(uid)
-        p = s['point']
-        f = self.fields(p['kind'])[s['step']]
-        if f == 'coords':
-            p['x'], p['y'] = coords(text)
-        elif f == 'ready':
-            p['ready'] = 0 if text.lower() == 'now' else parse_date(text)
-        elif f == 'hero':
-            if text not in ('0', '1'):
-                raise ValueError('Выберите «Да» или «Нет».')
-            p[f] = text == '1'
-        else:
-            try:
-                v = float(text.replace(',', '.')) if f in ('speed', 'boots', 'multiplier') else int(text.replace(' ', ''))
-            except ValueError:
-                raise ValueError('Введите число либо используйте кнопку.') from None
-            bounds = {'arena': (0, 20), 'speed': (1, 100), 'power': (1, 10**10), 'cats': (1, 10**6),
-                      'treasury': (0, 20), 'boots': (0, .75), 'multiplier': (1, 2)}
-            lo, hi = bounds[f]
-            if not lo <= v <= hi:
-                raise ValueError(f'Значение должно быть от {lo} до {hi}.')
-            if f in ('treasury', 'boots', 'multiplier') and v not in {'treasury': (0, 10, 20), 'boots': (0, .25, .5, .75), 'multiplier': (1, 1.5, 2)}[f]:
-                raise ValueError('Выберите значение кнопкой.')
-            if f == 'speed' and p['kind'] in ('off', 'cata') and v > 3:
-                raise ValueError('Для волны с катапультами базовая скорость не выше 3. Бонус артефакта вводится отдельно.')
-            if f == 'treasury' and p['kind'] == 'treasury' and v == 0:
-                raise ValueError('Для захватчика нужна сокровищница уровня 10 или 20.')
-            if f == 'boots' and not p['hero'] and v:
-                raise ValueError('Сапоги учитываются только при участии героя.')
-            p[f] = v
-        s['step'] += 1
-        if s['step'] < len(self.fields(p['kind'])):
-            self.ask_point(uid, s)
-            return
-        validate_point(p)
-        # A village is a single shared resource, even when registered in several roles.
-        collision = next((q for q in self.points() if q['x'] == p['x'] and q['y'] == p['y'] and q['owner'] != p['owner']), None)
-        if collision:
-            raise ValueError('Эта деревня уже зарегистрирована другим участником. Обратитесь к координатору.')
+        entries = parse_points(text)
+        if edit and len(entries) != 1:
+            raise ValueError('Для изменения одной точки отправьте одну строку.')
+        user = self.db.execute('SELECT nick FROM users WHERE id=?', (uid,)).fetchone()
+        nick = user[0] if user else (nickname or f'Участник {uid}')
+        owner = uid
+        if edit:
+            old = next((p for p in self.points() if p['id'] == edit), None)
+            if not old or (old['owner'] != uid and not self.admin(uid)):
+                raise ValueError('Точка недоступна.')
+            owner, nick = old['owner'], old['nick']
+        known = self.points()
+        for entry in entries:
+            if any(p['x'] == entry['x'] and p['y'] == entry['y'] and p['owner'] != owner for p in known):
+                raise ValueError('Одна из деревень уже зарегистрирована другим участником. Ничего не сохранено.')
+        saved = []
         with self.db:
-            if s.get('edit'):
-                self.db.execute('UPDATE points SET data=? WHERE id=? AND owner=?', (json.dumps(p), s['edit'], p['owner']))
-                ident = s['edit']
-            else:
-                ident = self.db.execute('INSERT INTO points(owner,data) VALUES(?,?)', (p['owner'], json.dumps(p))).lastrowid
+            for entry in entries:
+                previous = next((p for p in known if p['owner'] == owner and p['x'] == entry['x'] and p['y'] == entry['y'] and p['kind'] == entry['kind']), None)
+                if previous:
+                    point = dict(previous)
+                    point.update({k: v for k, v in entry.items() if k != 'treasury' or entry['kind'] == 'treasury'}, active=True)
+                else:
+                    point = dict(entry, owner=owner, nick=nick, arena=0,
+                                 speed={'horse': 9, 'cata': 3, 'off': 3, 'treasury': 14}[entry['kind']],
+                                 power=0, cats=0, hero=entry['kind'] == 'treasury',
+                                 boots=0, multiplier=1, ready=0, active=True, quick=True)
+                ident = edit or (previous['id'] if previous else None)
+                if ident:
+                    self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(point), ident))
+                else:
+                    ident = self.db.execute('INSERT INTO points(owner,data) VALUES(?,?)', (owner, json.dumps(point))).lastrowid
+                point['id'] = ident
+                known = [p for p in known if p['id'] != ident] + [point]
+                saved.append(point)
             self.db.execute('DELETE FROM sessions WHERE uid=?', (uid,))
             self.changed()
-            self.record(uid, f'point saved {ident}')
-        self.send(uid, '✅ Точка сохранена.\n' + self.point_text(dict(p, id=ident)), [[button('➕ Ещё точка', 'add'), button('🏠 Меню', 'menu')]])
-
-    def new_point(self, uid, kind, edit=None):
-        self.mutable()
-        if kind not in KINDS:
-            raise ValueError('Неизвестный тип точки.')
-        user = self.db.execute('SELECT nick FROM users WHERE id=?', (uid,)).fetchone()
-        if not user:
-            self.session(uid, {'mode': 'nick'})
-            self.send(uid, 'Сначала введите игровой ник, затем снова нажмите «Добавить точку».')
-            return
-        p = {'kind': kind, 'owner': uid, 'nick': user[0], 'cats': 0, 'power': 0, 'hero': kind == 'treasury',
-             'treasury': 0, 'boots': 0, 'multiplier': 1, 'ready': 0, 'active': True}
-        if edit:
-            p['owner'], p['nick'] = edit['owner'], edit['nick']
-        s = {'mode': 'point', 'point': p, 'step': 0, 'edit': edit['id'] if edit else None,
-             'nonce': os.urandom(3).hex()}
-        self.ask_point(uid, s)
+            self.record(uid, 'quick registration ' + ','.join(str(p['id']) for p in saved))
+        labels = [f'#{p["id"]} {KINDS[p["kind"]]} ' + (str(p['treasury']) + ' ' if p['kind'] == 'treasury' else '') + f'({p["x"]}|{p["y"]})' for p in saved]
+        self.send(uid, '✅ Сохранено:\n' + '\n'.join(labels), [[button('📍 Мои точки', 'points'), button('➕ Ещё', 'add')]])
 
     def configure(self, uid):
         self.require_admin(uid)
@@ -429,6 +419,10 @@ class Bot:
         if result['candidate_limit']:
             text += '\nДля скорости ограничен набор вариантов на цель.'
         text += '\nПриоритет: число целей 1 → 2 → 3, затем суммарное время захвата, затем сила задействованных пробоев.\n'
+        if any(w.get('provisional') for c in result['choices'] for w in c['waves']):
+            text += ('\n⚠️ Предварительный план по типам и координатам: у новых точек арена 0; '
+                     'скорость конки 9, катапульт 3, героя 14. Сила пробоя и число катапульт не подтверждены. '
+                     'Координатор проверяет достаточность войск, игроки сверяют время пути в игре.\n')
         for c in result['choices']:
             t = result['targets'][str(c['target'])]
             text += f'\n<b>({t["x"]}|{t["y"]}) {esc(t["name"])} · П{t["priority"]} · захват {date(c["arrival"])}</b>\n'
@@ -454,6 +448,8 @@ class Bot:
             text += f'Катапульт: {w["cats"]}, цель — ТОЛЬКО сокровищница; с сопровождением.\n'
         if w['power']:
             text += f'Зарегистрированная сила волны: {w["power"]:,}.\n'
+        if w.get('provisional'):
+            text += '⚠️ Время предварительное по типу и координатам. Сила пробоя и наличие нужных катапульт проверяются координатором.\n'
         if w['role'] in ('capture', 'all'):
             text += 'Проверьте пустую сокровищницу нужного уровня и выживание героя.\n'
         text += 'Перед отправкой сверяйте время пути в игре. Если оно отличается — сообщите координатору.\n' + STATUS[task['status']]
@@ -541,7 +537,7 @@ class Bot:
     def group_menu(self):
         self.send(GROUP, '<b>🏺 Координатор артефактов</b>\n'
                   'Зарегистрируйте катоточки, оффки, конки и сокровищницы заранее. '
-                  'Регистрация и задания — в личных сообщениях бота. Время в планах — МСК.',
+                  'Регистрация и задания — в личных сообщениях бота. Время в планах — серверное.',
                   [[{'text': '📍 Регистрация и мои задания', 'url': f'https://t.me/{USERNAME}?start=register'}]])
 
     def handle(self, update):
@@ -572,7 +568,7 @@ class Bot:
                     return
                 self.callback(uid, raw[4:])
             else:
-                self.message(uid, msg.get('text', '').strip())
+                self.message(uid, msg.get('text', '').strip(), sender.get('first_name'))
         except ValueError as error:
             self.send(uid, esc(error))
 
@@ -590,22 +586,20 @@ class Bot:
             self.send(uid, 'Введите ваш точный игровой ник. Один игровой аккаунт — один профиль Telegram.')
         elif action == 'add':
             self.mutable()
-            self.clear_session(uid)
-            self.send(uid, 'Какую точку добавляем?', [[button(v, 'kind:' + k)] for k, v in KINDS.items()])
-        elif action == 'kind':
-            self.new_point(uid, parts[1])
-        elif action == 'input':
-            s = self.session(uid)
-            if not s or s.get('mode') != 'point' or parts[1] != s.get('nonce') or int(parts[2]) != s['step']:
-                raise ValueError('Это кнопка предыдущего шага. Используйте последнее сообщение.')
-            self.input_point(uid, parts[3])
+            self.session(uid, {'mode': 'quick'})
+            self.send(uid, QUICK_EXAMPLES)
+        elif action in ('kind', 'input'):
+            self.mutable()
+            self.session(uid, {'mode': 'quick'})
+            self.send(uid, 'Регистрация теперь одним сообщением.\n' + QUICK_EXAMPLES)
         elif action in ('toggle', 'edit'):
             self.mutable()
             p = next((p for p in self.points() if p['id'] == int(parts[1])), None)
             if not p or (p['owner'] != uid and not self.admin(uid)):
                 raise ValueError('Точка недоступна.')
             if action == 'edit':
-                self.new_point(uid, p['kind'], p)
+                self.session(uid, {'mode': 'quick', 'edit': p['id']})
+                self.send(uid, 'Введите новый тип и координаты одной строкой.\n' + QUICK_EXAMPLES)
             else:
                 p['active'] = not p.get('active', True)
                 with self.db:
@@ -619,10 +613,10 @@ class Bot:
             prompts = {
                 'configure': 'Введите пять целых чисел через пробел: минимальная сила для малого, большого, уникального; минимум катапульт; интервал волн в секундах. '
                              'Первые три значения задайте по разведке/симулятору. Катапульт обычно 55 или больше с запасом; интервал от 1 до 60 секунд.',
-                'release': 'Введите объявленное время появления артефактов: ДД.ММ.ГГГГ ЧЧ:ММ:СС (МСК).',
+                'release': 'Введите объявленное время появления артефактов: ДД.ММ.ГГГГ ЧЧ:ММ:СС (серверное время).',
                 'import': 'Вставьте цели, по одной в строке:\n<code>(25|38); малый; обучение; 1\n(42|17); большой; диета; 2\n(12|9); уникальный; скорость; 1</code>\n'
                           'Приоритет: 1 — главный, 2 — обычный, 3 — по возможности. '
-                          'Можно добавить пятое поле: крайнее время захвата ДД.ММ.ГГГГ ЧЧ:ММ:СС (МСК). '
+                          'Можно добавить пятое поле: крайнее время захвата ДД.ММ.ГГГГ ЧЧ:ММ:СС (серверное время). '
                           'Совпавшие координаты обновляются; остальные цели сохраняются. Удаление: /remove_target ID.'}
             self.send(uid, prompts[action])
         elif action == 'publish':
@@ -643,7 +637,7 @@ class Bot:
                       'Сначала согласуйте завершение со всеми участниками. Для подтверждения введите:\n'
                       f'<code>ЗАВЕРШИТЬ {p["id"]}</code>')
 
-    def message(self, uid, text):
+    def message(self, uid, text, nickname=None):
         if not text:
             return
         cmd = text.split()[0].split('@')[0]
@@ -656,6 +650,32 @@ class Bot:
             return
         if cmd == '/id':
             self.send(uid, f'Ваш Telegram ID: <code>{uid}</code>')
+            return
+        if cmd == '/params':
+            self.require_admin(uid)
+            self.mutable()
+            args = text.split()
+            if len(args) not in (6, 8):
+                raise ValueError('/params ID АРЕНА СКОРОСТЬ СИЛА КАТАПУЛЬТЫ [ГЕРОЙ_0_1 САПОГИ_0_0.25_0.5_0.75]. Необязательно: уточняет точку без пошаговой анкеты.')
+            try:
+                ident, arena = int(args[1]), int(args[2])
+                speed, power, cats = float(args[3]), int(args[4]), int(args[5])
+                point = next((p for p in self.points() if p['id'] == ident), None)
+                if not point:
+                    raise ValueError('Точка не найдена.')
+                point.update(arena=arena, speed=speed, power=power, cats=cats, quick=False)
+                if len(args) == 8:
+                    if args[6] not in ('0', '1'):
+                        raise ValueError('Герой: 0 или 1.')
+                    point.update(hero=args[6] == '1', boots=float(args[7]))
+                validate_point(point)
+            except (ValueError, OverflowError) as error:
+                raise ValueError('Не удалось уточнить точку: ' + str(error)) from None
+            with self.db:
+                self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(point), ident))
+                self.changed()
+                self.record(uid, f'point parameters {ident}')
+            self.send(uid, 'Параметры уточнены.\n' + self.point_text(point))
             return
         if cmd == '/coordinator':
             if uid != OWNER:
@@ -686,11 +706,11 @@ class Bot:
             return
         s = self.session(uid)
         if not s:
-            self.send(uid, 'Откройте /start и выберите действие.')
+            self.quick_register(uid, text, nickname)
             return
         mode = s['mode']
-        if mode == 'point':
-            self.input_point(uid, text)
+        if mode in ('quick', 'point'):
+            self.quick_register(uid, text, nickname, s.get('edit'))
             return
         if mode == 'nick':
             self.mutable()
@@ -769,7 +789,7 @@ class Bot:
         if now - self.get('backup_at', 0) > 86400:
             backup = self.path.parent / 'backups'
             backup.mkdir(mode=0o700, exist_ok=True)
-            dest = backup / ('coordinator-' + datetime.fromtimestamp(now, MSK).strftime('%Y%m%d') + '.sqlite')
+            dest = backup / ('coordinator-' + datetime.fromtimestamp(now, SERVER_TZ).strftime('%Y%m%d') + '.sqlite')
             connection = sqlite3.connect(dest)
             try:
                 self.db.backup(connection)
