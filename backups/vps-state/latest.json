@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-11-30T17:19:11.499580+00:00",
+  "created_at": "2026-11-30T18:19:18.397587+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -7759,7 +7759,7 @@
       "-16|38": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:27:20+03:00",
         "map_missing": false,
@@ -7778,7 +7778,7 @@
       "-1|-47": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:28:29+03:00",
         "map_missing": false,
@@ -7797,7 +7797,7 @@
       "-25|66": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:26:44+03:00",
         "map_missing": false,
@@ -7816,7 +7816,7 @@
       "-5|71": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:29:58+03:00",
         "map_missing": false,
@@ -7835,7 +7835,7 @@
       "107|194": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T12:55:10+00:00",
         "map_missing": false,
@@ -7854,7 +7854,7 @@
       "10|-25": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:03:51+03:00",
         "map_missing": false,
@@ -7873,7 +7873,7 @@
       "10|-35": {
         "alliance": "",
         "alliance_id": 0,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:16:32+03:00",
         "map_missing": false,
@@ -7892,7 +7892,7 @@
       "11|36": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:03:33+00:00",
         "map_missing": false,
@@ -7911,7 +7911,7 @@
       "137|142": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:55:21+00:00",
         "map_missing": false,
@@ -7930,7 +7930,7 @@
       "137|143": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T12:56:11+00:00",
         "map_missing": false,
@@ -7949,7 +7949,7 @@
       "13|-19": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:02:40+03:00",
         "map_missing": false,
@@ -7968,7 +7968,7 @@
       "15|-33": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:09:05+03:00",
         "map_missing": false,
@@ -7987,7 +7987,7 @@
       "17|-25": {
         "alliance": "RK2",
         "alliance_id": 44,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:05:57+03:00",
         "map_missing": false,
@@ -8006,7 +8006,7 @@
       "17|-30": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:07:57+03:00",
         "map_missing": false,
@@ -8022,29 +8022,10 @@
         "x": 17,
         "y": -30
       },
-      "183|95": {
-        "alliance": "KIND",
-        "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
-        "comment": "",
-        "created_at": "2026-11-24T08:57:22+00:00",
-        "map_missing": false,
-        "player": "umbria",
-        "player_id": 1507,
-        "population": 573,
-        "priority": 5,
-        "tribe_id": 2,
-        "type": "Столица",
-        "updated_at": "2026-11-24T08:57:22+00:00",
-        "village": "Aldea nueva ⚡",
-        "village_id": 31270,
-        "x": 183,
-        "y": 95
-      },
       "186|98": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:59:29+00:00",
         "map_missing": false,
@@ -8063,7 +8044,7 @@
       "189|178": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:58:37+00:00",
         "map_missing": false,
@@ -8082,7 +8063,7 @@
       "18|-34": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:09:50+03:00",
         "map_missing": false,
@@ -8101,7 +8082,7 @@
       "190|178": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:00:43+00:00",
         "map_missing": false,
@@ -8120,7 +8101,7 @@
       "190|83": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:56:46+00:00",
         "map_missing": false,
@@ -8139,7 +8120,7 @@
       "190|87": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:57:45+00:00",
         "map_missing": false,
@@ -8158,7 +8139,7 @@
       "196|84": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:02:17+00:00",
         "map_missing": false,
@@ -8177,7 +8158,7 @@
       "19|-32": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:11:57+03:00",
         "map_missing": false,
@@ -8196,7 +8177,7 @@
       "21|60": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:08:45+00:00",
         "map_missing": false,
@@ -8215,7 +8196,7 @@
       "22|146": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:22+00:00",
         "map_missing": false,
@@ -8234,7 +8215,7 @@
       "24|-29": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:12:53+03:00",
         "map_missing": false,
@@ -8253,7 +8234,7 @@
       "25|-28": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:15:43+03:00",
         "map_missing": false,
@@ -8272,7 +8253,7 @@
       "26|-27": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:14:44+03:00",
         "map_missing": false,
@@ -8291,7 +8272,7 @@
       "26|143": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:02+00:00",
         "map_missing": false,
@@ -8310,7 +8291,7 @@
       "30|-20": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:17:43+03:00",
         "map_missing": false,
@@ -8329,7 +8310,7 @@
       "30|57": {
         "alliance": "world",
         "alliance_id": 2,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:04:49+00:00",
         "map_missing": false,
@@ -8340,7 +8321,7 @@
         "tribe_id": 2,
         "type": "Обычная",
         "updated_at": "2026-11-27T13:04:49+00:00",
-        "village": "00",
+        "village": "B15",
         "village_id": 27603,
         "x": 30,
         "y": 57
@@ -8348,7 +8329,7 @@
       "31|60": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:07:09+00:00",
         "map_missing": false,
@@ -8367,7 +8348,7 @@
       "32|-22": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:18:52+03:00",
         "map_missing": false,
@@ -8386,7 +8367,7 @@
       "32|56": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:07:45+00:00",
         "map_missing": false,
@@ -8403,20 +8384,20 @@
         "y": 56
       },
       "35|60": {
-        "alliance": "KIND",
-        "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance": "Fun Е",
+        "alliance_id": 11,
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-27T13:04:05+00:00",
         "map_missing": false,
-        "player": "DavieNew",
-        "player_id": 2071,
+        "player": "tansatresna",
+        "player_id": 2296,
         "population": 921,
         "priority": 1,
         "tribe_id": 3,
         "type": "Обычная",
         "updated_at": "2026-11-27T13:04:05+00:00",
-        "village": "DN-I",
+        "village": "tansa 7",
         "village_id": 28793,
         "x": 35,
         "y": 60
@@ -8424,7 +8405,7 @@
       "75|72": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T09:00:39+00:00",
         "map_missing": false,
@@ -8443,7 +8424,7 @@
       "76|66": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-24T09:00:05+00:00",
         "map_missing": false,
@@ -8462,7 +8443,7 @@
       "9|-33": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-11-29.sql",
+        "alliance_snapshot": "map_2026-11-30.sql",
         "comment": "",
         "created_at": "2026-11-18T11:07:24+03:00",
         "map_missing": false,
