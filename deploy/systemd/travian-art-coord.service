@@ -1,0 +1,24 @@
+[Unit]
+Description=Travian artefact coordinator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=travian-art-coord
+StateDirectoryMode=0700
+WorkingDirectory=/opt/travian-discord-bot
+EnvironmentFile=/etc/travian-art-coord-token.env
+Environment=ART_COORD_DATA_DIR=/var/lib/travian-art-coord
+ExecStart=/usr/bin/python3 /opt/travian-discord-bot/artifact_coord_bot.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
