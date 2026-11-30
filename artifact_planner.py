@@ -44,13 +44,13 @@ def validate_point(p):
         raise ValueError('Неверная сила армии или число катапульт.')
     if p.get('treasury', 0) not in (0, 10, 20):
         raise ValueError('Сокровищница: 0, 10 или 20.')
-    if p['kind'] in ('off', 'horse') and not p.get('power'):
+    if p['kind'] in ('off', 'horse') and not p.get('power') and not p.get('quick'):
         raise ValueError('Для пробоя укажите силу атаки.')
-    if p['kind'] == 'off' and not p.get('cats'):
+    if p['kind'] == 'off' and not p.get('cats') and not p.get('quick'):
         raise ValueError('У оффки с катапультами должны быть катапульты.')
     if p['kind'] == 'horse' and p.get('cats', 0):
         raise ValueError('Конка не должна содержать катапульты.')
-    if p['kind'] == 'cata' and not p.get('cats'):
+    if p['kind'] == 'cata' and not p.get('cats') and not p.get('quick'):
         raise ValueError('Укажите число катапульт.')
     if p['kind'] == 'treasury' and (not p.get('hero') or not p.get('treasury')):
         raise ValueError('Для захватчика нужны герой и пустая сокровищница.')
@@ -62,14 +62,14 @@ def validate_point(p):
 
 def candidates(points, target, settings, start, cap=160):
     threshold = settings['power'].get(target['size'], 0)
-    if not threshold:
+    if not threshold and not any(p.get('quick') and p['kind'] in ('off', 'horse') and p.get('active', True) for p in points):
         return [], 'Не задан минимальный пробой для этого размера.', False
     gap = settings['gap']
     cats_needed = settings['cats']
     level = 10 if target['size'] == 'small' else 20
     eligible = [p for p in points if p.get('active', True)]
-    cleaners = [p for p in eligible if p['kind'] in ('off', 'horse') and p['power'] >= threshold]
-    siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p['cats'] >= cats_needed]
+    cleaners = [p for p in eligible if p['kind'] in ('off', 'horse') and (p.get('quick') or (threshold and p['power'] >= threshold))]
+    siege = [p for p in eligible if p['kind'] in ('off', 'cata') and (p.get('quick') or p['cats'] >= cats_needed)]
     holders = [p for p in eligible if p.get('hero') and p.get('treasury', 0) >= level]
     if not cleaners:
         return [], 'Нет свободного пробоя нужной силы.', False
@@ -91,8 +91,9 @@ def candidates(points, target, settings, start, cap=160):
         return {'point': p['id'], 'owner': p['owner'], 'nick': p['nick'],
                 'x': p['x'], 'y': p['y'], 'role': role,
                 'hero': p.get('hero', False) if hero is None else hero,
-                'cats': p.get('cats', 0) if role in ('combined', 'cata', 'all') else 0,
+                'cats': (p.get('cats') or cats_needed) if role in ('combined', 'cata', 'all') else 0,
                 'power': p.get('power', 0) if role != 'capture' else 0,
+                'provisional': bool(p.get('quick')),
                 'depart': int(arrival - times[p['id']]), 'arrive': int(arrival),
                 'travel': times[p['id']]}
 
