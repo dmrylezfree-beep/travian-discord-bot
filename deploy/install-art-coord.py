@@ -27,7 +27,7 @@ TOKEN = pathlib.Path('/etc/travian-art-coord-token.env')
 UNIT = pathlib.Path('/etc/systemd/system') / SERVICE
 SOURCES = ['artifact_planner.py', 'artifact_coord_bot.py']
 # Replaced with actual reviewed content hashes during packaging.
-EXPECTED = {'artifact_planner.py': 'c78229cbe55b1ce537dcf4807c9dd48e42a8e5febe2ee2cc533f7f10d9566e3c', 'artifact_coord_bot.py': '95f19eef0844b7b46e384a309f10308a74318dd5e1f43483a3ee5afc635d8291', 'test_artifact_coord.py': '70d31e1a07945eabb3ecc4f131693f7e6b4c0a3cfb9ac8caae5f629a014e171c', 'deploy/systemd/travian-art-coord.service': 'd1ca7ec77bcc4ed6383ab80a127a17d3dc791a4fded0feec2680af75126eeffd'}
+EXPECTED = {'artifact_planner.py': '18848ce0bed8c5518c0a3f3c9910c38128b4d78434d6fa7afd2b216c6d78cc0d', 'artifact_coord_bot.py': '1ab1ba51a346e11eb0d742550435f558d6ffaaf5bd59e41c08ddad25bf68b8fe', 'test_artifact_coord.py': '23e30a174d6382412f30003426844b7def82ea74b689596362ce481d60f906a1', 'deploy/systemd/travian-art-coord.service': 'd1ca7ec77bcc4ed6383ab80a127a17d3dc791a4fded0feec2680af75126eeffd'}
 
 
 def atomic(path, raw, mode=0o600):
