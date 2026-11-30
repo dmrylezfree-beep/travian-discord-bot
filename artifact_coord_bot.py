@@ -85,6 +85,195 @@ def parse_points(text):
     return parsed
 
 
+def coordinate_list(text):
+    text = clean_text(text).strip()
+    if re.fullmatch(r'[+\-\d\s]+', text):
+        parts = text.split()
+        if len(parts) % 2:
+            raise ValueError('Для каждой деревни нужны две координаты: 74 17. Для нескольких: 74 17 75 18.')
+        pairs = [coords(' '.join(parts[i:i+2])) for i in range(0, len(parts), 2)]
+    else:
+        pat = re.compile(r'\(?\s*[+-]?\d+\s*[|/,; ]\s*[+-]?\d+\s*\)?')
+        pairs, end = [], 0
+        for m in pat.finditer(text):
+            if text[end:m.start()].strip(' \r\n\t,;'):
+                raise ValueError('Введите только координаты: 74 17 или 74|17 75|18.')
+            pairs.append(coords(m[0]))
+            end = m.end()
+        if text[end:].strip(' \r\n\t,;'):
+            raise ValueError('Введите только координаты: 74 17 или 74|17 75|18.')
+    if not 1 <= len(pairs) <= 100:
+        raise ValueError('Введите от 1 до 100 пар координат.')
+    return list(dict.fromkeys(pairs))
+
+
+def sql_fields(row):
+    fields, buf, quote, escape = [], [], None, False
+    for c in row:
+        if escape:
+            buf.append(c)
+            escape = False
+        elif c == '\\':
+            buf.append(c)
+            escape = True
+        elif quote:
+            buf.append(c)
+            if c == quote:
+                quote = None
+        elif c in "'\"":
+            quote = c
+            buf.append(c)
+        elif c == ',':
+            fields.append(''.join(buf).strip())
+            buf = []
+        else:
+            buf.append(c)
+    fields.append(''.join(buf).strip())
+    def unquote(v):
+        if len(v) > 1 and v[0] == v[-1] == "'":
+            v = v[1:-1].replace("\\'", "'").replace('\\\\', '\\')
+        return html.unescape(v)
+    return [unquote(v) for v in fields]
+
+
+def world_rows(raw):
+    # Same public x_world columns used by alliance_ops_bot; no import with side effects.
+    for m in re.finditer(r'(?im)^\s*INSERT\s+INTO\s+`?x_world`?\s+VALUES\s*(.*)', raw):
+        line = m[1].strip()
+        if not line.endswith(';'):
+            raise ValueError('Снимок карты ещё записывается или повреждён. Повторите позже.')
+        buf, depth, quote, escape = [], 0, None, False
+        for c in line:
+            if escape:
+                if depth:
+                    buf.append(c)
+                escape = False
+            elif c == '\\':
+                if depth:
+                    buf.append(c)
+                escape = True
+            elif quote:
+                if depth:
+                    buf.append(c)
+                if c == quote:
+                    quote = None
+            elif c in "'\"":
+                quote = c
+                if depth:
+                    buf.append(c)
+            elif c == '(':
+                depth += 1
+                if depth == 1:
+                    buf = []
+                else:
+                    buf.append(c)
+            elif c == ')':
+                depth -= 1
+                if not depth:
+                    yield sql_fields(''.join(buf))
+                elif depth > 0:
+                    buf.append(c)
+            elif depth:
+                buf.append(c)
+        if depth or quote:
+            raise ValueError('Снимок карты повреждён. Повторите позже.')
+
+
+class WorldData:
+    """Read-only local world snapshot and live operations registrations."""
+    def __init__(self, root):
+        self.root = Path(root)
+        self.cache_key, self.villages, self.snapshot = None, {}, None
+
+    def load(self):
+        files = [p for p in (self.root/'data/snapshots').glob('**/map_*.sql')
+                 if re.fullmatch(r'map_\d{4}-\d{2}-\d{2}\.sql', p.name)]
+        if not files:
+            raise ValueError('На сервере нет снимка map.sql: определить владельца деревни пока невозможно.')
+        path = max(files, key=lambda p: p.name)
+        try:
+            st = path.stat()
+            key = (str(path), st.st_mtime_ns, st.st_size)
+            if key != self.cache_key:
+                index = {}
+                for f in world_rows(path.read_text(encoding='utf-8-sig')):
+                    if len(f) < 11:
+                        raise ValueError('Неверные столбцы снимка карты.')
+                    village = dict(x=int(f[1]), y=int(f[2]), tribe_id=int(f[3]), village_id=int(f[4]),
+                                   village=f[5], player_id=int(f[6]), nick=f[7], alliance_id=int(f[8]), alliance=f[9], snapshot=path.name)
+                    index[(village['x'], village['y'])] = village
+                if not index:
+                    raise ValueError('Снимок карты пуст или не содержит таблицу x_world.')
+                self.villages, self.snapshot, self.cache_key = index, path.name, key
+        except OSError:
+            raise ValueError('Нет доступа к снимку карты на VPS. Сообщите координатору.') from None
+        return self.villages
+
+    def offers(self):
+        path = self.root/'data/alliance_ops/offers.json'
+        try:
+            data = json.loads(path.read_text(encoding='utf-8-sig'))
+        except FileNotFoundError:
+            return {}
+        except OSError:
+            raise ValueError('Нет доступа к данным арены опер-бота на VPS. Сообщите координатору.') from None
+        except (ValueError, UnicodeError):
+            raise ValueError('Опер-бот обновляет данные. Повторите ввод через несколько секунд.') from None
+        if not isinstance(data, dict):
+            raise ValueError('Не распознан формат офферов опер-бота.')
+        return {key: v for key, v in data.items() if isinstance(v, dict) and not v.get('deleted_at')}
+
+    def resolve(self, pairs, strict=True):
+        villages = self.load()
+        offers = self.offers()
+        matching, contacts = {}, {}
+        for key, offer in offers.items():
+            try:
+                xy = (int(offer['x']), int(offer['y']))
+                village = villages.get(xy)
+                if not village:
+                    continue
+                if offer.get('village_id') is not None and int(offer['village_id']) != village['village_id']:
+                    continue
+                # Ignore old registrations when that village changed its game owner.
+                if offer.get('player_id') is not None:
+                    if int(offer['player_id']) != village['player_id']:
+                        continue
+                elif str(offer.get('player', '')).casefold() != village['nick'].casefold():
+                    continue
+                tg = int(offer.get('telegram_id') or str(key).split('_', 1)[0])
+                if tg <= 0:
+                    continue
+                contacts.setdefault(village['player_id'], set()).add(tg)
+                arena = int(offer['arena'])
+                if 0 <= arena <= 20:
+                    matching.setdefault(xy, set()).add(arena)
+            except (KeyError, ValueError, TypeError):
+                continue
+        result = []
+        for xy in pairs:
+            v = villages.get(xy)
+            if not v:
+                if not strict:
+                    result.append(None)
+                    continue
+                raise ValueError(f'Деревня ({xy[0]}|{xy[1]}) не найдена в последнем снимке мира. Ничего не сохранено.')
+            if v['player_id'] <= 0 or v['tribe_id'] in (4, 5):
+                if not strict:
+                    result.append(None)
+                    continue
+                raise ValueError(f'({xy[0]}|{xy[1]}) — деревня натар/природы. Выберите деревню игрока.')
+            v = dict(v)
+            arenas = matching.get(xy, set())
+            v['ops_arena'] = next(iter(arenas)) if len(arenas) == 1 else None
+            if len(arenas) > 1:
+                raise ValueError(f'У ({xy[0]}|{xy[1]}) разные арены в опер-боте. Исправьте дубли там.')
+            owners = contacts.get(v['player_id'], set())
+            v['ops_contact'] = next(iter(owners)) if len(owners) == 1 else None
+            result.append(v)
+        return result
+
+
 def button(label, data):
     return {'text': label, 'callback_data': 'art:' + data}
 
@@ -143,9 +332,10 @@ class Telegram:
 
 
 class Bot:
-    def __init__(self, path, call, clock=time.time):
+    def __init__(self, path, call, clock=time.time, world=None):
         self.call, self.clock = call, clock
         self.path = Path(path)
+        self.world = world or WorldData(Path(__file__).resolve().parent)
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.execute('PRAGMA journal_mode=WAL')
@@ -166,7 +356,7 @@ class Bot:
         self.migrate_ui()
 
     def migrate_ui(self):
-        if self.get('ui_version', 1) >= 2:
+        if self.get('ui_version', 1) >= 3:
             return
         # Epoch values are already absolute: changing display must not move any wave.
         with self.db:
@@ -182,11 +372,11 @@ class Bot:
                     prefix = '⏰ Напоминание. Время сервера Travian.\n' if row['tag'].startswith('remind:') else ''
                     self.db.execute('UPDATE outbox SET text=?,rows=? WHERE id=?',
                                     (prefix + self.task_text(task), json.dumps(self.task_rows(task)), row['id']))
-            for row in self.db.execute("SELECT DISTINCT t.owner FROM tasks t JOIN plans p ON p.id=t.plan WHERE p.phase='published'"):
+            for row in self.db.execute("SELECT DISTINCT t.owner FROM tasks t JOIN plans p ON p.id=t.plan WHERE p.phase='published'") if self.get('ui_version', 1) < 2 else []:
                 self.queue(f'timezone-v2:{row[0]}', row[0],
                            'Время в боте теперь серверное Travian (Europe/London). '
                            'Моменты отправки и прихода существующих заданий не изменены. Откройте «Мои задания» для обновлённого отображения.')
-            self.put('ui_version', 2)
+            self.put('ui_version', 3)
 
     def get(self, k, default=None):
         row = self.db.execute('SELECT v FROM meta WHERE k=?', (k,)).fetchone()
@@ -268,35 +458,54 @@ class Bot:
         with self.db:
             self.db.execute('DELETE FROM sessions WHERE uid=?', (uid,))
 
+    def type_rows(self, edit=None):
+        suffix = ':' + str(edit) if edit else ''
+        return [[button('🐎 Конка', 'choose:horse:0' + suffix), button('🎯 Катоточка', 'choose:cata:0' + suffix)],
+                [button('⚔️ Оффка с катапультами', 'choose:off:0' + suffix)],
+                [button('🏺 Сокровищница 10 + герой', 'choose:treasury:10' + suffix)],
+                [button('🏺 Сокровищница 20 + герой', 'choose:treasury:20' + suffix)]]
+
+    def type_menu(self, uid, edit=None):
+        self.send(uid, '<b>Выберите тип точки</b>\nЗатем введите только координаты через пробел. '
+                  'Можно добавить несколько деревень выбранного типа; затем выбрать другой тип.', self.type_rows(edit))
+
     def menu(self, uid):
-        nick = self.db.execute('SELECT nick FROM users WHERE id=?', (uid,)).fetchone()
-        rows = [[button('➕ Добавить точку', 'add'), button('📍 Мои точки', 'points')],
-                [button('📋 Мои задания', 'mine'), button('✍️ Игровой ник', 'nick')],
-                [button('📖 Инструкция', 'help')]]
+        rows = self.type_rows() + [[button('📍 Мои точки', 'points'), button('📋 Мои задания', 'mine')],
+                                 [button('🔄 Синхронизировать арены', 'sync'), button('📖 Инструкция', 'help')]]
         if self.admin(uid):
             rows += [[button('👥 Все точки', 'allpoints'), button('🎯 Артефакты', 'targets')],
                      [button('⚙️ Настройки', 'settings'), button('🧮 Рассчитать', 'plan')],
                      [button('📊 Текущая операция', 'operation'), button('📣 Меню в тему', 'group')]]
-        self.send(uid, '<b>🏺 Координатор артефактов</b>\n' +
-                  (f'Игровой ник: {esc(nick[0])}' if nick else 'Точки можно добавить сразу; игровой ник — по желанию.') +
-                  '\nВсе даты и времена — серверные (Europe/London).\nБот рассчитывает задания. Отправка войск выполняется игроками вручную.', rows)
+        self.send(uid, '<b>🏺 Координатор артефактов</b>\n'
+                  'Выберите тип, затем введите координаты. Игрок и деревня определяются по снимку мира, '
+                  'арена — по координатам из опер-бота. Можно добавить несколько разных типов точек.\n'
+                  'Все даты и времена — серверные (Europe/London).', rows)
 
     def help(self, uid):
-        self.send(uid, '<b>Регистрация одним сообщением</b>\n' + QUICK_EXAMPLES +
-                  '\n\nИгровой ник можно указать отдельно, это необязательно. '
-                  'Один игровой аккаунт регистрируйте одним профилем Telegram: герой у аккаунта один. '
-                  'Бот распределяет задачи по типам и координатам; силу пробоя и наличие катапульт проверяет координатор. '
-                  'Без дополнительных данных время предварительное: арена 0, конка 9, катапульты 3, герой 14 клеток/час. '
-                  'Перед отправкой сверяйте время пути в игре. '
-                  'Координатор может уточнить параметры одной командой /params (подсказка при вводе команды). '
-                  'Ранее введённые подробные параметры сохранены.\n'
-                  'Все часы — серверные Travian (Europe/London), включая ввод дат. '
-                  '/cancel отменяет текущий ввод.', [[button('🏠 Меню', 'menu')]])
+        self.send(uid, '<b>Как добавить точки</b>\n'
+                  '1. Выберите тип в меню: конка, катоточка, оффка с катапультами или сокровищница 10/20 + герой.\n'
+                  '2. Введите координаты: <code>74 17</code>. Несколько деревень одного типа: <code>74 17 75 18</code> '
+                  'или <code>74|17 75|18</code>.\n'
+                  '3. Для другого типа снова выберите кнопку. Все точки сохраняются.\n\n'
+                  'Владелец и игровой ник берутся из последнего снимка мира; вручную ник вводить не нужно. '
+                  'Арена синхронизируется с опер-ботом для ТОЙ ЖЕ деревни, в том числе перед расчётом и выдачей. '
+                  'Арена соседней деревни того же игрока не переносится. Если данных нет, это будет показано.\n'
+                  'При наличии однозначной связи с игроком в опер-боте задания направляются этому Telegram-профилю; '
+                  'иначе их получает добавивший точку. Один герой учитывается на игровой аккаунт, даже если его деревни добавили разные участники.\n'
+                  'Без уточнения состава/снаряжения время предварительное: скорость конки 9, катапульт 3, героя 14. '
+                  'Силу пробоя и катапульты проверяет координатор. Перед отправкой сверяйте время пути в игре. '
+                  'Координатор может уточнить данные командой /params. '
+                  'Все часы — серверные Travian (Europe/London). /cancel отменяет текущий ввод.',
+                  [[button('🏠 Меню', 'menu')]])
 
     def point_list(self, uid, all_points=False, page=0):
         if all_points:
             self.require_admin(uid)
-        values = [p for p in self.points() if all_points or p['owner'] == uid]
+        try:
+            self.sync_points()
+        except ValueError as error:
+            self.send(uid, '⚠️ ' + esc(error) + '\nПоказаны сохранённые данные.')
+        values = [p for p in self.points() if all_points or p['owner'] == uid or p.get('registered_by') == uid]
         page = max(0, min(page, max(0, (len(values)-1)//8)))
         text = '<b>Зарегистрированные точки</b>\nВсего: ' + str(len(values)) + ('\nПока нет точек.' if not values else '')
         rows = []
@@ -315,56 +524,125 @@ class Bot:
         self.send(uid, text, rows)
 
     def point_text(self, p):
+        arena = f'{p["arena"]} · из опер-бота' if p.get('arena_source') == 'ops' else f'{p["arena"]} · задана ранее' if p.get('arena_source') == 'manual' else 'не найдена в опер-боте'
         text = (f'<b>#{p["id"]} {esc(p["nick"])} · {KINDS[p["kind"]]}</b>\n'
-                f'({p["x"]}|{p["y"]}) · {"активна" if p.get("active", True) else "выключена"}')
+                f'{esc(p.get("village", ""))} ({p["x"]}|{p["y"]}) · {"активна" if p.get("active", True) else "выключена"}\n'
+                f'🏟 Арена: {arena}')
         if p['kind'] == 'treasury':
-            text += f' · сокровищница {p["treasury"]} + герой'
+            text += f'\nСокровищница {p["treasury"]} + герой'
+        if p.get('source_error'):
+            text += '\n⚠️ ' + esc(p['source_error'])
         if p.get('quick'):
-            return text + '\nРегистрация по типу и координатам; время предварительное.'
-        return text + f'\nАрена {p["arena"]} · скорость {p["speed"]} · сила {p["power"]:,} · катапульт {p["cats"]}'
+            text += '\nВремя предварительное: состав и снаряжение не уточнены.'
+        else:
+            text += f'\nСкорость {p["speed"]} · сила {p["power"]:,} · катапульт {p["cats"]}'
+        return text
 
-    def quick_register(self, uid, text, nickname=None, edit=None):
+    def enrich_point(self, point, source):
+        point = dict(point)
+        point.setdefault('registered_by', point['owner'])
+        point.update({k: v for k, v in source.items() if not k.startswith('ops_')})
+        if source['ops_arena'] is not None:
+            point.update(arena=source['ops_arena'], arena_source='ops')
+        elif point.get('arena_source') == 'ops':
+            point.update(arena=0, arena_source='unknown')
+        elif not point.get('arena_source'):
+            point['arena_source'] = 'unknown' if point.get('quick') else 'manual'
+        if source['ops_contact']:
+            point.update(owner=source['ops_contact'], contact_source='ops')
+        else:
+            point.setdefault('contact_source', 'registered')
+        return point
+
+    def sync_points(self):
+        if self.db.execute("SELECT 1 FROM plans WHERE phase='published'").fetchone():
+            return 0  # Published departures are frozen; refresh before the next plan.
+        points = self.points()
+        if not points:
+            return 0
+        sources = self.world.resolve([(p['x'], p['y']) for p in points], strict=False)
+        changes = []
+        for p, source in zip(points, sources):
+            if source is None:
+                current = dict(p, active=False, source_error='Деревня не найдена среди деревень игроков в текущем снимке мира.')
+            elif ((p.get('player_id') and p['player_id'] != source['player_id']) or
+                  (p.get('village_id') and p['village_id'] != source['village_id'])):
+                current = dict(p, active=False, source_error='Владелец деревни изменился. Добавьте точку заново для подтверждения её возможностей.')
+            else:
+                current = self.enrich_point(p, source)
+            if current != p:
+                changes.append(current)
+        if changes:
+            with self.db:
+                for p in changes:
+                    self.db.execute('UPDATE points SET owner=?,data=? WHERE id=?', (p['owner'], json.dumps(p), p['id']))
+                self.changed()
+        return len(changes)
+
+    def select_type(self, uid, kind, level=0, edit=None):
         self.mutable()
-        entries = parse_points(text)
+        if kind not in KINDS or (kind == 'treasury' and level not in (10, 20)):
+            raise ValueError('Выберите тип кнопкой в меню.')
+        self.session(uid, {'mode': 'coordinates', 'kind': kind, 'treasury': level, 'edit': edit})
+        label = KINDS[kind] + (f' {level} + герой' if kind == 'treasury' else '')
+        self.send(uid, f'<b>{label}</b>\nВведите координаты через пробел: <code>74 17</code>.\n'
+                  'Несколько деревень: <code>74 17 75 18</code> или <code>74|17 75|18</code>. '
+                  'Игрок определится автоматически, арена загрузится из опер-бота.', [[button('⬅️ Другой тип', 'add')]])
+
+    def register_entries(self, uid, entries, edit=None):
+        self.mutable()
         if edit and len(entries) != 1:
-            raise ValueError('Для изменения одной точки отправьте одну строку.')
-        user = self.db.execute('SELECT nick FROM users WHERE id=?', (uid,)).fetchone()
-        nick = user[0] if user else (nickname or f'Участник {uid}')
-        owner = uid
-        if edit:
-            old = next((p for p in self.points() if p['id'] == edit), None)
-            if not old or (old['owner'] != uid and not self.admin(uid)):
-                raise ValueError('Точка недоступна.')
-            owner, nick = old['owner'], old['nick']
+            raise ValueError('Для изменения одной точки введите одну пару координат.')
+        sources = self.world.resolve([(p['x'], p['y']) for p in entries])
         known = self.points()
-        for entry in entries:
-            if any(p['x'] == entry['x'] and p['y'] == entry['y'] and p['owner'] != owner for p in known):
-                raise ValueError('Одна из деревень уже зарегистрирована другим участником. Ничего не сохранено.')
+        old = next((p for p in known if p['id'] == edit), None) if edit else None
+        if edit and (not old or not self.can_edit(uid, old)):
+            raise ValueError('Точка недоступна.')
         saved = []
+        # Resolve all villages and permissions before the first database write.
+        for entry, source in zip(entries, sources):
+            same = [p for p in known if (p['x'], p['y']) == (entry['x'], entry['y'])]
+            for previous in same:
+                if previous.get('player_id') not in (None, source['player_id']) and not self.can_edit(uid, previous):
+                    raise ValueError('Деревня зарегистрирована с другим владельцем. Обратитесь к координатору.')
+                if not self.can_edit(uid, previous):
+                    raise ValueError('Одна из деревень уже зарегистрирована другим участником. Ничего не сохранено.')
         with self.db:
-            for entry in entries:
-                previous = next((p for p in known if p['owner'] == owner and p['x'] == entry['x'] and p['y'] == entry['y'] and p['kind'] == entry['kind']), None)
-                if previous:
+            for entry, source in zip(entries, sources):
+                previous = next((p for p in known if p['x'] == entry['x'] and p['y'] == entry['y'] and p['kind'] == entry['kind']), None)
+                if (previous and previous.get('player_id') in (None, source['player_id']) and
+                        previous.get('village_id') in (None, source['village_id'])):
                     point = dict(previous)
                     point.update({k: v for k, v in entry.items() if k != 'treasury' or entry['kind'] == 'treasury'}, active=True)
+                    point.pop('source_error', None)
                 else:
-                    point = dict(entry, owner=owner, nick=nick, arena=0,
+                    point = dict(entry, owner=source['ops_contact'] or (old['owner'] if old else uid),
+                                 nick=source['nick'], arena=0,
                                  speed={'horse': 9, 'cata': 3, 'off': 3, 'treasury': 14}[entry['kind']],
-                                 power=0, cats=0, hero=entry['kind'] == 'treasury',
-                                 boots=0, multiplier=1, ready=0, active=True, quick=True)
+                                 power=0, cats=0, hero=entry['kind'] == 'treasury', boots=0,
+                                 multiplier=1, ready=0, active=True, quick=True)
+                point.setdefault('registered_by', uid)
+                point = self.enrich_point(point, source)
                 ident = edit or (previous['id'] if previous else None)
                 if ident:
-                    self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(point), ident))
+                    self.db.execute('UPDATE points SET owner=?,data=? WHERE id=?', (point['owner'], json.dumps(point), ident))
                 else:
-                    ident = self.db.execute('INSERT INTO points(owner,data) VALUES(?,?)', (owner, json.dumps(point))).lastrowid
+                    ident = self.db.execute('INSERT INTO points(owner,data) VALUES(?,?)', (point['owner'], json.dumps(point))).lastrowid
                 point['id'] = ident
                 known = [p for p in known if p['id'] != ident] + [point]
                 saved.append(point)
             self.db.execute('DELETE FROM sessions WHERE uid=?', (uid,))
             self.changed()
-            self.record(uid, 'quick registration ' + ','.join(str(p['id']) for p in saved))
-        labels = [f'#{p["id"]} {KINDS[p["kind"]]} ' + (str(p['treasury']) + ' ' if p['kind'] == 'treasury' else '') + f'({p["x"]}|{p["y"]})' for p in saved]
-        self.send(uid, '✅ Сохранено:\n' + '\n'.join(labels), [[button('📍 Мои точки', 'points'), button('➕ Ещё', 'add')]])
+            self.record(uid, 'registration ' + ','.join(str(p['id']) for p in saved))
+        self.send(uid, '✅ Сохранено:\n' + '\n\n'.join(self.point_text(p) for p in saved),
+                  [[button('➕ Добавить другой тип', 'add'), button('📍 Мои точки', 'points')]])
+
+    def can_edit(self, uid, point):
+        return self.admin(uid) or uid in (point['owner'], point.get('registered_by'))
+
+    def quick_register(self, uid, text, nickname=None, edit=None):
+        # Compatibility for previously accepted complete type/coordinate messages.
+        self.register_entries(uid, parse_points(text), edit)
 
     def configure(self, uid):
         self.require_admin(uid)
@@ -389,6 +667,7 @@ class Bot:
     def calculate(self, uid):
         self.require_admin(uid)
         self.mutable()
+        self.sync_points()
         s, targets = self.settings(), self.targets()
         if not targets:
             raise ValueError('Сначала внесите артефакты.')
@@ -420,7 +699,7 @@ class Bot:
             text += '\nДля скорости ограничен набор вариантов на цель.'
         text += '\nПриоритет: число целей 1 → 2 → 3, затем суммарное время захвата, затем сила задействованных пробоев.\n'
         if any(w.get('provisional') for c in result['choices'] for w in c['waves']):
-            text += ('\n⚠️ Предварительный план по типам и координатам: у новых точек арена 0; '
+            text += ('\n⚠️ Предварительный план: найденные арены взяты из опер-бота; без данных применяется арена 0. '
                      'скорость конки 9, катапульт 3, героя 14. Сила пробоя и число катапульт не подтверждены. '
                      'Координатор проверяет достаточность войск, игроки сверяют время пути в игре.\n')
         for c in result['choices']:
@@ -468,6 +747,7 @@ class Bot:
     def publish(self, uid, ident):
         self.require_admin(uid)
         self.mutable()
+        self.sync_points()
         p = self.plan(ident)
         if p['phase'] != 'draft' or p['revision'] != self.get('revision', 0):
             raise ValueError('План устарел. Рассчитайте заново.')
@@ -581,26 +861,34 @@ class Bot:
              'allpoints': lambda u: self.point_list(u, True, int(parts[1]) if len(parts)>1 else 0), 'targets': self.target_list,
              'settings': self.configure, 'plan': self.calculate, 'operation': self.operation}[action](uid)
         elif action == 'nick':
-            self.mutable()
-            self.session(uid, {'mode': 'nick'})
-            self.send(uid, 'Введите ваш точный игровой ник. Один игровой аккаунт — один профиль Telegram.')
+            self.send(uid, 'Игровой ник теперь определяется автоматически по координатам деревни.')
+            self.type_menu(uid)
         elif action == 'add':
             self.mutable()
-            self.session(uid, {'mode': 'quick'})
-            self.send(uid, QUICK_EXAMPLES)
+            self.clear_session(uid)
+            self.type_menu(uid)
+        elif action == 'choose':
+            self.select_type(uid, parts[1], int(parts[2]), int(parts[3]) if len(parts) > 3 else None)
         elif action in ('kind', 'input'):
-            self.mutable()
-            self.session(uid, {'mode': 'quick'})
-            self.send(uid, 'Регистрация теперь одним сообщением.\n' + QUICK_EXAMPLES)
+            self.type_menu(uid)
+        elif action == 'sync':
+            self.clear_session(uid)
+            if self.db.execute("SELECT 1 FROM plans WHERE phase='published'").fetchone():
+                self.send(uid, 'План уже выдан: его времена зафиксированы. Арены синхронизируются перед расчётом следующей операции.')
+                return
+            count = self.sync_points()
+            self.send(uid, f'Синхронизация завершена. Обновлено точек: {count}.')
+            self.point_list(uid)
         elif action in ('toggle', 'edit'):
             self.mutable()
             p = next((p for p in self.points() if p['id'] == int(parts[1])), None)
-            if not p or (p['owner'] != uid and not self.admin(uid)):
+            if not p or not self.can_edit(uid, p):
                 raise ValueError('Точка недоступна.')
             if action == 'edit':
-                self.session(uid, {'mode': 'quick', 'edit': p['id']})
-                self.send(uid, 'Введите новый тип и координаты одной строкой.\n' + QUICK_EXAMPLES)
+                self.type_menu(uid, edit=p['id'])
             else:
+                if p.get('source_error'):
+                    raise ValueError('Добавьте точку заново: сначала нужно подтвердить смену владельца.')
                 p['active'] = not p.get('active', True)
                 with self.db:
                     self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(p), p['id']))
@@ -663,7 +951,7 @@ class Bot:
                 point = next((p for p in self.points() if p['id'] == ident), None)
                 if not point:
                     raise ValueError('Точка не найдена.')
-                point.update(arena=arena, speed=speed, power=power, cats=cats, quick=False)
+                point.update(arena=arena, arena_source='manual', speed=speed, power=power, cats=cats, quick=False)
                 if len(args) == 8:
                     if args[6] not in ('0', '1'):
                         raise ValueError('Герой: 0 или 1.')
@@ -706,27 +994,16 @@ class Bot:
             return
         s = self.session(uid)
         if not s:
-            self.quick_register(uid, text, nickname)
+            self.type_menu(uid)
             return
         mode = s['mode']
-        if mode in ('quick', 'point'):
-            self.quick_register(uid, text, nickname, s.get('edit'))
+        if mode == 'coordinates':
+            entries = [dict(kind=s['kind'], treasury=s['treasury'], x=x, y=y) for x, y in coordinate_list(text)]
+            self.register_entries(uid, entries, s.get('edit'))
             return
-        if mode == 'nick':
-            self.mutable()
-            if not 1 <= len(text) <= 60 or '\n' in text or text.startswith('/'):
-                raise ValueError('Введите игровой ник длиной 1–60 символов.')
-            if any(r['id'] != uid and r['nick'].casefold() == text.casefold() for r in self.db.execute('SELECT * FROM users')):
-                raise ValueError('Этот игровой ник уже зарегистрирован другим профилем Telegram.')
-            with self.db:
-                self.db.execute('INSERT OR REPLACE INTO users VALUES(?,?)', (uid, text))
-                for p in self.points():
-                    if p['owner'] == uid:
-                        p['nick'] = text
-                        self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(p), p['id']))
-                self.changed()
+        if mode in ('nick', 'quick', 'point'):
             self.clear_session(uid)
-            self.menu(uid)
+            self.type_menu(uid)
             return
         self.require_admin(uid)
         if mode == 'close':
