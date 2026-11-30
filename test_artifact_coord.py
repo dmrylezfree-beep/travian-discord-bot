@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from artifact_planner import distance, travel, solve, candidates, validate_point, score
-from artifact_coord_bot import Bot, OWNER, GROUP, TOPIC, ApiError, coords, parse_targets, parse_date, parse_points, date
+from artifact_coord_bot import Bot, OWNER, GROUP, TOPIC, ApiError, coords, parse_targets, parse_date, parse_points, date, coordinate_list, WorldData
 
 NOW = 1806580800
 SETTINGS = {'power': {'small': 100000, 'large': 200000, 'unique': 300000}, 'cats': 55, 'gap': 2, 'release': NOW}
@@ -23,7 +23,96 @@ def target(i=1, **kw):
     return dict({'id': i, 'x': 10, 'y': 0, 'size': 'small', 'priority': 1, 'name': 'Test', 'deadline': 0}, **kw)
 
 
+def write_world(root, villages=None):
+    villages = villages or [(1,0,101,'Alpha'),(2,0,102,'Beta'),(74,17,101,'Alpha'),
+                            (75,18,101,'Alpha'),(76,19,101,'Alpha'),(77,20,101,'Alpha'),
+                            (78,21,101,'Alpha'),(80,22,101,'Alpha')]
+    path=Path(root)/'data/snapshots/2026/11/map_2026-11-30.sql'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    def quote(v):
+        if isinstance(v,int): return str(v)
+        return "'"+v.replace('\\','\\\\').replace("'","\\'")+"'"
+    records=[]
+    for i,(x,y,pid,nick) in enumerate(villages,1):
+        village_id=(x+200)*401+y+201
+        fields=[i,x,y,1,village_id,'Village '+str(village_id),pid,nick,8,'Сокол',100]
+        records.append('('+','.join(map(quote,fields))+')')
+    path.write_text('INSERT INTO `x_world` VALUES '+','.join(records)+';\n')
+    return path
+
+
+def write_offers(root, offers):
+    path=Path(root)/'data/alliance_ops/offers.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(offers,ensure_ascii=False))
+    return path
+
+
+class WorldDataTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.root=Path(self.tmp.name)
+        self.path=write_world(self.root)
+        self.offers=write_offers(self.root,{})
+        self.world=WorldData(self.root)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_owner_names_with_quotes_commas_and_parentheses(self):
+        write_world(self.root,[(10,-20,101,"O'Brien, (test) & hero")])
+        p=self.world.resolve([(10,-20)])[0]
+        self.assertEqual(p['nick'],"O'Brien, (test) & hero")
+        self.assertEqual(p['player_id'],101)
+
+    def test_sources_are_read_only(self):
+        a,b=self.path.read_bytes(),self.offers.read_bytes()
+        self.world.resolve([(74,17)])
+        self.assertEqual((self.path.read_bytes(),self.offers.read_bytes()),(a,b))
+
+    def test_missing_and_partial_source_fail_explicitly(self):
+        self.path.write_text("INSERT INTO x_world VALUES (1,2")
+        with self.assertRaises(ValueError):
+            self.world.resolve([(74,17)])
+        self.path.unlink()
+        with self.assertRaises(ValueError):
+            self.world.resolve([(74,17)])
+
+    def test_invalid_operations_json_not_treated_as_zero_arena(self):
+        self.offers.write_text('{')
+        with self.assertRaises(ValueError):
+            self.world.resolve([(74,17)])
+
+    def test_stale_and_deleted_offer_not_used(self):
+        write_offers(self.root,{
+            '7':dict(telegram_id=7,player_id=999,x=74,y=17,arena=20),
+            '8':dict(telegram_id=8,player_id=101,x=74,y=17,arena=20,deleted_at='yesterday'),
+            '9':dict(telegram_id=9,player_id=101,village_id=999,x=74,y=17,arena=20)})
+        p=self.world.resolve([(74,17)])[0]
+        self.assertIsNone(p['ops_arena'])
+        self.assertIsNone(p['ops_contact'])
+
+    def test_zero_arena_is_known_and_contact_key_fallback(self):
+        write_offers(self.root,{'7_3':dict(player_id=101,x=74,y=17,arena=0)})
+        p=self.world.resolve([(74,17)])[0]
+        self.assertEqual((p['ops_arena'],p['ops_contact']),(0,7))
+
+    def test_conflicting_operations_arenas_not_chosen_arbitrarily(self):
+        write_offers(self.root,{
+            '7':dict(telegram_id=7,player_id=101,x=74,y=17,arena=10),
+            '8':dict(telegram_id=8,player_id=101,x=74,y=17,arena=20)})
+        with self.assertRaises(ValueError):
+            self.world.resolve([(74,17)])
+
+
 class TravelTests(unittest.TestCase):
+    def test_coordinate_list(self):
+        for text in ('74 17 75 -18', '74|17 75|-18', '(74|17), (75|-18)', '74 17\n75 -18'):
+            self.assertEqual(coordinate_list(text), [(74,17),(75,-18)])
+        self.assertEqual(coordinate_list('74 17 74 17'),[(74,17)])
+        for text in ('74 17 75', '74|17 text', '201 0', ''):
+            with self.assertRaises(ValueError):
+                coordinate_list(text)
     def test_wrap(self):
         self.assertEqual(distance({'x': 200, 'y': 200}, {'x': -200, 'y': -200}), 2**.5)
 
@@ -54,6 +143,15 @@ class TravelTests(unittest.TestCase):
 
 
 class PlannerTests(unittest.TestCase):
+    def test_one_game_hero_across_two_telegram_profiles(self):
+        ps=[point(1),point(2),point(3,kind='treasury',player_id=101),point(4,kind='treasury',player_id=101)]
+        r=solve(ps,[target(),target(2)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),1)
+
+    def test_two_game_accounts_one_contact_can_use_two_heroes(self):
+        ps=[point(1),point(2),point(3,owner=9,kind='treasury',player_id=101),point(4,owner=9,kind='treasury',player_id=102)]
+        r=solve(ps,[target(),target(2)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),2)
     def test_combined_and_capture(self):
         ps = [point(1), point(2, kind='treasury')]
         r = solve(ps, [target()], SETTINGS, NOW, seconds=.1)
@@ -125,8 +223,96 @@ class PlannerTests(unittest.TestCase):
 
 
 class BotTests(unittest.TestCase):
+    def test_menu_has_types_and_no_nickname_setting(self):
+        self.bot.menu(1)
+        rows=self.calls[-1][1]['reply_markup']['inline_keyboard']
+        data=[b['callback_data'] for row in rows for b in row]
+        self.assertIn('art:choose:horse:0',data)
+        self.assertIn('art:choose:cata:0',data)
+        self.assertIn('art:choose:treasury:20',data)
+        self.assertNotIn('art:nick',data)
+
+    def test_multiple_kinds_and_multiple_villages_for_one_person(self):
+        self.bot.callback(1,'choose:horse:0')
+        self.bot.message(1,'74 17 75 18')
+        self.bot.callback(1,'choose:cata:0')
+        self.bot.message(1,'76|19')
+        self.bot.callback(1,'choose:treasury:20')
+        self.bot.message(1,'77 20')
+        ps=self.bot.points()
+        self.assertEqual([p['kind'] for p in ps],['horse','horse','cata','treasury'])
+        self.assertEqual(ps[-1]['treasury'],20)
+        self.assertEqual({p['nick'] for p in ps},{'Alpha'})
+
+    def test_arena_sync_and_automatic_contact(self):
+        write_offers(self.root,{'7':{'telegram_id':7,'player_id':101,'x':74,'y':17,'arena':12}})
+        self.bot.callback(1,'choose:horse:0')
+        self.bot.message(1,'74 17')
+        p=self.bot.points()[0]
+        self.assertEqual((p['nick'],p['player_id'],p['arena'],p['arena_source']),('Alpha',101,12,'ops'))
+        self.assertEqual((p['owner'],p['registered_by']),(7,1))
+        write_offers(self.root,{'7':{'telegram_id':7,'player_id':101,'x':74,'y':17,'arena':20}})
+        self.bot.sync_points()
+        self.assertEqual(self.bot.points()[0]['arena'],20)
+        self.bot.point_list(1)
+        self.assertIn('Alpha',self.calls[-1][1]['text'])
+
+    def test_arena_not_copied_to_other_village(self):
+        write_offers(self.root,{'7':{'telegram_id':7,'player_id':101,'x':74,'y':17,'arena':20}})
+        self.bot.callback(1,'choose:cata:0')
+        self.bot.message(1,'75 18')
+        p=self.bot.points()[0]
+        self.assertEqual((p['arena'],p['arena_source']),(0,'unknown'))
+        self.assertIn('не найдена',self.bot.point_text(p))
+
+    def test_sync_invalidate_draft_before_publishing(self):
+        self.fixture()
+        self.bot.calculate(OWNER)
+        write_offers(self.root,{'1':{'telegram_id':1,'player_id':101,'x':1,'y':0,'arena':20}})
+        with self.assertRaises(ValueError):
+            self.bot.publish(OWNER,1)
+        self.assertEqual(self.bot.points()[0]['arena'],20)
+
+    def test_sync_does_not_change_published_departures(self):
+        self.publish()
+        before=self.bot.plan(1)
+        write_offers(self.root,{'1':{'telegram_id':1,'player_id':101,'x':1,'y':0,'arena':20}})
+        self.assertEqual(self.bot.sync_points(),0)
+        self.assertEqual(self.bot.plan(1),before)
+
+    def test_changed_game_owner_disables_existing_point(self):
+        self.bot.quick_register(1,'конка 74 17')
+        write_world(self.root,[(74,17,999,'New owner')])
+        self.bot.sync_points()
+        self.assertFalse(self.bot.points()[0]['active'])
+        with self.assertRaises(ValueError):
+            self.bot.callback(1,'toggle:1')
+        self.bot.quick_register(1,'конка 74 17')
+        p=self.bot.points()[0]
+        self.assertTrue(p['active'])
+        self.assertEqual((p['nick'],p['player_id']),('New owner',999))
+
+    def test_missing_village_is_disabled_and_does_not_block_others(self):
+        self.bot.quick_register(1,'конка 74 17')
+        self.bot.quick_register(2,'конка 75 18')
+        write_world(self.root,[(74,17,101,'Alpha')])
+        self.bot.sync_points()
+        ps=self.bot.points()
+        self.assertTrue(ps[0]['active'])
+        self.assertFalse(ps[1]['active'])
+
+    def test_unknown_village_keeps_registration_atomic(self):
+        self.bot.callback(1,'choose:horse:0')
+        with self.assertRaises(ValueError):
+            self.bot.message(1,'74 17 199 199')
+        self.assertEqual(self.bot.points(),[])
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
+        self.root=Path(self.tmp.name)/'source'
+        write_world(self.root)
+        write_offers(self.root,{})
+        self.world=WorldData(self.root)
         self.calls = []
         self.blocked = set()
         def call(method, **kw):
@@ -136,7 +322,7 @@ class BotTests(unittest.TestCase):
             if method == 'sendMessage' and kw['chat_id'] in self.blocked:
                 raise ApiError(403)
             return {'message_id': len(self.calls)}
-        self.bot = Bot(Path(self.tmp.name)/'test.sqlite', call, clock=lambda: NOW)
+        self.bot = Bot(Path(self.tmp.name)/'test.sqlite', call, clock=lambda: NOW, world=self.world)
         with self.bot.db:
             self.bot.put('settings', SETTINGS)
 
@@ -183,7 +369,7 @@ class BotTests(unittest.TestCase):
             self.bot.publish(OWNER, 1)
         with self.assertRaises(ValueError):
             self.bot.mutable()
-        reopened = Bot(Path(self.tmp.name)/'test.sqlite', self.bot.call, clock=lambda: NOW)
+        reopened = Bot(Path(self.tmp.name)/'test.sqlite', self.bot.call, clock=lambda: NOW, world=self.world)
         self.assertEqual(reopened.plan(1)['phase'], 'published')
         self.assertEqual(reopened.db.execute('SELECT count(*) FROM outbox').fetchone()[0], 3)
         reopened.db.close()
@@ -217,12 +403,13 @@ class BotTests(unittest.TestCase):
         self.assertEqual(len(self.calls), before)
 
     def test_quick_registration_without_nick(self):
-        self.bot.message(1, 'конка 74 17', nickname='Player')
+        self.bot.callback(1,'choose:horse:0')
+        self.bot.message(1, '74 17', nickname='Player')
         p = self.bot.points()[0]
-        self.assertEqual((p['kind'],p['x'],p['y'],p['nick']), ('horse',74,17,'Player'))
+        self.assertEqual((p['kind'],p['x'],p['y'],p['nick']), ('horse',74,17,'Alpha'))
         self.assertTrue(p['quick'])
         self.assertIsNone(self.bot.session(1))
-        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),1)
+        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),2)
 
     def test_quick_batch_and_levels(self):
         self.bot.quick_register(1, 'конка 74 17\nкатоточка 75 18\nоффка с катапультами 76 19\nсокровищница + герой 10 77 20\nсокровищница + герой 20 (78|21)')
@@ -251,21 +438,25 @@ class BotTests(unittest.TestCase):
         before=self.bot.points()[0]
         self.bot.quick_register(1,'оффка с катапультами 1 0')
         after=self.bot.points()[0]
-        self.assertEqual(before,after)
+        for key in ('power','cats','hero','treasury','arena'):
+            self.assertEqual(before[key],after[key])
+        self.assertEqual((after['nick'],after['player_id']),('Alpha',101))
         self.assertEqual(len(self.bot.points()),2)
 
-    def test_add_and_legacy_buttons_use_one_message(self):
+    def test_add_and_legacy_buttons_offer_type_menu(self):
         self.bot.callback(1,'add')
-        self.assertEqual(self.bot.session(1)['mode'],'quick')
+        self.assertIsNone(self.bot.session(1))
         self.bot.callback(1,'input:old:0:1')
-        self.assertEqual(self.bot.session(1)['mode'],'quick')
-        self.bot.message(1,'конка 74 17')
+        self.bot.callback(1,'choose:horse:0')
+        self.assertEqual(self.bot.session(1)['mode'],'coordinates')
+        self.bot.message(1,'74 17')
         self.assertEqual(len(self.bot.points()),1)
 
     def test_quick_edit_and_owner(self):
         self.bot.quick_register(1,'конка 74 17')
         self.bot.callback(OWNER,'edit:1')
-        self.bot.message(OWNER,'катоточка 75 18')
+        self.bot.callback(OWNER,'choose:cata:0:1')
+        self.bot.message(OWNER,'75 18')
         self.assertEqual((self.bot.points()[0]['kind'],self.bot.points()[0]['owner']),('cata',1))
         with self.assertRaises(ValueError):
             self.bot.quick_register(2,'конка 76 19',edit=1)
