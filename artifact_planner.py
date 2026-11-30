@@ -1,6 +1,6 @@
 """Pure, deterministic scheduling primitives; no Telegram or game requests.
 
-One sortie per registered village and one hero per Telegram account per operation.
+One sortie per registered village and one hero per game account per operation.
 Attack thresholds are supplied by the coordinator, not a combat simulation.
 Small cases use exhaustive search; large cases return a bounded beam incumbent.
 """
@@ -27,7 +27,8 @@ def travel(point, target):
 def resources(point, hero=None):
     r = {f"v:{point['x']}:{point['y']}"}
     if point.get('hero') if hero is None else hero:
-        r.add(f"h:{point['owner']}")
+        account = f"game:{point['player_id']}" if point.get('player_id') else f"telegram:{point['owner']}"
+        r.add('h:' + account)
     return r
 
 
@@ -93,7 +94,7 @@ def candidates(points, target, settings, start, cap=160):
                 'hero': p.get('hero', False) if hero is None else hero,
                 'cats': (p.get('cats') or cats_needed) if role in ('combined', 'cata', 'all') else 0,
                 'power': p.get('power', 0) if role != 'capture' else 0,
-                'provisional': bool(p.get('quick')),
+                'provisional': bool(p.get('quick') or p.get('arena_source') == 'unknown'),
                 'depart': int(arrival - times[p['id']]), 'arrive': int(arrival),
                 'travel': times[p['id']]}
 
