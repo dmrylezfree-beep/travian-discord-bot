@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-04T20:26:21.392667+00:00",
+  "created_at": "2026-12-04T21:26:30.158243+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -7804,56 +7804,6 @@
         "arrival": "06.10.2026 20:00:00",
         "arrival_iso": "2026-10-06T20:00:00+01:00",
         "attacks": {
-          "1": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "1",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "-4|77",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "10": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "10",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "38|66",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "100": {
             "arena": 14,
             "arrival": "06.10.2026 20:00:00",
@@ -8098,34 +8048,6 @@
             ],
             "waves": 2
           },
-          "11": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "11",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "56|-5",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "110": {
             "arena": 18,
             "arrival": "06.10.2026 20:00:01",
@@ -8228,14 +8150,14 @@
           },
           "114": {
             "arena": 18,
-            "arrival": "06.10.2026 20:00:01",
-            "arrival_iso": "2026-10-06T20:00:01+01:00",
+            "arrival": "06.10.2026 20:00:00",
+            "arrival_iso": "2026-10-06T20:00:00+01:00",
             "comment": "",
             "id": "114",
             "mode": "capture",
             "offer_id": "440450037",
             "offer_player": "Kenny",
-            "offset": 1,
+            "offset": 0,
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -8340,7 +8262,7 @@
             "target_key": "60|21",
             "wave_plan": [
               {
-                "text": "весь офф + все тараны + 220 катапульт"
+                "text": "2000 пехоты + каты"
               },
               {
                 "text": "100 пехоты + 220 катапульт"
@@ -8381,28 +8303,6 @@
               }
             ],
             "waves": 4
-          },
-          "12": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "12",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "59|21",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
           },
           "120": {
             "arena": 18,
@@ -8635,34 +8535,6 @@
               }
             ],
             "waves": 2
-          },
-          "13": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "13",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "60|21",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
           },
           "130": {
             "arena": 13,
@@ -8913,34 +8785,6 @@
               }
             ],
             "waves": 2
-          },
-          "14": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "14",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "8|36",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
           },
           "140": {
             "arena": 10,
@@ -9198,28 +9042,6 @@
             ],
             "waves": 4
           },
-          "15": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "15",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "8|41",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "150": {
             "arena": 10,
             "arrival": "06.10.2026 20:00:00",
@@ -9454,14 +9276,14 @@
           },
           "16": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "16",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -9658,7 +9480,7 @@
             "arrival_iso": "2026-10-06T20:00:00+01:00",
             "comment": "",
             "id": "167",
-            "mode": "spam",
+            "mode": "destroy",
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
@@ -9666,13 +9488,19 @@
             "target_key": "0|30",
             "wave_plan": [
               {
-                "text": "19 любых юнитов + 1 катапульта"
+                "text": "весь офф + все тараны + 220 катапульт"
               },
               {
-                "text": "19 любых юнитов + 1 катапульта"
+                "text": "100 пехоты + 220 катапульт"
+              },
+              {
+                "text": "100 пехоты + 220 катапульт"
+              },
+              {
+                "text": "100 пехоты + 220 катапульт"
               }
             ],
-            "waves": 2
+            "waves": 4
           },
           "168": {
             "arena": 10,
@@ -9720,14 +9548,14 @@
           },
           "17": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "17",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "0|30",
             "wave_plan": [
@@ -9998,14 +9826,14 @@
           },
           "18": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "18",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -10236,14 +10064,14 @@
           },
           "189": {
             "arena": 18,
-            "arrival": "06.10.2026 20:00:01",
-            "arrival_iso": "2026-10-06T20:00:01+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "189",
             "mode": "capture",
             "offer_id": "880862977",
             "offer_player": "Котята",
-            "offset": 1,
+            "offset": 2,
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -10258,14 +10086,14 @@
           },
           "19": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "19",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "16|16",
             "wave_plan": [
@@ -10522,44 +10350,16 @@
             ],
             "waves": 2
           },
-          "2": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "2",
-            "mode": "destroy",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "0|30",
-            "wave_plan": [
-              {
-                "text": "весь офф + все тараны + 220 катапульт"
-              },
-              {
-                "text": "100 пехоты + 220 катапульт"
-              },
-              {
-                "text": "100 пехоты + 220 катапульт"
-              },
-              {
-                "text": "100 пехоты + 220 катапульт"
-              }
-            ],
-            "waves": 4
-          },
           "20": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "20",
             "mode": "capture",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "20|73",
             "wave_plan": [
@@ -10830,14 +10630,14 @@
           },
           "21": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "21",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "21|69",
             "wave_plan": [
@@ -11090,14 +10890,14 @@
           },
           "22": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "22",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "22|70",
             "wave_plan": [
@@ -11362,14 +11162,14 @@
           },
           "23": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "23",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "2|73",
             "wave_plan": [
@@ -11646,14 +11446,14 @@
           },
           "24": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "24",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -11718,14 +11518,14 @@
           },
           "242": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "242",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -11740,14 +11540,14 @@
           },
           "243": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "243",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "0|30",
             "wave_plan": [
@@ -11762,14 +11562,14 @@
           },
           "244": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "244",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -11784,14 +11584,14 @@
           },
           "245": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "245",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "16|16",
             "wave_plan": [
@@ -11806,14 +11606,14 @@
           },
           "246": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "246",
             "mode": "capture",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "20|73",
             "wave_plan": [
@@ -11828,14 +11628,14 @@
           },
           "247": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "247",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "21|69",
             "wave_plan": [
@@ -11856,14 +11656,14 @@
           },
           "248": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "248",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "22|70",
             "wave_plan": [
@@ -11878,14 +11678,14 @@
           },
           "249": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "249",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "2|73",
             "wave_plan": [
@@ -11906,14 +11706,14 @@
           },
           "25": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "25",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "38|66",
             "wave_plan": [
@@ -11934,14 +11734,14 @@
           },
           "250": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "250",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -11956,14 +11756,14 @@
           },
           "251": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "251",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "38|66",
             "wave_plan": [
@@ -11984,14 +11784,14 @@
           },
           "252": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "252",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "56|-5",
             "wave_plan": [
@@ -12012,14 +11812,14 @@
           },
           "253": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "253",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "59|21",
             "wave_plan": [
@@ -12034,14 +11834,14 @@
           },
           "254": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "254",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "60|21",
             "wave_plan": [
@@ -12062,14 +11862,14 @@
           },
           "255": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "255",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "8|36",
             "wave_plan": [
@@ -12090,14 +11890,14 @@
           },
           "256": {
             "arena": 0,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "256",
             "mode": "spam",
             "offer_id": "1420483474",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -12112,14 +11912,14 @@
           },
           "26": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "26",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "56|-5",
             "wave_plan": [
@@ -12140,14 +11940,14 @@
           },
           "27": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "27",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "59|21",
             "wave_plan": [
@@ -12162,14 +11962,14 @@
           },
           "28": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "28",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "60|21",
             "wave_plan": [
@@ -12190,14 +11990,14 @@
           },
           "29": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "29",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "8|36",
             "wave_plan": [
@@ -12216,38 +12016,16 @@
             ],
             "waves": 4
           },
-          "3": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "3",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "0|78",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "30": {
             "arena": 12,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
+            "arrival": "06.10.2026 20:00:02",
+            "arrival_iso": "2026-10-06T20:00:02+01:00",
             "comment": "",
             "id": "30",
             "mode": "spam",
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
-            "offset": 0,
+            "offset": 2,
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -12438,28 +12216,6 @@
             "offset": -3,
             "speed": 3,
             "target_key": "37|66",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "4": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "4",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "16|16",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -12704,28 +12460,6 @@
             "offset": 0,
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "5": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "5",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -12992,34 +12726,6 @@
             ],
             "waves": 4
           },
-          "6": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "6",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "21|69",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "60": {
             "arena": 10,
             "arrival": "06.10.2026 20:00:00",
@@ -13242,28 +12948,6 @@
             "offset": -3,
             "speed": 3,
             "target_key": "37|66",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "7": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "7",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "22|70",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -13517,34 +13201,6 @@
               }
             ],
             "waves": 2
-          },
-          "8": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "8",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "2|73",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
           },
           "80": {
             "arena": 14,
@@ -13802,28 +13458,6 @@
             ],
             "waves": 4
           },
-          "9": {
-            "arena": 15,
-            "arrival": "06.10.2026 20:00:00",
-            "arrival_iso": "2026-10-06T20:00:00+01:00",
-            "comment": "",
-            "id": "9",
-            "mode": "spam",
-            "offer_id": "1279902812",
-            "offer_player": "ZL21",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "37|66",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "90": {
             "arena": 14,
             "arrival": "06.10.2026 19:59:59",
@@ -14073,30 +13707,6 @@
         "last_attack_id": 256,
         "name": "Операция №1",
         "offers": {
-          "1279902812": {
-            "arena": 15,
-            "army_snapshot": {
-              "troops": {
-                "Вождь": 2,
-                "Дубинщик": 19000,
-                "Катапульта": 400,
-                "Копейщик": 0,
-                "Паладин": 0,
-                "Скаут": 0,
-                "Стенобитное орудие": 900,
-                "Тевтонская конница": 2000,
-                "Топорщик": 0
-              },
-              "updated_at": "2026-11-19T10:40:43+00:00"
-            },
-            "offset": 0,
-            "player": "ZL21",
-            "save_points": [],
-            "telegram_id": 1279902812,
-            "village": "Елка В",
-            "x": 67,
-            "y": 50
-          },
           "1420483474": {
             "arena": 0,
             "army_snapshot": {
@@ -14113,7 +13723,7 @@
               },
               "updated_at": "2026-11-13T17:53:13+03:00"
             },
-            "offset": 0,
+            "offset": 2,
             "player": "Сашок",
             "save_points": [],
             "telegram_id": 1420483474,
@@ -14137,7 +13747,7 @@
               },
               "updated_at": "2026-11-27T17:08:54+00:00"
             },
-            "offset": 0,
+            "offset": 2,
             "player": "Сашок",
             "save_points": [],
             "telegram_id": 1420483474,
