@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-06T16:31:14.513739+00:00",
+  "created_at": "2026-12-06T17:31:19.247286+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -9588,6 +9588,8 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T16:55:37+00:00",
+            "reminder_sent_for": "2026-12-06T16:55:37+00:00",
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -10096,6 +10098,8 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-06T16:39:58+00:00",
+            "reminder_sent_for": "2026-12-06T16:39:58+00:00",
             "speed": 3,
             "target_key": "16|16",
             "wave_plan": [
@@ -12553,6 +12557,8 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T17:09:07+00:00",
+            "reminder_sent_for": "2026-12-06T17:09:07+00:00",
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
