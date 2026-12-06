@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-06T03:29:33.141644+00:00",
+  "created_at": "2026-12-06T04:29:37.248647+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -8786,6 +8786,8 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-06T04:14:41+00:00",
+            "reminder_sent_for": "2026-12-06T04:14:41+00:00",
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -8836,6 +8838,8 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-06T04:28:11+00:00",
+            "reminder_sent_for": "2026-12-06T04:28:11+00:00",
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -9996,6 +10000,9 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-06T03:59:54+00:00",
+            "reminder_sent_for": "2026-12-06T03:59:54+00:00",
+            "sent_at": "2026-12-06T04:00:23+00:00",
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -10040,6 +10047,9 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-06T03:56:31+00:00",
+            "reminder_sent_for": "2026-12-06T03:56:31+00:00",
+            "sent_at": "2026-12-06T03:57:33+00:00",
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -12866,6 +12876,9 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T04:10:13+00:00",
+            "reminder_sent_for": "2026-12-06T04:10:13+00:00",
+            "sent_at": "2026-12-06T04:10:49+00:00",
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -12916,6 +12929,8 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T04:20:54+00:00",
+            "reminder_sent_for": "2026-12-06T04:20:54+00:00",
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
