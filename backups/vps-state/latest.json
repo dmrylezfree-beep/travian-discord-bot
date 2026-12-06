@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-06T08:30:13.220181+00:00",
+  "created_at": "2026-12-06T09:30:20.241389+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -7886,8 +7886,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T07:11:19+00:00",
-            "reminder_sent_for": "2026-12-06T07:11:19+00:00",
             "sent_at": "2026-12-06T07:12:22+00:00",
             "speed": 3,
             "target_key": "38|66",
@@ -7995,8 +7993,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T07:16:36+00:00",
-            "reminder_sent_for": "2026-12-06T07:16:36+00:00",
             "sent_at": "2026-12-06T07:17:46+00:00",
             "speed": 3,
             "target_key": "8|36",
@@ -8026,8 +8022,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T07:01:55+00:00",
-            "reminder_sent_for": "2026-12-06T07:01:55+00:00",
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -8050,8 +8044,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T05:03:13+00:00",
-            "reminder_sent_for": "2026-12-06T05:03:13+00:00",
             "sent_at": "2026-12-06T05:14:06+00:00",
             "speed": 3,
             "target_key": "-4|77",
@@ -8075,8 +8067,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T05:45:07+00:00",
-            "reminder_sent_for": "2026-12-06T05:45:07+00:00",
             "sent_at": "2026-12-06T05:45:59+00:00",
             "speed": 3,
             "target_key": "0|30",
@@ -8106,8 +8096,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T05:19:58+00:00",
-            "reminder_sent_for": "2026-12-06T05:19:58+00:00",
             "sent_at": "2026-12-06T05:21:03+00:00",
             "speed": 3,
             "target_key": "0|78",
@@ -8131,34 +8119,8 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:49:01+00:00",
-            "reminder_sent_for": "2026-12-06T06:49:01+00:00",
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "125": {
-            "arena": 16,
-            "arrival": "06.12.2026 20:00:00",
-            "arrival_iso": "2026-12-06T20:00:00+00:00",
-            "comment": "",
-            "id": "125",
-            "mode": "spam",
-            "offer_id": "5019114411",
-            "offer_player": "Gross",
-            "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:57:53+00:00",
-            "reminder_sent_for": "2026-12-06T06:57:53+00:00",
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -8179,8 +8141,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T07:08:11+00:00",
-            "reminder_sent_for": "2026-12-06T07:08:11+00:00",
             "sent_at": "2026-12-06T07:09:05+00:00",
             "speed": 3,
             "target_key": "21|69",
@@ -8210,8 +8170,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T07:11:21+00:00",
-            "reminder_sent_for": "2026-12-06T07:11:21+00:00",
             "sent_at": "2026-12-06T07:12:02+00:00",
             "speed": 3,
             "target_key": "22|70",
@@ -8235,8 +8193,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T05:35:59+00:00",
-            "reminder_sent_for": "2026-12-06T05:35:59+00:00",
             "sent_at": "2026-12-06T05:36:55+00:00",
             "speed": 3,
             "target_key": "2|73",
@@ -8266,8 +8222,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T08:25:12+00:00",
-            "reminder_sent_for": "2026-12-06T08:25:12+00:00",
             "sent_at": "2026-12-06T08:28:00+00:00",
             "speed": 3,
             "target_key": "37|66",
@@ -8291,8 +8245,7 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T08:29:44+00:00",
-            "reminder_sent_for": "2026-12-06T08:29:44+00:00",
+            "sent_at": "2026-12-06T08:30:30+00:00",
             "speed": 3,
             "target_key": "38|66",
             "wave_plan": [
@@ -8321,6 +8274,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T08:58:59+00:00",
+            "reminder_sent_for": "2026-12-06T08:58:59+00:00",
+            "sent_at": "2026-12-06T08:59:51+00:00",
             "speed": 3,
             "target_key": "56|-5",
             "wave_plan": [
@@ -8399,8 +8355,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:25:09+00:00",
-            "reminder_sent_for": "2026-12-06T06:25:09+00:00",
             "speed": 3,
             "target_key": "8|36",
             "wave_plan": [
@@ -8429,8 +8383,6 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:25:43+00:00",
-            "reminder_sent_for": "2026-12-06T06:25:43+00:00",
             "sent_at": "2026-12-06T06:27:03+00:00",
             "speed": 3,
             "target_key": "8|41",
@@ -8454,6 +8406,8 @@
             "offer_id": "545074834",
             "offer_player": "OneWayTicket",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T09:01:11+00:00",
+            "reminder_sent_for": "2026-12-06T09:01:11+00:00",
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -8504,6 +8458,8 @@
             "offer_id": "545074834",
             "offer_player": "OneWayTicket",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T09:18:31+00:00",
+            "reminder_sent_for": "2026-12-06T09:18:31+00:00",
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -8528,28 +8484,6 @@
             "offset": 0,
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "140": {
-            "arena": 10,
-            "arrival": "06.12.2026 20:00:00",
-            "arrival_iso": "2026-12-06T20:00:00+00:00",
-            "comment": "",
-            "id": "140",
-            "mode": "spam",
-            "offer_id": "545074834",
-            "offer_player": "OneWayTicket",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -8826,8 +8760,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T04:14:41+00:00",
-            "reminder_sent_for": "2026-12-06T04:14:41+00:00",
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -8850,8 +8782,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": 1,
-            "reminder_minute_sent_for": "2026-12-06T06:25:29+00:00",
-            "reminder_sent_for": "2026-12-06T06:25:29+00:00",
             "speed": 3,
             "target_key": "0|30",
             "wave_plan": [
@@ -8880,8 +8810,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T04:28:11+00:00",
-            "reminder_sent_for": "2026-12-06T04:28:11+00:00",
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -8904,34 +8832,8 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T08:03:50+00:00",
-            "reminder_sent_for": "2026-12-06T08:03:50+00:00",
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "155": {
-            "arena": 14,
-            "arrival": "06.12.2026 19:59:57",
-            "arrival_iso": "2026-12-06T19:59:57+00:00",
-            "comment": "",
-            "id": "155",
-            "mode": "spam",
-            "offer_id": "5846903291",
-            "offer_player": "BlackSky",
-            "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T06:05:15+00:00",
-            "reminder_sent_for": "2026-12-06T06:05:15+00:00",
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -8952,8 +8854,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T06:23:20+00:00",
-            "reminder_sent_for": "2026-12-06T06:23:20+00:00",
             "speed": 3,
             "target_key": "21|69",
             "wave_plan": [
@@ -8982,8 +8882,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T06:23:43+00:00",
-            "reminder_sent_for": "2026-12-06T06:23:43+00:00",
             "speed": 3,
             "target_key": "22|70",
             "wave_plan": [
@@ -9006,8 +8904,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T04:52:35+00:00",
-            "reminder_sent_for": "2026-12-06T04:52:35+00:00",
             "speed": 3,
             "target_key": "2|73",
             "wave_plan": [
@@ -9036,8 +8932,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T07:34:31+00:00",
-            "reminder_sent_for": "2026-12-06T07:34:31+00:00",
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -9082,8 +8976,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T07:38:04+00:00",
-            "reminder_sent_for": "2026-12-06T07:38:04+00:00",
             "speed": 3,
             "target_key": "38|66",
             "wave_plan": [
@@ -9190,8 +9082,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T06:55:29+00:00",
-            "reminder_sent_for": "2026-12-06T06:55:29+00:00",
             "speed": 3,
             "target_key": "8|36",
             "wave_plan": [
@@ -9220,8 +9110,6 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T06:45:33+00:00",
-            "reminder_sent_for": "2026-12-06T06:45:33+00:00",
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -9355,28 +9243,6 @@
               }
             ],
             "waves": 4
-          },
-          "170": {
-            "arena": 10,
-            "arrival": "06.12.2026 20:00:00",
-            "arrival_iso": "2026-12-06T20:00:00+00:00",
-            "comment": "",
-            "id": "170",
-            "mode": "spam",
-            "offer_id": "6284198504",
-            "offer_player": "Dinos",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "20|73",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
           },
           "171": {
             "arena": 10,
@@ -9516,8 +9382,6 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T08:11:52+00:00",
-            "reminder_sent_for": "2026-12-06T08:11:52+00:00",
             "sent_at": "2026-12-06T08:12:36+00:00",
             "speed": 3,
             "target_key": "56|-5",
@@ -9743,28 +9607,6 @@
             "offset": 1,
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "185": {
-            "arena": 18,
-            "arrival": "06.12.2026 20:00:01",
-            "arrival_iso": "2026-12-06T20:00:01+00:00",
-            "comment": "",
-            "id": "185",
-            "mode": "spam",
-            "offer_id": "880862977",
-            "offer_player": "Котята",
-            "offset": 1,
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -10143,52 +9985,6 @@
             ],
             "waves": 2
           },
-          "20": {
-            "arena": 12,
-            "arrival": "06.12.2026 20:00:02",
-            "arrival_iso": "2026-12-06T20:00:02+00:00",
-            "comment": "",
-            "id": "20",
-            "mode": "capture",
-            "offer_id": "1420483474_aced209f",
-            "offer_player": "Сашок",
-            "offset": 2,
-            "speed": 3,
-            "target_key": "20|73",
-            "wave_plan": [
-              {
-                "text": "весь офф"
-              },
-              {
-                "text": "вожди + сопровождение + катапульты"
-              }
-            ],
-            "waves": 2
-          },
-          "200": {
-            "arena": 5,
-            "arrival": "06.12.2026 19:59:58",
-            "arrival_iso": "2026-12-06T19:59:58+00:00",
-            "comment": "",
-            "id": "200",
-            "mode": "capture",
-            "offer_id": "907765051",
-            "offer_player": "Ruslan1980",
-            "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T05:42:19+00:00",
-            "reminder_sent_for": "2026-12-06T05:42:19+00:00",
-            "speed": 3,
-            "target_key": "20|73",
-            "wave_plan": [
-              {
-                "text": "весь офф"
-              },
-              {
-                "text": "вожди + сопровождение + катапульты"
-              }
-            ],
-            "waves": 2
-          },
           "201": {
             "arena": 5,
             "arrival": "06.12.2026 19:59:58",
@@ -10199,8 +9995,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T06:20:08+00:00",
-            "reminder_sent_for": "2026-12-06T06:20:08+00:00",
             "sent_at": "2026-12-06T06:20:39+00:00",
             "speed": 3,
             "target_key": "21|69",
@@ -10230,8 +10024,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T06:08:28+00:00",
-            "reminder_sent_for": "2026-12-06T06:08:28+00:00",
             "sent_at": "2026-12-06T06:09:05+00:00",
             "speed": 3,
             "target_key": "22|70",
@@ -10255,8 +10047,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T05:45:04+00:00",
-            "reminder_sent_for": "2026-12-06T05:45:04+00:00",
             "speed": 3,
             "target_key": "2|73",
             "wave_plan": [
@@ -10285,8 +10075,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T06:00:12+00:00",
-            "reminder_sent_for": "2026-12-06T06:00:12+00:00",
             "sent_at": "2026-12-06T06:00:53+00:00",
             "speed": 3,
             "target_key": "37|66",
@@ -10310,8 +10098,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T05:55:55+00:00",
-            "reminder_sent_for": "2026-12-06T05:55:55+00:00",
             "sent_at": "2026-12-06T05:56:45+00:00",
             "speed": 3,
             "target_key": "38|66",
@@ -10369,8 +10155,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T08:13:01+00:00",
-            "reminder_sent_for": "2026-12-06T08:13:01+00:00",
             "sent_at": "2026-12-06T08:13:30+00:00",
             "speed": 3,
             "target_key": "59|21",
@@ -10394,8 +10178,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -2,
-            "reminder_minute_sent_for": "2026-12-06T08:03:21+00:00",
-            "reminder_sent_for": "2026-12-06T08:03:21+00:00",
             "sent_at": "2026-12-06T08:03:55+00:00",
             "speed": 3,
             "target_key": "60|21",
@@ -10503,6 +10285,7 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -1,
+            "reminder_sent_for": "2026-12-06T09:33:50+00:00",
             "speed": 3,
             "target_key": "-4|77",
             "wave_plan": [
@@ -10577,28 +10360,6 @@
             "offset": -1,
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "215": {
-            "arena": 14,
-            "arrival": "06.12.2026 19:59:59",
-            "arrival_iso": "2026-12-06T19:59:59+00:00",
-            "comment": "",
-            "id": "215",
-            "mode": "spam",
-            "offer_id": "926175327",
-            "offer_player": "Roland",
-            "offset": -1,
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -11009,28 +10770,6 @@
             ],
             "waves": 4
           },
-          "230": {
-            "arena": 17,
-            "arrival": "06.12.2026 19:59:59",
-            "arrival_iso": "2026-12-06T19:59:59+00:00",
-            "comment": "",
-            "id": "230",
-            "mode": "spam",
-            "offer_id": "993572860",
-            "offer_player": "Frontman",
-            "offset": -1,
-            "speed": 3,
-            "target_key": "20|73",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "231": {
             "arena": 17,
             "arrival": "06.12.2026 19:59:59",
@@ -11319,8 +11058,6 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T08:21:19+00:00",
-            "reminder_sent_for": "2026-12-06T08:21:19+00:00",
             "sent_at": "2026-12-06T08:24:13+00:00",
             "speed": 3,
             "target_key": "0|30",
@@ -11444,8 +11181,6 @@
             "offer_id": "1420483474_aced209f",
             "offer_player": "Сашок",
             "offset": 2,
-            "reminder_minute_sent_for": "2026-12-06T08:19:55+00:00",
-            "reminder_sent_for": "2026-12-06T08:19:55+00:00",
             "sent_at": "2026-12-06T08:20:44+00:00",
             "speed": 3,
             "target_key": "56|-5",
@@ -11483,28 +11218,6 @@
               },
               {
                 "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "261": {
-            "arena": 10,
-            "arrival": "06.12.2026 20:00:02",
-            "arrival_iso": "2026-12-06T20:00:02+00:00",
-            "comment": "",
-            "id": "261",
-            "mode": "capture",
-            "offer_id": "1420483474_21cd2759",
-            "offer_player": "Сашок",
-            "offset": 2,
-            "speed": 3,
-            "target_key": "20|73",
-            "wave_plan": [
-              {
-                "text": "весь офф"
-              },
-              {
-                "text": "вожди + сопровождение + катапульты"
               }
             ],
             "waves": 2
@@ -11647,8 +11360,6 @@
             "offer_id": "1420483474_21cd2759",
             "offer_player": "Сашок",
             "offset": 2,
-            "reminder_minute_sent_for": "2026-12-06T06:40:02+00:00",
-            "reminder_sent_for": "2026-12-06T06:40:02+00:00",
             "speed": 3,
             "target_key": "56|-5",
             "wave_plan": [
@@ -11677,8 +11388,6 @@
             "offer_id": "1420483474_21cd2759",
             "offer_player": "Сашок",
             "offset": 2,
-            "reminder_minute_sent_for": "2026-12-06T08:29:22+00:00",
-            "reminder_sent_for": "2026-12-06T08:29:22+00:00",
             "sent_at": "2026-12-06T08:29:52+00:00",
             "speed": 3,
             "target_key": "59|21",
@@ -11702,8 +11411,6 @@
             "offer_id": "1420483474_21cd2759",
             "offer_player": "Сашок",
             "offset": 2,
-            "reminder_minute_sent_for": "2026-12-06T08:24:00+00:00",
-            "reminder_sent_for": "2026-12-06T08:24:00+00:00",
             "sent_at": "2026-12-06T08:26:01+00:00",
             "speed": 3,
             "target_key": "60|21",
@@ -11883,8 +11590,6 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T07:37:22+00:00",
-            "reminder_sent_for": "2026-12-06T07:37:22+00:00",
             "sent_at": "2026-12-06T07:37:50+00:00",
             "speed": 3,
             "target_key": "-4|77",
@@ -11908,8 +11613,6 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T07:51:51+00:00",
-            "reminder_sent_for": "2026-12-06T07:51:51+00:00",
             "sent_at": "2026-12-06T07:52:34+00:00",
             "speed": 3,
             "target_key": "0|78",
@@ -11933,30 +11636,11 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-06T09:15:32+00:00",
+            "reminder_sent_for": "2026-12-06T09:15:32+00:00",
+            "sent_at": "2026-12-06T09:15:57+00:00",
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "35": {
-            "arena": 18,
-            "arrival": "06.12.2026 19:59:57",
-            "arrival_iso": "2026-12-06T19:59:57+00:00",
-            "comment": "",
-            "id": "35",
-            "mode": "spam",
-            "offer_id": "149949023",
-            "offer_player": "Sergik88",
-            "offset": -3,
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -11977,6 +11661,7 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_sent_for": "2026-12-06T09:31:11+00:00",
             "speed": 3,
             "target_key": "21|69",
             "wave_plan": [
@@ -12005,6 +11690,7 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_sent_for": "2026-12-06T09:33:28+00:00",
             "speed": 3,
             "target_key": "22|70",
             "wave_plan": [
@@ -12027,8 +11713,6 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
-            "reminder_minute_sent_for": "2026-12-06T08:07:57+00:00",
-            "reminder_sent_for": "2026-12-06T08:07:57+00:00",
             "sent_at": "2026-12-06T08:08:23+00:00",
             "speed": 3,
             "target_key": "2|73",
@@ -12215,6 +11899,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-06T08:59:05+00:00",
+            "reminder_sent_for": "2026-12-06T08:59:05+00:00",
+            "sent_at": "2026-12-06T08:59:31+00:00",
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -12311,28 +11998,6 @@
             "offset": 0,
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "50": {
-            "arena": 11,
-            "arrival": "06.12.2026 20:00:00",
-            "arrival_iso": "2026-12-06T20:00:00+00:00",
-            "comment": "",
-            "id": "50",
-            "mode": "spam",
-            "offer_id": "1741139004",
-            "offer_player": "Smailik",
-            "offset": 0,
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -12481,8 +12146,6 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T08:05:40+00:00",
-            "reminder_sent_for": "2026-12-06T08:05:40+00:00",
             "sent_at": "2026-12-06T08:06:18+00:00",
             "speed": 3,
             "target_key": "56|-5",
@@ -12534,6 +12197,7 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": 0,
+            "reminder_sent_for": "2026-12-06T09:32:17+00:00",
             "speed": 3,
             "target_key": "60|21",
             "wave_plan": [
@@ -12612,8 +12276,6 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-06T06:27:19+00:00",
-            "reminder_sent_for": "2026-12-06T06:27:19+00:00",
             "sent_at": "2026-12-06T06:29:28+00:00",
             "speed": 3,
             "target_key": "-4|77",
@@ -12637,8 +12299,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T08:29:50+00:00",
-            "reminder_sent_for": "2026-12-06T08:29:50+00:00",
+            "sent_at": "2026-12-06T08:30:47+00:00",
             "speed": 3,
             "target_key": "0|30",
             "wave_plan": [
@@ -12667,7 +12328,6 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
-            "reminder_sent_for": "2026-12-06T06:40:30+00:00",
             "sent_at": "2026-12-06T06:37:35+00:00",
             "speed": 3,
             "target_key": "0|78",
@@ -12691,31 +12351,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "sent_at": "2026-12-06T08:32:29+00:00",
             "speed": 3,
             "target_key": "16|16",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "80": {
-            "arena": 14,
-            "arrival": "06.12.2026 19:59:59",
-            "arrival_iso": "2026-12-06T19:59:59+00:00",
-            "comment": "",
-            "id": "80",
-            "mode": "spam",
-            "offer_id": "304355451",
-            "offer_player": "deversant",
-            "offset": -1,
-            "sent_at": "2026-12-06T05:44:49+00:00",
-            "speed": 3,
-            "target_key": "20|73",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -12736,7 +12374,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
-            "reminder_sent_for": "2026-12-06T08:34:28+00:00",
+            "sent_at": "2026-12-06T08:35:22+00:00",
             "speed": 3,
             "target_key": "21|69",
             "wave_plan": [
@@ -12788,8 +12426,6 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-06T07:05:10+00:00",
-            "reminder_sent_for": "2026-12-06T07:05:10+00:00",
             "sent_at": "2026-12-06T07:05:59+00:00",
             "speed": 3,
             "target_key": "2|73",
@@ -12819,6 +12455,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "sent_at": "2026-12-06T08:32:07+00:00",
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -12976,6 +12613,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "sent_at": "2026-12-06T08:31:36+00:00",
             "speed": 3,
             "target_key": "8|41",
             "wave_plan": [
@@ -12998,8 +12636,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T04:10:13+00:00",
-            "reminder_sent_for": "2026-12-06T04:10:13+00:00",
             "sent_at": "2026-12-06T04:10:49+00:00",
             "speed": 3,
             "target_key": "-4|77",
@@ -13023,8 +12659,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:55:41+00:00",
-            "reminder_sent_for": "2026-12-06T06:55:41+00:00",
             "speed": 3,
             "target_key": "0|30",
             "wave_plan": [
@@ -13053,8 +12687,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T04:20:54+00:00",
-            "reminder_sent_for": "2026-12-06T04:20:54+00:00",
             "speed": 3,
             "target_key": "0|78",
             "wave_plan": [
@@ -13077,6 +12709,8 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-06T08:43:05+00:00",
+            "sent_at": "2026-12-06T08:49:28+00:00",
             "speed": 3,
             "target_key": "16|16",
             "wave_plan": [
@@ -13085,30 +12719,6 @@
               },
               {
                 "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "95": {
-            "arena": 14,
-            "arrival": "06.12.2026 20:00:00",
-            "arrival_iso": "2026-12-06T20:00:00+00:00",
-            "comment": "",
-            "id": "95",
-            "mode": "capture",
-            "offer_id": "304355451_b9ec9bb5",
-            "offer_player": "deversant",
-            "offset": 0,
-            "reminder_sent_for": "2026-12-06T05:48:25+00:00",
-            "sent_at": "2026-12-06T05:44:28+00:00",
-            "speed": 3,
-            "target_key": "20|73",
-            "wave_plan": [
-              {
-                "text": "весь офф"
-              },
-              {
-                "text": "вожди + сопровождение + катапульты"
               }
             ],
             "waves": 2
@@ -13123,8 +12733,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:08:24+00:00",
-            "reminder_sent_for": "2026-12-06T06:08:24+00:00",
             "sent_at": "2026-12-06T06:29:20+00:00",
             "speed": 3,
             "target_key": "21|69",
@@ -13154,8 +12762,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T06:07:22+00:00",
-            "reminder_sent_for": "2026-12-06T06:07:22+00:00",
             "sent_at": "2026-12-06T06:28:51+00:00",
             "speed": 3,
             "target_key": "22|70",
@@ -13179,8 +12785,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T04:47:18+00:00",
-            "reminder_sent_for": "2026-12-06T04:47:18+00:00",
             "sent_at": "2026-12-06T04:47:48+00:00",
             "speed": 3,
             "target_key": "2|73",
@@ -13210,8 +12814,6 @@
             "offer_id": "304355451_b9ec9bb5",
             "offer_player": "deversant",
             "offset": 0,
-            "reminder_minute_sent_for": "2026-12-06T07:08:40+00:00",
-            "reminder_sent_for": "2026-12-06T07:08:40+00:00",
             "speed": 3,
             "target_key": "37|66",
             "wave_plan": [
@@ -13589,10 +13191,8 @@
         },
         "published_at": "2026-12-05T10:49:48+00:00",
         "ready": {
-          "5019114411": "2026-12-06T04:34:18+00:00",
-          "6284198504": "2026-12-06T08:12:27+00:00",
-          "880862977": "2026-12-05T11:03:34+00:00",
-          "907765051": "2026-12-06T05:49:39+00:00"
+          "5019114411": "2026-12-06T09:00:12+00:00",
+          "880862977": "2026-12-06T09:25:26+00:00"
         },
         "status": "published",
         "targets": {
@@ -13675,26 +13275,6 @@
             "village_id": 34223,
             "x": 16,
             "y": 16
-          },
-          "20|73": {
-            "alliance": "RK",
-            "alliance_id": 21,
-            "alliance_snapshot": "map_2026-12-04.sql",
-            "comment": "",
-            "created_at": "2026-12-04T16:54:24+00:00",
-            "map_missing": false,
-            "mode": "spam",
-            "player": "ShadowGaul",
-            "player_id": 1911,
-            "population": 785,
-            "priority": 1,
-            "tribe_id": 3,
-            "type": "Обычная",
-            "updated_at": "2026-12-04T16:54:24+00:00",
-            "village": "tahta",
-            "village_id": 34825,
-            "x": 20,
-            "y": 73
           },
           "21|69": {
             "alliance": "RK",
@@ -14050,7 +13630,7 @@
       "-27|-20": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T09:23:30+00:00",
         "map_missing": false,
@@ -14069,7 +13649,7 @@
       "-4|77": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:57:55+00:00",
         "map_missing": false,
@@ -14088,7 +13668,7 @@
       "0|30": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T15:04:04+00:00",
         "map_missing": false,
@@ -14107,7 +13687,7 @@
       "0|78": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:57:08+00:00",
         "map_missing": false,
@@ -14126,7 +13706,7 @@
       "11|36": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-11-27T13:03:33+00:00",
         "map_missing": false,
@@ -14145,7 +13725,7 @@
       "16|16": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:56:12+00:00",
         "map_missing": false,
@@ -14161,48 +13741,10 @@
         "x": 16,
         "y": 16
       },
-      "189|178": {
-        "alliance": "KIND",
-        "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-05.sql",
-        "comment": "",
-        "created_at": "2026-11-24T08:58:37+00:00",
-        "map_missing": false,
-        "player": "WiseWind",
-        "player_id": 2000,
-        "population": 658,
-        "priority": 1,
-        "tribe_id": 3,
-        "type": "Столица",
-        "updated_at": "2026-11-24T08:58:37+00:00",
-        "village": "財神",
-        "village_id": 32776,
-        "x": 189,
-        "y": 178
-      },
-      "190|178": {
-        "alliance": "KIND",
-        "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-05.sql",
-        "comment": "",
-        "created_at": "2026-11-27T13:00:43+00:00",
-        "map_missing": false,
-        "player": "WiseWind",
-        "player_id": 2000,
-        "population": 563,
-        "priority": 1,
-        "tribe_id": 3,
-        "type": "Обычная",
-        "updated_at": "2026-11-27T13:00:43+00:00",
-        "village": "月老",
-        "village_id": 34575,
-        "x": 190,
-        "y": 178
-      },
       "20|73": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:54:24+00:00",
         "map_missing": false,
@@ -14221,7 +13763,7 @@
       "21|69": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:53:43+00:00",
         "map_missing": false,
@@ -14240,7 +13782,7 @@
       "22|146": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:22+00:00",
         "map_missing": false,
@@ -14259,7 +13801,7 @@
       "22|70": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:54:12+00:00",
         "map_missing": false,
@@ -14278,7 +13820,7 @@
       "26|143": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:02+00:00",
         "map_missing": false,
@@ -14297,7 +13839,7 @@
       "2|73": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:56:55+00:00",
         "map_missing": false,
@@ -14313,29 +13855,10 @@
         "x": 2,
         "y": 73
       },
-      "31|60": {
-        "alliance": "KIND",
-        "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-05.sql",
-        "comment": "",
-        "created_at": "2026-11-27T13:07:09+00:00",
-        "map_missing": false,
-        "player": "WiseWind",
-        "player_id": 2000,
-        "population": 814,
-        "priority": 1,
-        "tribe_id": 3,
-        "type": "Столица",
-        "updated_at": "2026-11-27T13:07:09+00:00",
-        "village": "土地",
-        "village_id": 28626,
-        "x": 31,
-        "y": 60
-      },
       "32|-22": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-11-18T11:18:52+03:00",
         "map_missing": false,
@@ -14354,7 +13877,7 @@
       "37|66": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T15:07:34+00:00",
         "map_missing": false,
@@ -14373,7 +13896,7 @@
       "38|66": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:58:37+00:00",
         "map_missing": false,
@@ -14392,7 +13915,7 @@
       "56|-5": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T17:10:12+00:00",
         "map_missing": false,
@@ -14411,7 +13934,7 @@
       "59|21": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T16:59:51+00:00",
         "map_missing": false,
@@ -14430,7 +13953,7 @@
       "60|21": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T15:05:46+00:00",
         "map_missing": false,
@@ -14446,29 +13969,10 @@
         "x": 60,
         "y": 21
       },
-      "8|36": {
-        "alliance": "RK",
-        "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
-        "comment": "",
-        "created_at": "2026-12-04T16:55:56+00:00",
-        "map_missing": false,
-        "player": "HAKUNAMATATA",
-        "player_id": 88,
-        "population": 676,
-        "priority": 1,
-        "tribe_id": 3,
-        "type": "Столица",
-        "updated_at": "2026-12-04T16:55:56+00:00",
-        "village": "TURKİSH AİRLiNES",
-        "village_id": 29882,
-        "x": 8,
-        "y": 36
-      },
       "8|41": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-05.sql",
+        "alliance_snapshot": "map_2026-12-06.sql",
         "comment": "",
         "created_at": "2026-12-04T17:01:44+00:00",
         "map_missing": false,
