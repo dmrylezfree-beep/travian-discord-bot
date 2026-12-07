@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-07T21:35:52.105996+00:00",
+  "created_at": "2026-12-07T22:36:00.047658+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -8077,6 +8077,25 @@
         "x": -20,
         "y": -8
       },
+      "-22|-7": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-07.sql",
+        "comment": "",
+        "created_at": "2026-12-07T22:11:14+00:00",
+        "map_missing": false,
+        "player": "Pancake Factory",
+        "player_id": 74,
+        "population": 864,
+        "priority": 1,
+        "tribe_id": 2,
+        "type": "Офф",
+        "updated_at": "2026-12-07T22:11:14+00:00",
+        "village": "Smashing Pancakes",
+        "village_id": 34301,
+        "x": -22,
+        "y": -7
+      },
       "-27|-18": {
         "alliance": "MIST",
         "alliance_id": 3,
@@ -8115,6 +8134,23 @@
         "x": -27,
         "y": -20
       },
+      "-28|-16": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "comment": "",
+        "created_at": "2026-12-07T22:12:25+00:00",
+        "player": "Babyseal",
+        "player_id": 21,
+        "population": 950,
+        "priority": 1,
+        "tribe_id": 3,
+        "type": "Офф",
+        "updated_at": "2026-12-07T22:12:25+00:00",
+        "village": "1. Eminem",
+        "village_id": 17453,
+        "x": -28,
+        "y": -16
+      },
       "-40|-2": {
         "alliance": "MIST",
         "alliance_id": 3,
@@ -8133,6 +8169,25 @@
         "village_id": 21476,
         "x": -40,
         "y": -2
+      },
+      "-43|3": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-07.sql",
+        "comment": "",
+        "created_at": "2026-12-07T22:12:02+00:00",
+        "map_missing": false,
+        "player": "Heavy Smasher",
+        "player_id": 333,
+        "population": 895,
+        "priority": 1,
+        "tribe_id": 1,
+        "type": "Офф",
+        "updated_at": "2026-12-07T22:12:02+00:00",
+        "village": "01 Twin Smash",
+        "village_id": 22295,
+        "x": -43,
+        "y": 3
       },
       "-44|3": {
         "alliance": "MIST",
@@ -8156,8 +8211,10 @@
       "-47|-98": {
         "alliance": "MIST",
         "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-07.sql",
         "comment": "",
         "created_at": "2026-12-07T19:44:38+00:00",
+        "map_missing": false,
         "player": "Deja Vu",
         "player_id": 592,
         "population": 1025,
