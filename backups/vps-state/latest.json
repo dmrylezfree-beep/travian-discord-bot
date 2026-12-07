@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-07T16:35:14.835496+00:00",
+  "created_at": "2026-12-07T17:35:30.375209+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -499,8 +499,8 @@
             "coordinates": "43 47",
             "arena": 9,
             "troops": {
-              "phalanx": 10900,
-              "druidrider": 5500,
+              "phalanx": 14250,
+              "druidrider": 6740,
               "haeduan": 100
             },
             "hero": {
@@ -511,7 +511,7 @@
             "coordinates": "47 45",
             "arena": 10,
             "troops": {
-              "haeduan": 1270,
+              "haeduan": 1780,
               "phalanx": 0,
               "druidrider": 0
             },
