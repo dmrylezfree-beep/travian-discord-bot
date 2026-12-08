@@ -459,12 +459,11 @@ def op_offer_detail(cid,oid,uid):
     if not op or uid not in op["offers"]:return
     o=op["offers"][uid]; lines=[f"👤 <b>{html.escape(o['player'])}</b>",f"Смещение: <b>{o['offset']:+d} сек</b>",""]
     lines.insert(1,WAVE_LEGEND)
-    lines.append('🕐 Указано время отправки по серверу Travian.')
+    lines.append('🕐 Отправки по времени выхода: от раннего к позднему. Время сервера Travian.')
     rows=[]
-    for a in op["attacks"].values():
+    for departure,aid,a in operation_departures(op):
         if a["offer_id"]==uid:
             t=op["targets"][a["target_key"]]
-            departure,_=op_travel(a,op)
             clock=departure.strftime('%d.%m.%Y %H:%M:%S') if departure else '⚠️ Время не рассчитано'
             lines.append(f"• {op_mode_name(a['mode'])} <code>{a['target_key']}</code> {html.escape(t['player'])} — отправка <code>{clock}</code> · {a['waves']} волн")
             rows.append([wave_button(f"{op_mode_name(a['mode'])} · {a['target_key']} · {clock}",f"oa:{oid}:{a['id']}",a)])
@@ -1872,6 +1871,7 @@ def main():
         try:send_reminders()
         except Exception as e:print("reminder loop error",repr(e),flush=True)
 if __name__=="__main__":main()
+
 
 
 
