@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-08T04:36:52.488892+00:00",
+  "created_at": "2026-12-08T05:36:56.516633+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -977,9 +977,9 @@
         "villages": [
           {
             "coordinates": "31 26",
-            "arena": 10,
+            "arena": 11,
             "troops": {
-              "phalanx": 3590
+              "phalanx": 1500
             },
             "hero": {
               "present": false
@@ -989,9 +989,9 @@
             "coordinates": "183 138",
             "arena": 0,
             "troops": {
-              "phalanx": 13500,
+              "phalanx": 15100,
               "druidrider": 56,
-              "haeduan": 1050
+              "haeduan": 1070
             },
             "hero": {
               "present": false
@@ -999,10 +999,10 @@
           },
           {
             "coordinates": "180 137",
-            "arena": 14,
+            "arena": 15,
             "troops": {
-              "phalanx": 17300,
-              "druidrider": 4900
+              "phalanx": 19500,
+              "druidrider": 6560
             },
             "hero": {
               "present": true
@@ -1010,10 +1010,10 @@
           },
           {
             "coordinates": "181 134",
-            "arena": 0,
+            "arena": 5,
             "troops": {
-              "phalanx": 400,
-              "druidrider": 300
+              "phalanx": 2200,
+              "druidrider": 1500
             },
             "hero": {
               "present": false
@@ -1023,12 +1023,15 @@
         "substitutes": [
           1704827799
         ],
-        "state": null,
+        "state": {
+          "type": "coords",
+          "index": 2
+        },
         "private_chat_id": 1445386224,
         "private_notifications": true,
         "hero_inventory": {
           "standards": [
-            15
+            20
           ],
           "boots": [
             25
