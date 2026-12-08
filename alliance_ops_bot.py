@@ -1741,7 +1741,14 @@ def callback(c):
     if x.startswith("odelyes:"):
         _,oid,aid=x.split(":",2);ops=load(OPERATIONS);op=ops.get(oid)
         if not op:return
-        op["attacks"].pop(aid,None);op_store(ops);show_op(cid,oid);return
+        attack=op.get('attacks',{}).get(aid)
+        if not attack:send(cid,'Эта отправка уже удалена.');return
+        offer_id=attack.get('offer_id')
+        preserve_attack_sequence(op)
+        del op['attacks'][aid];op_store(ops)
+        if offer_id in op.get('offers',{}):op_offer_detail(cid,oid,offer_id)
+        else:op_offers(cid,oid)
+        return
     if x.startswith("oofferedit:"):
         _,oid,ouid=x.split(":",2);op_offer_edit_menu(cid,oid,ouid);return
     if x.startswith("oretime:"):
@@ -1871,6 +1878,7 @@ def main():
         try:send_reminders()
         except Exception as e:print("reminder loop error",repr(e),flush=True)
 if __name__=="__main__":main()
+
 
 
 
