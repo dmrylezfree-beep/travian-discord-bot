@@ -453,16 +453,21 @@ def op_target_detail(cid,oid,key):
     rows.append([btn("⬅️ К целям",f"optargets:{oid}")]);send(cid,"\n".join(lines),rows)
 
 def op_offer_detail(cid,oid,uid):
+    sync_operation_arenas(oid,cid)
     if not owned_operation(cid,oid):send(cid,'⛔ Операция недоступна.');return
     op=load(OPERATIONS).get(oid)
     if not op or uid not in op["offers"]:return
     o=op["offers"][uid]; lines=[f"👤 <b>{html.escape(o['player'])}</b>",f"Смещение: <b>{o['offset']:+d} сек</b>",""]
     lines.insert(1,WAVE_LEGEND)
+    lines.append('🕐 Указано время отправки по серверу Travian.')
+    rows=[]
     for a in op["attacks"].values():
         if a["offer_id"]==uid:
             t=op["targets"][a["target_key"]]
-            lines.append(f"• {op_mode_name(a['mode'])} <code>{a['target_key']}</code> {html.escape(t['player'])} — <code>{a['arrival']}</code> · {a['waves']} волн")
-    rows=[[wave_button(f"{op_mode_name(a['mode'])} · {a['target_key']} · {a['arrival']}",f"oa:{oid}:{a['id']}",a)] for a in op["attacks"].values() if a["offer_id"]==uid]
+            departure,_=op_travel(a,op)
+            clock=departure.strftime('%d.%m.%Y %H:%M:%S') if departure else '⚠️ Время не рассчитано'
+            lines.append(f"• {op_mode_name(a['mode'])} <code>{a['target_key']}</code> {html.escape(t['player'])} — отправка <code>{clock}</code> · {a['waves']} волн")
+            rows.append([wave_button(f"{op_mode_name(a['mode'])} · {a['target_key']} · {clock}",f"oa:{oid}:{a['id']}",a)])
     if op.get("status") in ("draft","published"):rows.append([btn("🗑 Убрать офф-деревню из операции",f"oormask:{oid}:{uid}")])
     rows += [[btn("⏱ Смещение оффера",f"oofferedit:{oid}:{uid}")],[btn("⬅️ К офферам",f"opoffers:{oid}")]];send(cid,"\n".join(lines),rows)
 
@@ -1867,6 +1872,7 @@ def main():
         try:send_reminders()
         except Exception as e:print("reminder loop error",repr(e),flush=True)
 if __name__=="__main__":main()
+
 
 
 
