@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-09T17:42:05.918008+00:00",
+  "created_at": "2026-12-09T18:42:26.312828+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -1263,17 +1263,27 @@
         "telegram_id": 5458112079,
         "username": "",
         "first_name": "Роман Емельяненко",
-        "race": null,
-        "villages": [],
+        "race": "teuton",
+        "villages": [
+          {
+            "coordinates": "30 24",
+            "arena": 20,
+            "troops": {},
+            "hero": {
+              "present": false
+            }
+          }
+        ],
         "substitutes": [],
-        "state": "add_village_coords",
+        "state": null,
         "private_chat_id": 5458112079,
         "private_notifications": true,
         "hero_inventory": {
           "standards": [],
           "boots": [],
           "maps": []
-        }
+        },
+        "travian_uid": 184
       },
       "440450037": {
         "telegram_id": 440450037,
@@ -10007,6 +10017,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-09T18:11:16+00:00",
+            "reminder_sent_for": "2026-12-09T18:11:16+00:00",
+            "sent_at": "2026-12-09T18:11:46+00:00",
             "speed": 3,
             "target_key": "-20|-8",
             "wave_plan": [
@@ -10683,6 +10696,7 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -2,
+            "sent_at": "2026-12-09T18:09:41+00:00",
             "speed": 3,
             "target_key": "-20|-8",
             "wave_plan": [
@@ -10924,6 +10938,8 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -2,
+            "reminder_sent_for": "2026-12-09T18:11:32+00:00",
+            "sent_at": "2026-12-09T18:09:43+00:00",
             "speed": 3,
             "target_key": "-22|-7",
             "wave_plan": [
@@ -11169,6 +11185,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-09T18:05:06+00:00",
+            "reminder_sent_for": "2026-12-09T18:05:06+00:00",
+            "sent_at": "2026-12-09T18:05:43+00:00",
             "speed": 3,
             "target_key": "-22|-7",
             "wave_plan": [
@@ -11644,6 +11663,7 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_sent_for": "2026-12-09T18:46:10+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -12001,6 +12021,8 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:32:16+00:00",
+            "reminder_sent_for": "2026-12-09T18:32:16+00:00",
             "speed": 3,
             "target_key": "-69|-24",
             "wave_plan": [
@@ -13181,6 +13203,8 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-12-09T17:54:01+00:00",
+            "reminder_sent_for": "2026-12-09T17:54:01+00:00",
             "speed": 3,
             "target_key": "-20|-8",
             "wave_plan": [
@@ -13209,6 +13233,7 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-12-09T17:45:43+00:00",
             "reminder_sent_for": "2026-12-09T17:45:43+00:00",
             "speed": 3,
             "target_key": "-22|-7",
@@ -13845,6 +13870,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_sent_for": "2026-12-09T18:45:13+00:00",
             "speed": 3,
             "target_key": "-22|-7",
             "wave_plan": [
@@ -13867,6 +13893,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:05:31+00:00",
+            "reminder_sent_for": "2026-12-09T18:05:31+00:00",
+            "sent_at": "2026-12-09T18:06:46+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -13895,6 +13924,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:02:10+00:00",
+            "reminder_sent_for": "2026-12-09T18:02:10+00:00",
+            "sent_at": "2026-12-09T18:06:55+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -13917,6 +13949,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:03:57+00:00",
+            "reminder_sent_for": "2026-12-09T18:03:57+00:00",
+            "sent_at": "2026-12-09T18:06:50+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
