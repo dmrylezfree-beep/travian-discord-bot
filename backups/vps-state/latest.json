@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-09T14:41:30.238581+00:00",
+  "created_at": "2026-12-09T15:41:40.180105+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -7949,7 +7949,7 @@
       "907765051": {
         "alliance": "Сокол",
         "alliance_id": 8,
-        "arena": 9,
+        "arena": 11,
         "army": {
           "troops": {
             "Императорская конница": 6500,
@@ -8881,6 +8881,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T15:31:21+00:00",
+            "reminder_sent_for": "2026-12-09T15:31:21+00:00",
+            "sent_at": "2026-12-09T15:32:22+00:00",
             "speed": 3,
             "target_key": "-20|-8",
             "wave_plan": [
@@ -8909,7 +8912,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:43:00+00:00",
             "reminder_sent_for": "2026-12-09T14:43:00+00:00",
+            "sent_at": "2026-12-09T14:43:48+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -9301,6 +9306,9 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-09T15:14:12+00:00",
+            "reminder_sent_for": "2026-12-09T15:14:12+00:00",
+            "sent_at": "2026-12-09T15:14:47+00:00",
             "speed": 3,
             "target_key": "-40|-2",
             "wave_plan": [
@@ -9323,6 +9331,9 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-09T14:58:54+00:00",
+            "reminder_sent_for": "2026-12-09T14:58:54+00:00",
+            "sent_at": "2026-12-09T14:59:24+00:00",
             "speed": 3,
             "target_key": "-43|3",
             "wave_plan": [
@@ -9345,6 +9356,9 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-09T14:53:38+00:00",
+            "reminder_sent_for": "2026-12-09T14:53:38+00:00",
+            "sent_at": "2026-12-09T14:54:14+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -9893,7 +9907,7 @@
             "waves": 4
           },
           "245": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -9921,7 +9935,7 @@
             "waves": 4
           },
           "247": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -9977,7 +9991,7 @@
             "waves": 4
           },
           "252": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -10014,8 +10028,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T13:23:10+00:00",
-            "reminder_sent_for": "2026-12-09T13:23:10+00:00",
             "sent_at": "2026-12-09T13:23:40+00:00",
             "speed": 3,
             "target_key": "-47|-98",
@@ -10045,8 +10057,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T14:08:54+00:00",
-            "reminder_sent_for": "2026-12-09T14:08:54+00:00",
             "sent_at": "2026-12-09T14:09:52+00:00",
             "speed": 3,
             "target_key": "-74|-69",
@@ -10067,7 +10077,7 @@
             "waves": 4
           },
           "261": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -10104,8 +10114,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T11:51:57+00:00",
-            "reminder_sent_for": "2026-12-09T11:51:57+00:00",
             "sent_at": "2026-12-09T11:52:31+00:00",
             "speed": 3,
             "target_key": "-89|-81",
@@ -10135,8 +10143,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T13:26:32+00:00",
-            "reminder_sent_for": "2026-12-09T13:26:32+00:00",
             "sent_at": "2026-12-09T13:27:11+00:00",
             "speed": 3,
             "target_key": "-96|-48",
@@ -10695,6 +10701,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T14:50:33+00:00",
+            "reminder_sent_for": "2026-12-09T14:50:33+00:00",
             "speed": 3,
             "target_key": "-85|-31",
             "wave_plan": [
@@ -11373,6 +11381,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T15:23:58+00:00",
+            "reminder_sent_for": "2026-12-09T15:23:58+00:00",
+            "sent_at": "2026-12-09T15:25:19+00:00",
             "speed": 3,
             "target_key": "-22|-7",
             "wave_plan": [
@@ -11422,6 +11433,7 @@
             "offset": 0,
             "reminder_minute_sent_for": "2026-12-09T14:42:11+00:00",
             "reminder_sent_for": "2026-12-09T14:42:11+00:00",
+            "sent_at": "2026-12-09T14:43:40+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -11710,6 +11722,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T15:20:05+00:00",
+            "reminder_sent_for": "2026-12-09T15:20:05+00:00",
+            "sent_at": "2026-12-09T15:20:36+00:00",
             "speed": 3,
             "target_key": "-69|-24",
             "wave_plan": [
@@ -11747,7 +11762,7 @@
             "waves": 2
           },
           "419": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -11800,7 +11815,7 @@
             "waves": 4
           },
           "420": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -11822,7 +11837,7 @@
             "waves": 2
           },
           "421": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -11844,7 +11859,7 @@
             "waves": 2
           },
           "422": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -11866,7 +11881,7 @@
             "waves": 2
           },
           "423": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -11897,8 +11912,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T13:16:52+00:00",
-            "reminder_sent_for": "2026-12-09T13:16:52+00:00",
             "sent_at": "2026-12-09T13:17:21+00:00",
             "speed": 3,
             "target_key": "-47|-99",
@@ -11913,7 +11926,7 @@
             "waves": 2
           },
           "426": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -11944,8 +11957,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T14:13:43+00:00",
-            "reminder_sent_for": "2026-12-09T14:13:43+00:00",
             "sent_at": "2026-12-09T14:14:12+00:00",
             "speed": 3,
             "target_key": "-74|-68",
@@ -11969,8 +11980,6 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T12:13:27+00:00",
-            "reminder_sent_for": "2026-12-09T12:13:27+00:00",
             "sent_at": "2026-12-09T12:14:02+00:00",
             "speed": 3,
             "target_key": "-81|-85",
@@ -12949,6 +12958,8 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T15:42:22+00:00",
+            "reminder_sent_for": "2026-12-09T15:42:22+00:00",
             "speed": 3,
             "target_key": "-85|-31",
             "wave_plan": [
@@ -13289,6 +13300,7 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": 1,
+            "sent_at": "2026-12-09T14:44:50+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -13619,7 +13631,7 @@
             "waves": 4
           },
           "514": {
-            "arena": 9,
+            "arena": 11,
             "arrival": "10.12.2026 07:59:59",
             "arrival_iso": "2026-12-10T07:59:59+00:00",
             "comment": "",
@@ -13628,8 +13640,7 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
-            "reminder_minute_sent_for": "2026-12-09T14:20:29+00:00",
-            "reminder_sent_for": "2026-12-09T14:20:29+00:00",
+            "reminder_sent_for": "2026-12-09T15:42:55+00:00",
             "speed": 3,
             "target_key": "-53|-85",
             "wave_plan": [
@@ -14451,7 +14462,7 @@
             "y": 47
           },
           "907765051": {
-            "arena": 9,
+            "arena": 11,
             "army_snapshot": {
               "troops": {
                 "Императорская конница": 6500,
@@ -14533,7 +14544,6 @@
           "5225395817": "2026-12-09T07:03:15+00:00",
           "5846903291": "2026-12-08T18:34:46+00:00",
           "6284198504": "2026-12-08T20:33:27+00:00",
-          "907765051": "2026-12-09T13:33:08+00:00",
           "926175327": "2026-12-09T09:39:38+00:00"
         },
         "status": "published",
