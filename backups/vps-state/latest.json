@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-09T13:41:20.359045+00:00",
+  "created_at": "2026-12-09T14:41:30.238581+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -8620,6 +8620,9 @@
             "offer_id": "440450037",
             "offer_player": "Kenny",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T13:53:39+00:00",
+            "reminder_sent_for": "2026-12-09T13:53:39+00:00",
+            "sent_at": "2026-12-09T13:54:33+00:00",
             "speed": 3,
             "target_key": "-69|-24",
             "wave_plan": [
@@ -8847,6 +8850,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T13:51:19+00:00",
+            "reminder_sent_for": "2026-12-09T13:51:19+00:00",
+            "sent_at": "2026-12-09T13:52:19+00:00",
             "speed": 3,
             "target_key": "-137|-29",
             "wave_plan": [
@@ -8903,6 +8909,7 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_sent_for": "2026-12-09T14:43:00+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -8931,6 +8938,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T13:56:46+00:00",
+            "reminder_sent_for": "2026-12-09T13:56:46+00:00",
+            "sent_at": "2026-12-09T13:57:46+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -10035,6 +10045,9 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T14:08:54+00:00",
+            "reminder_sent_for": "2026-12-09T14:08:54+00:00",
+            "sent_at": "2026-12-09T14:09:52+00:00",
             "speed": 3,
             "target_key": "-74|-69",
             "wave_plan": [
@@ -10357,6 +10370,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T14:08:16+00:00",
+            "reminder_sent_for": "2026-12-09T14:08:16+00:00",
+            "sent_at": "2026-12-09T14:09:14+00:00",
             "speed": 3,
             "target_key": "-85|-31",
             "wave_plan": [
@@ -10591,6 +10607,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T13:51:48+00:00",
+            "reminder_sent_for": "2026-12-09T13:51:48+00:00",
             "speed": 3,
             "target_key": "-53|-85",
             "wave_plan": [
@@ -10647,6 +10665,7 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T13:43:22+00:00",
             "reminder_sent_for": "2026-12-09T13:43:22+00:00",
             "speed": 3,
             "target_key": "-74|-69",
@@ -10989,6 +11008,9 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-09T14:05:49+00:00",
+            "reminder_sent_for": "2026-12-09T14:05:49+00:00",
+            "sent_at": "2026-12-09T14:06:35+00:00",
             "speed": 3,
             "target_key": "-69|-24",
             "wave_plan": [
@@ -11220,6 +11242,9 @@
             "offer_id": "149949023",
             "offer_player": "Sergik88",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-09T14:28:07+00:00",
+            "reminder_sent_for": "2026-12-09T14:28:07+00:00",
+            "sent_at": "2026-12-09T14:28:34+00:00",
             "speed": 3,
             "target_key": "-69|-24",
             "wave_plan": [
@@ -11323,6 +11348,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T13:55:37+00:00",
+            "reminder_sent_for": "2026-12-09T13:55:37+00:00",
+            "sent_at": "2026-12-09T13:56:07+00:00",
             "speed": 3,
             "target_key": "-138|-29",
             "wave_plan": [
@@ -11367,6 +11395,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:39:18+00:00",
+            "reminder_sent_for": "2026-12-09T14:39:18+00:00",
+            "sent_at": "2026-12-09T14:40:04+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -11389,6 +11420,8 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:42:11+00:00",
+            "reminder_sent_for": "2026-12-09T14:42:11+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -11411,6 +11444,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:09:16+00:00",
+            "reminder_sent_for": "2026-12-09T14:09:16+00:00",
+            "sent_at": "2026-12-09T14:09:56+00:00",
             "speed": 3,
             "target_key": "-40|-2",
             "wave_plan": [
@@ -11433,6 +11469,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:01:24+00:00",
+            "reminder_sent_for": "2026-12-09T14:01:24+00:00",
+            "sent_at": "2026-12-09T14:02:11+00:00",
             "speed": 3,
             "target_key": "-43|3",
             "wave_plan": [
@@ -11905,6 +11944,9 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T14:13:43+00:00",
+            "reminder_sent_for": "2026-12-09T14:13:43+00:00",
+            "sent_at": "2026-12-09T14:14:12+00:00",
             "speed": 3,
             "target_key": "-74|-68",
             "wave_plan": [
@@ -12394,6 +12436,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T13:46:32+00:00",
+            "reminder_sent_for": "2026-12-09T13:46:32+00:00",
             "speed": 3,
             "target_key": "-74|-68",
             "wave_plan": [
@@ -12690,6 +12734,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:07:52+00:00",
+            "reminder_sent_for": "2026-12-09T14:07:52+00:00",
+            "sent_at": "2026-12-09T14:09:02+00:00",
             "speed": 3,
             "target_key": "-47|-98",
             "wave_plan": [
@@ -12718,6 +12765,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:04:09+00:00",
+            "reminder_sent_for": "2026-12-09T14:04:09+00:00",
+            "sent_at": "2026-12-09T14:04:38+00:00",
             "speed": 3,
             "target_key": "-47|-99",
             "wave_plan": [
@@ -12740,6 +12790,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:40:40+00:00",
+            "reminder_sent_for": "2026-12-09T14:40:40+00:00",
+            "sent_at": "2026-12-09T14:41:20+00:00",
             "speed": 3,
             "target_key": "-53|-85",
             "wave_plan": [
@@ -12815,6 +12868,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:38:19+00:00",
+            "reminder_sent_for": "2026-12-09T14:38:19+00:00",
+            "sent_at": "2026-12-09T14:41:14+00:00",
             "speed": 3,
             "target_key": "-74|-68",
             "wave_plan": [
@@ -12837,6 +12893,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:35:14+00:00",
+            "reminder_sent_for": "2026-12-09T14:35:14+00:00",
+            "sent_at": "2026-12-09T14:36:00+00:00",
             "speed": 3,
             "target_key": "-74|-69",
             "wave_plan": [
@@ -12949,6 +13008,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T14:21:27+00:00",
+            "reminder_sent_for": "2026-12-09T14:21:27+00:00",
+            "sent_at": "2026-12-09T14:22:08+00:00",
             "speed": 3,
             "target_key": "-96|-48",
             "wave_plan": [
@@ -13566,6 +13628,8 @@
             "offer_id": "907765051",
             "offer_player": "Ruslan1980",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T14:20:29+00:00",
+            "reminder_sent_for": "2026-12-09T14:20:29+00:00",
             "speed": 3,
             "target_key": "-53|-85",
             "wave_plan": [
@@ -13956,6 +14020,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T14:02:17+00:00",
+            "reminder_sent_for": "2026-12-09T14:02:17+00:00",
+            "sent_at": "2026-12-09T14:04:15+00:00",
             "speed": 3,
             "target_key": "-69|-24",
             "wave_plan": [
