@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-09T18:42:26.312828+00:00",
+  "created_at": "2026-12-09T19:42:30.446189+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -53,8 +53,8 @@
         },
         "travian_uid": 129,
         "last_request_confirmation": {
-          "submission_key": "telegram:-1002493230303:109120:317595036",
-          "request_id": 108
+          "submission_key": "telegram:-1002493230303:110663:317595036",
+          "request_id": 116
         }
       },
       "599282480": {
@@ -285,8 +285,8 @@
             "coordinates": "50 13",
             "arena": 15,
             "troops": {
-              "phalanx": 1600,
-              "druidrider": 7178
+              "phalanx": 2275,
+              "druidrider": 9030
             },
             "hero": {
               "present": true
@@ -294,9 +294,9 @@
           },
           {
             "coordinates": "13 3",
-            "arena": 7,
+            "arena": 8,
             "troops": {
-              "phalanx": 5350
+              "phalanx": 4600
             },
             "hero": {
               "present": false
@@ -304,9 +304,9 @@
           },
           {
             "coordinates": "18 14",
-            "arena": 6,
+            "arena": 8,
             "troops": {
-              "druidrider": 688
+              "druidrider": 1040
             },
             "hero": {
               "present": false
@@ -416,9 +416,9 @@
           },
           {
             "coordinates": "50 38",
-            "arena": 12,
+            "arena": 13,
             "troops": {
-              "praetorian": 14000
+              "praetorian": 16800
             },
             "hero": {
               "present": true
@@ -509,7 +509,7 @@
           },
           {
             "coordinates": "47 45",
-            "arena": 10,
+            "arena": 11,
             "troops": {
               "haeduan": 1780,
               "phalanx": 0,
@@ -891,7 +891,15 @@
         "race": null,
         "villages": [],
         "substitutes": [],
-        "state": null,
+        "state": {
+          "type": "request_attack_time",
+          "target_coords": "67 50",
+          "target_x": 67,
+          "target_y": 50,
+          "target_player": "ZL21",
+          "attack_date": "2026-12-10",
+          "attack_date_display": "10.12.2026"
+        },
         "private_chat_id": null,
         "private_notifications": true,
         "hero_inventory": {
@@ -940,7 +948,7 @@
             "coordinates": "57 9",
             "arena": 14,
             "troops": {
-              "spearman": 4500,
+              "spearman": 6000,
               "paladin": 1000
             },
             "hero": {
@@ -951,7 +959,7 @@
             "coordinates": "59 9",
             "arena": 10,
             "troops": {
-              "spearman": 1000
+              "spearman": 2000
             },
             "hero": {
               "present": false
@@ -1339,6 +1347,10 @@
           "standards": [],
           "boots": [],
           "maps": []
+        },
+        "last_request_confirmation": {
+          "submission_key": "telegram:-1002493230303:110631:880862977",
+          "request_id": 115
         }
       }
     },
@@ -5793,6 +5805,150 @@
         ],
         "collected_def": 24900,
         "closed_at": "2026-12-08 11:07:33"
+      },
+      {
+        "id": 112,
+        "submission_key": "telegram:-1002493230303:110596:317595036",
+        "requester_id": 317595036,
+        "requester_username": "dmrylez",
+        "requester_first_name": "Дмитрий",
+        "target_x": 30,
+        "target_y": 24,
+        "target_player": "Roland",
+        "attack_time": "2026-12-10 07:55:00",
+        "attack_time_display": "10.12.2026 07:55:00",
+        "required_def": 100000,
+        "status": "active",
+        "created_at": "2026-12-09 19:16:19",
+        "optimal_plan_updated_at": "2026-12-09 19:23:43",
+        "optimal_plan_message_id": 110651,
+        "optimal_plan_chat_id": -1002493230303,
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #112</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=30&amp;y=24\">30 24</a> — <b>Roland</b>\n⚔️ Атака: <b>10.12.2026 07:55:00</b>\n🛡 Осталось закрыть: <b>100000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>31 26</b> — ZoHaN\n🚶 <b>1500</b> Фаланги\n📏 2.2 поля · отправить до <b>07:35:50</b>\n\n🏘 <b>23 9</b> — Leo\n🚶 <b>140</b> Фаланги\n📏 16.6 поля · отправить до <b>05:33:07</b>\n\n🏘 <b>43 9</b> — KlosterVik\n🚶 <b>1000</b> Копья\n📏 19.8 поля · отправить до <b>05:04:51</b>\n\n🏘 <b>39 5</b> — Радость\n🚶 <b>900</b> Фаланги\n📏 21.0 поля · отправить до <b>04:54:47</b>\n\n🏘 <b>40 4</b> — Радость\n🚶 <b>3000</b> Фаланги\n📏 22.4 поля · отправить до <b>04:56:20</b>\n\n🏘 <b>51 16</b> — Обморок\n🚶 <b>7000</b> Фаланги\n📏 22.5 поля · отправить до <b>04:58:16</b>\n\n🏘 <b>50 13</b> — Agasha\n🚶 <b>2275</b> Фаланги\n📏 22.8 поля · отправить до <b>04:57:31</b>\n\n🏘 <b>13 7</b> — Баунт\n🚶 <b>10000</b> Фаланги\n📏 24.0 поля · отправить до <b>04:38:49</b>\n\n🏘 <b>50 38</b> — Hybr\n🚶 <b>16800</b> Преты\n📏 24.4 поля · отправить до <b>03:40:17</b>\n\n🏘 <b>15 3</b> — Leo\n🚶 <b>600</b> Фаланги\n📏 25.8 поля · отправить до <b>04:32:27</b>\n\n🏘 <b>43 47</b> — CrazyDaizy\n🚶 <b>14250</b> Фаланги\n📏 26.4 поля · отправить до <b>04:43:55</b>\n\n🏘 <b>13 3</b> — Agasha\n🚶 <b>4600</b> Фаланги\n📏 27.0 поля · отправить до <b>04:40:26</b>\n\n🏘 <b>57 9</b> — KlosterVik\n🚶 <b>6000</b> Копья\n📏 30.9 поля · отправить до <b>04:39:00</b>\n\n🏘 <b>5 44</b> — Leo\n🚶 <b>1000</b> Фаланги\n📏 32.0 поля · отправить до <b>03:59:12</b>\n\n🏘 <b>59 9</b> — KlosterVik\n🚶 <b>2000</b> Копья\n📏 32.6 поля · отправить до <b>04:27:25</b>\n\n🏘 <b>55 53</b> — Hybr\n🚶 <b>1500</b> Преты\n📏 38.3 поля · отправить до <b>02:50:27</b>\n\n🏘 <b>62 74</b> — Reynor\n🚶 <b>14000</b> Преты\n📏 59.4 поля · отправить до <b>01:50:41</b>\n\n🏘 <b>61 75</b> — Reynor\n🚶 <b>2750</b> Преты\n📏 59.7 поля · отправить до <b>22:57:22</b>\n\n🏘 <b>65 74</b> — Reynor\n🚶 <b>600</b> Преты\n📏 61.0 поля · отправить до <b>00:11:11</b>\n\n🏘 <b>62 81</b> — Reynor\n🚶 <b>3400</b> Преты\n📏 65.4 поля · отправить до <b>22:52:32</b>\n\n🏘 <b>68 79</b> — Reynor\n🚶 <b>4000</b> Преты\n📏 66.9 поля · отправить до <b>23:13:53</b>\n\n🏘 <b>29 92</b> — nullpoint\n🚶 <b>350</b> Фаланги\n📏 68.0 поля · отправить до <b>02:36:36</b>\n\n🏘 <b>96 67</b> — Баунт\n🚶 <b>2335</b> Фаланги\n📏 78.8 поля · отправить до <b>03:18:37</b>\n\n📊 План: <b>100000 / 100000</b>\n🚶 Пехота: <b>100000</b> · 🐎 Конница: <b>0</b>\n✅ Заявка теоретически закрывается только пехотой.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+      },
+      {
+        "id": 113,
+        "submission_key": "telegram:-1002493230303:110605:317595036",
+        "requester_id": 317595036,
+        "requester_username": "dmrylez",
+        "requester_first_name": "Дмитрий",
+        "target_x": 74,
+        "target_y": 17,
+        "target_player": "deversant",
+        "attack_time": "2026-12-10 07:55:00",
+        "attack_time_display": "10.12.2026 07:55:00",
+        "required_def": 100000,
+        "status": "active",
+        "created_at": "2026-12-09 19:17:27",
+        "optimal_plan_updated_at": "2026-12-09 19:23:43",
+        "optimal_plan_message_id": 110652,
+        "optimal_plan_chat_id": -1002493230303,
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #113</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=74&amp;y=17\">74 17</a> — <b>deversant</b>\n⚔️ Атака: <b>10.12.2026 07:55:00</b>\n🛡 Осталось закрыть: <b>100000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>59 9</b> — KlosterVik\n🚶 <b>2000</b> Копья\n📏 17.0 поля · отправить до <b>05:29:17</b>\n\n🏘 <b>57 9</b> — KlosterVik\n🚶 <b>6000</b> Копья\n📏 18.8 поля · отправить до <b>05:13:57</b>\n\n🏘 <b>51 16</b> — Обморок\n🚶 <b>7000</b> Фаланги\n📏 23.0 поля · отправить до <b>04:57:05</b>\n\n🏘 <b>50 13</b> — Agasha\n🚶 <b>2275</b> Фаланги\n📏 24.3 поля · отправить до <b>04:54:17</b>\n\n🏘 <b>50 38</b> — Hybr\n🚶 <b>16800</b> Преты\n📏 31.9 поля · отправить до <b>03:15:21</b>\n\n🏘 <b>43 9</b> — KlosterVik\n🚶 <b>1000</b> Копья\n📏 32.0 поля · отправить до <b>04:31:23</b>\n\n🏘 <b>40 4</b> — Радость\n🚶 <b>3000</b> Фаланги\n📏 36.4 поля · отправить до <b>04:13:21</b>\n\n🏘 <b>39 5</b> — Радость\n🚶 <b>900</b> Фаланги\n📏 37.0 поля · отправить до <b>02:37:51</b>\n\n🏘 <b>55 53</b> — Hybr\n🚶 <b>1500</b> Преты\n📏 40.7 поля · отправить до <b>02:41:55</b>\n\n🏘 <b>43 47</b> — CrazyDaizy\n🚶 <b>14250</b> Фаланги\n📏 43.1 поля · отправить до <b>03:52:44</b>\n\n🏘 <b>31 26</b> — ZoHaN\n🚶 <b>1500</b> Фаланги\n📏 43.9 поля · отправить до <b>03:59:28</b>\n\n🏘 <b>23 9</b> — Leo\n🚶 <b>140</b> Фаланги\n📏 51.6 поля · отправить до <b>00:32:30</b>\n\n🏘 <b>96 67</b> — Баунт\n🚶 <b>20000</b> Фаланги\n📏 54.6 поля · отправить до <b>04:01:44</b>\n\n🏘 <b>65 74</b> — Reynor\n🚶 <b>600</b> Преты\n📏 57.7 поля · отправить до <b>00:29:19</b>\n\n🏘 <b>62 74</b> — Reynor\n🚶 <b>14000</b> Преты\n📏 58.2 поля · отправить до <b>01:54:12</b>\n\n🏘 <b>61 75</b> — Reynor\n🚶 <b>2750</b> Преты\n📏 59.4 поля · отправить до <b>22:59:12</b>\n\n🏘 <b>15 3</b> — Leo\n🚶 <b>600</b> Фаланги\n📏 60.6 поля · отправить до <b>01:25:51</b>\n\n🏘 <b>13 7</b> — Баунт\n🚶 <b>5685</b> Фаланги\n📏 61.8 поля · отправить до <b>00:47:33</b>\n\n📊 План: <b>100000 / 100000</b>\n🚶 Пехота: <b>100000</b> · 🐎 Конница: <b>0</b>\n✅ Заявка теоретически закрывается только пехотой.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+      },
+      {
+        "id": 114,
+        "submission_key": "telegram:-1002493230303:110614:317595036",
+        "requester_id": 317595036,
+        "requester_username": "dmrylez",
+        "requester_first_name": "Дмитрий",
+        "target_x": 5,
+        "target_y": 51,
+        "target_player": "WhoAmI",
+        "attack_time": "2026-12-10 07:55:00",
+        "attack_time_display": "10.12.2026 07:55:00",
+        "required_def": 100000,
+        "status": "active",
+        "created_at": "2026-12-09 19:18:43",
+        "optimal_plan_updated_at": "2026-12-09 19:23:49",
+        "optimal_plan_message_id": 110653,
+        "optimal_plan_chat_id": -1002493230303,
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #114</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=5&amp;y=51\">5 51</a> — <b>WhoAmI</b>\n⚔️ Атака: <b>10.12.2026 07:55:00</b>\n🛡 Осталось закрыть: <b>100000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>5 44</b> — Leo\n🚶 <b>1000</b> Фаланги\n📏 7.0 поля · отправить до <b>06:55:00</b>\n\n🏘 <b>31 26</b> — ZoHaN\n🚶 <b>1500</b> Фаланги\n📏 36.1 поля · отправить до <b>04:20:31</b>\n\n🏘 <b>43 47</b> — CrazyDaizy\n🚶 <b>14250</b> Фаланги\n📏 38.2 поля · отправить до <b>04:07:49</b>\n\n🏘 <b>13 7</b> — Баунт\n🚶 <b>10000</b> Фаланги\n📏 44.7 поля · отправить до <b>02:32:12</b>\n\n🏘 <b>23 9</b> — Leo\n🚶 <b>140</b> Фаланги\n📏 45.7 поля · отправить до <b>01:23:19</b>\n\n🏘 <b>50 38</b> — Hybr\n🚶 <b>16800</b> Преты\n📏 46.8 поля · отправить до <b>02:25:31</b>\n\n🏘 <b>29 92</b> — nullpoint\n🚶 <b>350</b> Фаланги\n📏 47.5 поля · отправить до <b>03:39:21</b>\n\n🏘 <b>13 3</b> — Agasha\n🚶 <b>4600</b> Фаланги\n📏 48.7 поля · отправить до <b>03:29:04</b>\n\n🏘 <b>15 3</b> — Leo\n🚶 <b>600</b> Фаланги\n📏 49.0 поля · отправить до <b>02:28:03</b>\n\n🏘 <b>55 53</b> — Hybr\n🚶 <b>1500</b> Преты\n📏 50.0 поля · отправить до <b>02:08:58</b>\n\n🏘 <b>43 9</b> — KlosterVik\n🚶 <b>1000</b> Копья\n📏 56.6 поля · отправить до <b>03:25:25</b>\n\n🏘 <b>39 5</b> — Радость\n🚶 <b>900</b> Фаланги\n📏 57.2 поля · отправить до <b>23:44:42</b>\n\n🏘 <b>51 16</b> — Обморок\n🚶 <b>7000</b> Фаланги\n📏 57.8 поля · отправить до <b>03:42:34</b>\n\n🏘 <b>40 4</b> — Радость\n🚶 <b>3000</b> Фаланги\n📏 58.6 поля · отправить до <b>03:05:24</b>\n\n🏘 <b>50 13</b> — Agasha\n🚶 <b>2275</b> Фаланги\n📏 58.9 поля · отправить до <b>03:40:13</b>\n\n🏘 <b>57 82</b> — Reynor\n🚶 <b>2800</b> Преты\n📏 60.5 поля · отправить до <b>19:48:31</b>\n\n🏘 <b>61 75</b> — Reynor\n🚶 <b>2750</b> Преты\n📏 60.9 поля · отправить до <b>22:48:03</b>\n\n🏘 <b>62 74</b> — Reynor\n🚶 <b>14000</b> Преты\n📏 61.5 поля · отправить до <b>01:44:03</b>\n\n🏘 <b>65 74</b> — Reynor\n🚶 <b>600</b> Преты\n📏 64.3 поля · отправить до <b>23:53:35</b>\n\n🏘 <b>62 81</b> — Reynor\n🚶 <b>3400</b> Преты\n📏 64.4 поля · отправить до <b>22:58:54</b>\n\n🏘 <b>57 9</b> — KlosterVik\n🚶 <b>6000</b> Копья\n📏 66.8 поля · отправить до <b>03:17:54</b>\n\n🏘 <b>59 9</b> — KlosterVik\n🚶 <b>2000</b> Копья\n📏 68.4 поля · отправить до <b>02:45:15</b>\n\n🏘 <b>68 79</b> — Reynor\n🚶 <b>3535</b> Преты\n📏 68.9 поля · отправить до <b>23:01:20</b>\n\n📊 План: <b>100000 / 100000</b>\n🚶 Пехота: <b>100000</b> · 🐎 Конница: <b>0</b>\n✅ Заявка теоретически закрывается только пехотой.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+      },
+      {
+        "id": 115,
+        "submission_key": "telegram:-1002493230303:110631:880862977",
+        "requester_id": 880862977,
+        "requester_username": "TkachevAleksei",
+        "requester_first_name": "Котята",
+        "target_x": 44,
+        "target_y": 51,
+        "target_player": "Котята",
+        "attack_time": "2026-12-10 07:55:00",
+        "attack_time_display": "10.12.2026 07:55:00",
+        "required_def": 100000,
+        "status": "active",
+        "created_at": "2026-12-09 19:20:38",
+        "optimal_plan_updated_at": "2026-12-09 19:24:00",
+        "contributions": [
+          {
+            "telegram_id": 916527950,
+            "username": "",
+            "first_name": "CrazyDaizy",
+            "def_points": 30000,
+            "plan": [
+              {
+                "village_idx": 0,
+                "village": "43 47",
+                "def_points": 30000,
+                "speed_mode": "h0b0m30",
+                "gear_label": "🦸 Герой · 🗺 +30%",
+                "deadline_at": "2026-12-10 07:19:39",
+                "deadline": "07:19:39",
+                "reminder_at": "2026-12-10 07:14:39",
+                "reminder_at_ms": 1796886879545,
+                "deadline_at_ms": 1796887179545,
+                "reminder_time": "07:14:39",
+                "reminder_sent": false
+              }
+            ],
+            "created_at": "2026-12-09 19:22:17"
+          },
+          {
+            "telegram_id": 374099244,
+            "username": "pol_ss",
+            "first_name": "Hybr",
+            "def_points": 17000,
+            "plan": [
+              {
+                "village_idx": 2,
+                "village": "50 38",
+                "def_points": 17000,
+                "speed_mode": "h0b25m30",
+                "gear_label": "🦸 Герой · 🗺 +30% · 🥾 +25%",
+                "deadline_at": "2026-12-10 05:03:11",
+                "deadline": "05:03:11",
+                "reminder_at": "2026-12-10 04:58:11",
+                "reminder_at_ms": 1796878691168,
+                "deadline_at_ms": 1796878991168,
+                "reminder_time": "04:58:11",
+                "reminder_sent": false
+              }
+            ],
+            "created_at": "2026-12-09 19:23:59"
+          }
+        ],
+        "collected_def": 47000,
+        "optimal_plan_message_id": 110655,
+        "optimal_plan_chat_id": -1002493230303,
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #115</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=44&amp;y=51\">44 51</a> — <b>Котята</b>\n⚔️ Атака: <b>10.12.2026 07:55:00</b>\n🛡 Осталось закрыть: <b>53000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>43 47</b> — CrazyDaizy\n🚶 <b>14250</b> Фаланги\n📏 4.1 поля · отправить до <b>07:19:39</b>\n📩 По этой заявке ранее заявлено из деревни: <b>30000</b> очков\n\n🏘 <b>55 53</b> — Hybr\n🚶 <b>1500</b> Преты\n📏 11.2 поля · отправить до <b>05:40:50</b>\n\n🏘 <b>50 38</b> — Hybr\n🚶 <b>16800</b> Преты\n📏 14.3 поля · отправить до <b>05:03:11</b>\n📩 По этой заявке ранее заявлено из деревни: <b>17000</b> очков\n\n🏘 <b>31 26</b> — ZoHaN\n🚶 <b>1500</b> Фаланги\n📏 28.2 поля · отправить до <b>04:41:39</b>\n\n🏘 <b>62 74</b> — Reynor\n🚶 <b>14000</b> Преты\n📏 29.2 поля · отправить до <b>03:25:55</b>\n\n🏘 <b>61 75</b> — Reynor\n🚶 <b>2750</b> Преты\n📏 29.4 поля · отправить до <b>02:44:25</b>\n\n🏘 <b>65 74</b> — Reynor\n🚶 <b>600</b> Преты\n📏 31.1 поля · отправить до <b>02:54:12</b>\n\n🏘 <b>57 82</b> — Reynor\n🚶 <b>1600</b> Преты\n📏 33.6 поля · отправить до <b>01:11:36</b>\n\n📊 План: <b>53000 / 53000</b>\n🚶 Пехота: <b>53000</b> · 🐎 Конница: <b>0</b>\n✅ Заявка теоретически закрывается только пехотой.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна."
+      },
+      {
+        "id": 116,
+        "submission_key": "telegram:-1002493230303:110663:317595036",
+        "requester_id": 317595036,
+        "requester_username": "dmrylez",
+        "requester_first_name": "Дмитрий",
+        "target_x": 95,
+        "target_y": 3,
+        "target_player": "BlackSky",
+        "attack_time": "2026-12-10 07:55:00",
+        "attack_time_display": "10.12.2026 07:55:00",
+        "required_def": 100000,
+        "status": "active",
+        "created_at": "2026-12-09 19:26:39",
+        "optimal_plan_message_id": 110664,
+        "optimal_plan_chat_id": -1002493230303,
+        "optimal_plan_signature": "<b>🤖 ОПТИМАЛЬНЫЙ ПЛАН ЗАЩИТЫ #116</b>\n\n🎯 Цель: <a href=\"https://ts8.x1.asia.travian.com/karte.php?x=95&amp;y=3\">95 3</a> — <b>BlackSky</b>\n⚔️ Атака: <b>10.12.2026 07:55:00</b>\n🛡 Осталось закрыть: <b>100000</b> очков\n\n<b>Рекомендуется:</b>\n\n🏘 <b>59 9</b> — KlosterVik\n🚶 <b>2000</b> Копья\n📏 36.5 поля · отправить до <b>04:16:26</b>\n\n🏘 <b>57 9</b> — KlosterVik\n🚶 <b>6000</b> Копья\n📏 38.5 поля · отправить до <b>04:21:54</b>\n\n🏘 <b>51 16</b> — Обморок\n🚶 <b>7000</b> Фаланги\n📏 45.9 поля · отправить до <b>04:08:06</b>\n\n🏘 <b>50 13</b> — Agasha\n🚶 <b>2275</b> Фаланги\n📏 46.1 поля · отправить до <b>04:07:38</b>\n\n🏘 <b>43 9</b> — KlosterVik\n🚶 <b>1000</b> Копья\n📏 52.3 поля · отправить до <b>03:36:55</b>\n\n🏘 <b>40 4</b> — Радость\n🚶 <b>3000</b> Фаланги\n📏 55.0 поля · отправить до <b>03:16:24</b>\n\n🏘 <b>39 5</b> — Радость\n🚶 <b>900</b> Фаланги\n📏 56.0 поля · отправить до <b>23:54:41</b>\n\n🏘 <b>50 38</b> — Hybr\n🚶 <b>16800</b> Преты\n📏 57.0 поля · отправить до <b>01:51:38</b>\n\n🏘 <b>96 67</b> — Баунт\n🚶 <b>20000</b> Фаланги\n📏 64.0 поля · отправить до <b>03:44:59</b>\n\n🏘 <b>55 53</b> — Hybr\n🚶 <b>1500</b> Преты\n📏 64.0 поля · отправить до <b>01:19:35</b>\n\n🏘 <b>31 26</b> — ZoHaN\n🚶 <b>1500</b> Фаланги\n📏 68.0 поля · отправить до <b>02:54:58</b>\n\n🏘 <b>43 47</b> — CrazyDaizy\n🚶 <b>14250</b> Фаланги\n📏 68.1 поля · отправить до <b>02:36:16</b>\n\n🏘 <b>23 9</b> — Leo\n🚶 <b>140</b> Фаланги\n📏 72.2 поля · отправить до <b>21:35:43</b>\n\n🏘 <b>65 74</b> — Reynor\n🚶 <b>600</b> Преты\n📏 77.1 поля · отправить до <b>22:43:39</b>\n\n🏘 <b>62 74</b> — Reynor\n🚶 <b>14000</b> Преты\n📏 78.3 поля · отправить до <b>00:50:54</b>\n\n🏘 <b>61 75</b> — Reynor\n🚶 <b>2750</b> Преты\n📏 79.6 поля · отправить до <b>20:27:49</b>\n\n🏘 <b>15 3</b> — Leo\n🚶 <b>600</b> Фаланги\n📏 80.0 поля · отправить до <b>23:42:08</b>\n\n🏘 <b>68 79</b> — Reynor\n🚶 <b>4000</b> Преты\n📏 80.7 поля · отправить до <b>21:51:04</b>\n\n🏘 <b>13 3</b> — Agasha\n🚶 <b>1685</b> Фаланги\n📏 82.0 поля · отправить до <b>01:39:10</b>\n\n📊 План: <b>100000 / 100000</b>\n🚶 Пехота: <b>100000</b> · 🐎 Конница: <b>0</b>\n✅ Заявка теоретически закрывается только пехотой.\n\nℹ️ План рекомендательный. Он рассчитан по войскам, указанным игроками в настройках; их фактическая доступность боту неизвестна.",
+        "optimal_plan_updated_at": "2026-12-09 19:26:47"
       }
     ],
     "data/defence/state.json": {
@@ -9689,6 +9845,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T18:57:25+00:00",
+            "reminder_sent_for": "2026-12-09T18:57:25+00:00",
+            "sent_at": "2026-12-09T18:57:58+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -9717,6 +9876,8 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_sent_for": "2026-12-09T19:22:40+00:00",
+            "sent_at": "2026-12-09T19:21:12+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -10309,6 +10470,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T19:24:13+00:00",
+            "reminder_sent_for": "2026-12-09T19:24:13+00:00",
+            "sent_at": "2026-12-09T19:31:13+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -10580,6 +10744,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:57:53+00:00",
+            "reminder_sent_for": "2026-12-09T18:57:53+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -10608,6 +10774,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:49:03+00:00",
+            "reminder_sent_for": "2026-12-09T18:49:03+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -11663,7 +11831,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T18:46:10+00:00",
             "reminder_sent_for": "2026-12-09T18:46:10+00:00",
+            "sent_at": "2026-12-09T18:46:37+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -11717,6 +11887,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:04:50+00:00",
+            "reminder_sent_for": "2026-12-09T19:04:50+00:00",
+            "sent_at": "2026-12-09T19:05:20+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -11739,6 +11912,8 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_sent_for": "2026-12-09T19:22:15+00:00",
+            "sent_at": "2026-12-09T19:21:01+00:00",
             "speed": 3,
             "target_key": "-40|-2",
             "wave_plan": [
@@ -11761,6 +11936,9 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:28:00+00:00",
+            "reminder_sent_for": "2026-12-09T19:28:00+00:00",
+            "sent_at": "2026-12-09T19:28:35+00:00",
             "speed": 3,
             "target_key": "-43|3",
             "wave_plan": [
@@ -12188,6 +12366,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T19:38:17+00:00",
+            "reminder_sent_for": "2026-12-09T19:38:17+00:00",
+            "sent_at": "2026-12-09T19:39:34+00:00",
             "speed": 3,
             "target_key": "-40|-2",
             "wave_plan": [
@@ -12210,6 +12391,9 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T19:30:14+00:00",
+            "reminder_sent_for": "2026-12-09T19:30:14+00:00",
+            "sent_at": "2026-12-09T19:31:03+00:00",
             "speed": 3,
             "target_key": "-43|3",
             "wave_plan": [
@@ -12378,6 +12562,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:51:43+00:00",
+            "reminder_sent_for": "2026-12-09T18:51:43+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -12400,6 +12586,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T19:00:32+00:00",
+            "reminder_sent_for": "2026-12-09T19:00:32+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -12422,6 +12610,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": 1,
+            "reminder_minute_sent_for": "2026-12-09T18:53:51+00:00",
+            "reminder_sent_for": "2026-12-09T18:53:51+00:00",
             "speed": 3,
             "target_key": "-40|-2",
             "wave_plan": [
@@ -12444,6 +12634,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:53:05+00:00",
+            "reminder_sent_for": "2026-12-09T18:53:05+00:00",
             "speed": 3,
             "target_key": "-43|3",
             "wave_plan": [
@@ -12692,6 +12884,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:36:30+00:00",
+            "reminder_sent_for": "2026-12-09T19:36:30+00:00",
+            "sent_at": "2026-12-09T19:37:41+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -12720,6 +12915,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:30:24+00:00",
+            "reminder_sent_for": "2026-12-09T19:30:24+00:00",
+            "sent_at": "2026-12-09T19:37:02+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -12742,6 +12940,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:39:21+00:00",
+            "reminder_sent_for": "2026-12-09T19:39:21+00:00",
+            "sent_at": "2026-12-09T19:39:55+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -12764,6 +12965,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:35:07+00:00",
+            "reminder_sent_for": "2026-12-09T19:35:07+00:00",
+            "sent_at": "2026-12-09T19:37:21+00:00",
             "speed": 3,
             "target_key": "-40|-2",
             "wave_plan": [
@@ -12786,6 +12990,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:34:57+00:00",
+            "reminder_sent_for": "2026-12-09T19:34:57+00:00",
+            "sent_at": "2026-12-09T19:37:13+00:00",
             "speed": 3,
             "target_key": "-43|3",
             "wave_plan": [
@@ -12808,6 +13015,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-09T19:31:08+00:00",
+            "reminder_sent_for": "2026-12-09T19:31:08+00:00",
+            "sent_at": "2026-12-09T19:37:07+00:00",
             "speed": 3,
             "target_key": "-44|3",
             "wave_plan": [
@@ -13842,6 +14052,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:53:39+00:00",
+            "reminder_sent_for": "2026-12-09T18:53:39+00:00",
+            "sent_at": "2026-12-09T18:57:09+00:00",
             "speed": 3,
             "target_key": "-20|-8",
             "wave_plan": [
@@ -13870,7 +14083,9 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-09T18:45:13+00:00",
             "reminder_sent_for": "2026-12-09T18:45:13+00:00",
+            "sent_at": "2026-12-09T18:47:11+00:00",
             "speed": 3,
             "target_key": "-22|-7",
             "wave_plan": [
@@ -33495,5 +33710,5 @@
       ]
     }
   },
-  "queue_sqlite_base64": "U1FMaXRlIGZvcm1hdCAzABAAAgIAQCAgAAAAAQAAAAQAAAAAAAAAAAAAAAEAAAAEAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAC52iQ0P+AADDrYADv4Pzw62AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEYDBhcdFQFpaW5kZXhqb2JzX2R1ZWpvYnMEQ1JFQVRFIElOREVYIGpvYnNfZHVlIE9OIGpvYnMoZHVlLGxlYXNlX3VudGlsKYFOAQcXFRUBgn90YWJsZWpvYnNqb2JzAkNSRUFURSBUQUJMRSBqb2JzICgKICAgICAgaWQgVEVYVCBQUklNQVJZIEtFWSwgYm9keSBURVhUIE5PVCBOVUxMLCBkdWUgSU5URUdFUiBOT1QgTlVMTCwKICAgICAgdHJpZXMgSU5URUdFUiBOT1QgTlVMTCBERUZBVUxUIDAsIG93bmVyIFRFWFQsIGxlYXNlX3VudGlsIElOVEVHRVIgTk9UIE5VTEwgREVGQVVMVCAwCiAgICApJwIGFzsVAQBpbmRleHNxbGl0ZV9hdXRvaW5kZXhfam9ic18xam9icwMAAAAIAAAAAA0AAAAAEAAAD4sO4Q0SDuEONw5hDmEMaA26AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIQYAghVhwUFCFUFMTk3NTAwNTMtNTNjNi00YzNlLWJkMDctMDQzZTVjZDFhNjRjeyJwbGF0Zm9ybSI6ImRpc2NvcmQiLCJkaXNjb3JkX2lkIjoiNDQ1NDQ3MTcwMzODg2IICFWGGQUIVQUxMTMwYTM0NS1lZTllLTQyNjMtYTYyOS0xYmIzNzA1ODA0YjB7InJlcXVlc3RfaWQiOjU0LCJ0ZWxlZ3JhbV9pZCI6NTAwNTU2Mzg5LCJwcml2YXRlX2NoYXRfaWQiOjUwMDU1NjM4OSwidmlsbGFnZSI6IjUwIDEzIiwiZGVmX3BvaW50cyI6NDEwMCwic3BlZWRfbW9kZSI6ImgxNWIwbTAiLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMDEgMTk6MTY6MTQiLCJyZW1pbmRlcl9hdF9tcyI6MTc5MzU2MDU3NDcwNCwiZGVhZGxpbmVfYXRfbXMiOjE3OTM1NjA4NzQ3MDQsImRlYWRsaW5lX2F0IjoiMjAyNi0xMS0wMSAxOToyMToxNCIsImRlYWRsaW5lIjoiMTk6MjE6MTQiLCJ0YXJnZXRfeCI6NywidGFyZ2V0X3kiOjcsImF0dGFja190aW1lIjqEHAcIVYcNBQhVBWQxMDQzZGQ5LTNiYTAtNDQwZC1hMGMwLThiZWNkZjZmMDlhNnsicGxhdGZvcm0iOiJkaXNjb3JkIiwiZGlzY29yZF9pZCI6IjI2NzQ0NDY4MjYzODg4NDg2NCIsImxhbmd1YWdlIjoiZW4iLCJyZXF1ZXN0X2lkIjo4NywidGFyZ2V0X3giOjE5MSwidGFyZ2V0X3kiOjUxLCJhdHRhY2tfdGltZSI6IjIwMjYtMTEtMDkgMDg6NTc6MDAiLCJhdHRhY2tfdGltZV9kaXNwbGF5IjoiMDkuMTEuMjAyNiAwODo1NzowMCIsInZpbGxhZ2UiOiIxMTAgNSIsImRlZl9wb2ludHMiOjM2MDAsInNwZWVkX21vZGUiOiJub3JtYWwiLCJnZWFyX2xhYmVsIjoi4pqhIE5vIGhlcm8iLCJkZWFkbGluZSI6IjA2OjEwOjMzIiwiZGVhZGxpbmVfYXQiOiIyMDI2LTExLTA5IDA2OjEwOjMzIiwicmVtaW5kZXJfYXQiOiIyMDI2LTExLTA5IDA2OjA1OjMzIiwicmVtaW5kZXJfYXRfbXMiOjE3OTQyMDQzMzM3MTguODAwMywiZGVhZGxpbmVfYXRfbXMiOjE3OTQyMDQ2MzM3MTguODAwM30Bob7peleDcwYIVYY7BQhVBTIyZWRlM2NjLTA3ZDMtNGU2Zi05YjY5LWVjNTUxYjdmZDE2OXsicmVxdWVzdF9pZCI6ODgsImxhbmd1YWdlIjoicnUiLCJ0ZWxlZ3JhbV9pZCI6OTE2NTI3OTUwLCJwcml2YXRlX2NogVEDCFWBdwUIVQUyNzEzMDg4ZC1jMTQyLTRhZDMtOTFlYi1iZGZmMGM4YWJmMzJ7ImtpbmQiOiJkaXNjb3JkX3JlcXVlc3RfZXhwaXJ5IiwicmVxdWVzdF9pZCI6MTA0LCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMjggMjI6MjQ6MjQiLCJyZW1pbmRlcl9hdF9tcyI6MTc5NTkwNDY2NDAwMH0BoiRCdU6BUQYIVYF3BQhVBWE0YjNjMDNkLWQxY2UtNDMwOC05ZjRkLWRiZWIwMjIyMDFkN3sia2luZCI6ImRpc2NvcmRfcmVxdWVzdF9leHBpcnkiLCJyZXF1ZXN0X2lkIjoxMDcsInJlbWluZGVyX2F0IjoiMjAyNi0xMS0yOCAyMzowODo0NyIsInJlbWluZGVyX2F0X21zIjoxNzk1OTA3MzI3MDAwfQGiJGsXbTQzMjAxOGFhLTU1ODktNGY5Yi04N2NlLWZiNTFlMDc2MDYxMAGiJG2KgIEnBQhVgXcFCAAIYTM3OGYzMDgtNjcyZS00YmM0LTkxMmUtMjFlMTBkNjY1ZmM2eyJraW5kIjoiZGlzY29yZF9yZXF1ZXN0X2V4cGlyeSIsInJlcXVlc3RfaWQiOjEwNiwicmVzAwdVPQUIVQVlMzJmYTU4Zi1iOWYxLTRhMTItOWE2MC01ZGIyZmNjMWMwMzB7InR5cGUiOiJ0ZWxlZ3JhbV9zeW5jIn0BojWKK+qDdgIIVYZBBQhVBTcxYTNkZjQ0LTNjMzYtNGIxZi1iMmVkLTRhYTk1YWQ3MmI3YnsicmVxdWVzdF9pZCI6MTEwLCJsYW5ndWFnZSI6InJ1IiwidGVsZWdyYW1faWQiOjk3MjExODY3MywicHJpdmF0ZV9jaGF0X2lkIjo5NzIxMTg2NzMsInZpbGxhZ2UiOiI1MSAxNiIsImRlZl9wb2ludHMiOjI5MDAwLCJzcGVlZF9tb2RlIjoiaDBiMG0wIiwicmVtaW5kZXJfYXQiOiIyMDI2LTEyLTAyIDA4OjEzOjU3IiwicmVtaW5kZXJfYXRfbXMiOjE3OTYxOTkyMzc1NTEsImRlYWRsaW5lX2F0X21zIjoxNzk2MTk5NTM3NTUxLCJkZWFkbGluZV9hdCI6IjIwMjYtMTItMDIgMDg6MTg6NTciLCJkZWFkbGluZSI6IjA4OjE4OjU3IiwidGFyZ2V0X3giOjE2MywidGFyZ2V0X3kiOjc2LCJhdHRhY2tfdGltSQIHVT0FCAAIM2RhMGU1NTAtYmMzOS00NjBhLTgwNTYtOTgzYzk2MmZhNTg3eyJ0eXBlIjoidGVsZWdyYW1fc3luYyJ9AaJWbN6FAAAA1FWBdwUIVQVmZTY0MjIwNS1kMGVlLTQyNGUtYjBjYS05NjAxMDZjNmFlMmJ7ImtpbmQiOiJkaXNjb3JkX3JlcXVlc3RfZXhwaXJ5IiwicmVxdWVzdF9pZCI6MTFzAQdVPQUIVQVhODJlNGI3ZS03OTI4LTQ0Y2ItYjI0OS0wNzUyNjk5NTlmZmF7InR5cGUiOiJ0ZWxlZ3JhbV9zeW5jIn0BolloJ9BjMTgzZWZmMy0yZTQ2LTQwOGItYTQ3ZC03NmFkMTJhMDQ4YzABollp/N0KAAAAABAAAA/YD9gPhg80D68Prw+vDrkP2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDVQE3YzI2YzYxMi00NGM4LTQyYjAtYmYxNS03NTJjNTUxNmQ0YjcLKANVATU1OWM4MjQ2LWYwYTMtNGJmYi1iNjQwLWJiNWM3MWIzYWYwMwgoA1UBYjRlZjgwZDctNWViZC00M2JjLWE0OTQtYzc4MGRmMTM5Mzk2BygDVQFhNGIzYzAzZC1kMWNlLTQzMDgtOWY0ZC1kYmViMDIyMjAxZDcGKANVAWEzNzhmMzA4LTY3MmUtNGJjNC05MTJlLTIxZTEwZDY2NWZjNgUAAAB6NGViYzM5NmUtNGViMC00ZDdmLWIwZTUtM2MzYTEzNzYzZmRmBCgDVQFlMzJmYTU4Zi1iOWYxLTRhMTItOWE2MC01ZGIyZmNjMWMwMzADKANVATNkYTBlNTUwLWJjMzktNDYwYS04MDU2LTk4M2M5NjJmYTU4NwInA1UJYTgyZTRiN2UtNzkyOC00NGNiLWIyNDktMDc1MjY5OTU5ZmZhCgAAAAAQAAAP7w/jD/UPxQ/FD8UPxQ/FD48AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARBAUFAQELBAUIAQGhEQQFBQEBoZpacTEBoZpdyToLBAUIAQGhvyffewgRBAUFAQGiJEJ1zAERBAUFAQELBAUIAQGiJJHrUAYLBAUIAQGiJY1dsQUAAAAvAQERBAUFAQGiNYor6gELBAUIAQGiVmzehREQBAUFCQGiWWgn0AGiWWn83Q=="
+  "queue_sqlite_base64": "U1FMaXRlIGZvcm1hdCAzABAAAgIAQCAgAAAAAQAAAAQAAAAAAAAAAAAAAAEAAAAEAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAC52iQ0P+AADDrYADv4Pzw62AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEYDBhcdFQFpaW5kZXhqb2JzX2R1ZWpvYnMEQ1JFQVRFIElOREVYIGpvYnNfZHVlIE9OIGpvYnMoZHVlLGxlYXNlX3VudGlsKYFOAQcXFRUBgn90YWJsZWpvYnNqb2JzAkNSRUFURSBUQUJMRSBqb2JzICgKICAgICAgaWQgVEVYVCBQUklNQVJZIEtFWSwgYm9keSBURVhUIE5PVCBOVUxMLCBkdWUgSU5URUdFUiBOT1QgTlVMTCwKICAgICAgdHJpZXMgSU5URUdFUiBOT1QgTlVMTCBERUZBVUxUIDAsIG93bmVyIFRFWFQsIGxlYXNlX3VudGlsIElOVEVHRVIgTk9UIE5VTEwgREVGQVVMVCAwCiAgICApJwIGFzsVAQBpbmRleHNxbGl0ZV9hdXRvaW5kZXhfam9ic18xam9icwMAAAAIAAAAAA0AAAAHCQ8AD1YOrA4CDVgLiQm5CQ8Img26AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIQYAghVhwUFCFUFMTk3NTAwNTMtNTNjNi00YzNlLWJkMDctMDQzZTVjZDFhNjRjeyJwbGF0Zm9ybSI6ImRpc2NvcmQiLCJkaXNjb3JkX2lkIjoiNDQ1NDQ3MTcwMzODg2IICFWGGQUIVQUxMTMwYTM0NS1lZTllLTQyNjMtYTYyOS0xYmIzNzA1ODA0YjB7InJlcXVlc3RfaWQiOjU0LCJ0ZWxlZ3JhbV9pZCI6NTAwNTU2Mzg5LCJwcml2YXRlX2NoYXRfaWQiOjUwMDU1NjM4OSwidmlsbGFnZSI6IjUwIDEzIiwiZGVmX3BvaW50cyI6NDEwMCwic3BlZWRfbW9kZSI6ImgxNWIwbTAiLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTEtMDEgMTk6MTY6MTQiLCJyZW1pbmRlcl9hdF9tcyI6MTc5MzU2MDU3NDcwNCwiZGVhZGxpbmVfYXRfbXMiOjE3OTM1NjA4NzQ3MDQsImRlYWRsaW5lX2F0IjoiMjAyNi0xMS0wMSAxOToyMToxNCIsImRlYWRsaW5lIjoiMTk6MnMIB1U9BQhVBWM2YzY0ZGI5LTMxN2ItNDZjNS1iZWUwLTZmMjA0YzRmYThhMnsidHlwZSI6InRlbGVncmFtX3N5bmMifQGiXEl4IGMxODNlZmYzLTJlNDYtNDA4Yi1hNDdkLTc2YWQxMmEwNDhjMAGiXEtPBYEnBwhVgXcFCAAIZjBhMDhkMTAtMGU5Yy00MGNiLTk1MWUtNTk0MmVmMzE3YzRmeyJraW5kIjoiZGlzY29yZF9yZXF1ZXN0X2V4cGlyeSIsInJlcXVlc3RfaWQiOjExNiwicmVtaW5kZXJfYXQiOiIyMDI2LTEyLTEwIDA3OjU1OjAwIiwicmVtaW5kZXJfYXRfbXMiOjE3OTY4ODkzMDAwMDB9AaJe8sz9g00GCFWGQwUIAAgyNzU0ZTQxMi0zNTM2LTQ2M2EtOGFhMy04MDkyODM1NjYyNjR7InJlcXVlc3RfaWQiOjExNSwibGFuZ3VhZ2UiOiJydSIsInRlbGVncmFtX2lkIjozNzQwOTkyNDQsInByaXZhdGVfY2hhdF9pZCI6Mzc0MDk5MjQ0LCJ2aWxsYWdlIjoiNTAgMzgiLCJkZWZfcG9pbnRzIjoxNzAwMCwic3BlZWRfbW9kZSI6ImgwYjI1bTMwIiwicmVtaW5kZXJfYXQiOiIyMDI2LTEyLTEwIDA0OjU4OjExIiwicmVtaW5kZXJfYXRfbXMiOjE3OTY4Nzg2OTExNjgsImRlYWRsaW5lX2F0X21zIjoxNzk2ODc4OTkxMTY4LCJkZWFkbGluZV9hdCI6IjIwMjYtMTItMTAgMDU6MDM6MTEiLCJkZWFkbGluZSI6IjA1OjAzOjExIiwidGFyZ2V0X3giOjQ0LCJ0YXJnZXRfeSI6NTEsImF0dGFja190aW1lIjoiMjAyNi0xMi0xMCAwNzo1NTowMCIsImF0dGFja190aW1lX2Rpc3BsYXkiOiIxMC4xMi4yMDI2IDA3OjU1OjAwIn0Bol5Q7s+DTAUIVYZBBQgACGYyNzlhMDExLTY3MzctNGY0My05YmZhLWEyZjFmZTk2NmU2NnsicmVxdWVzdF9pZCI6MTE1LCJsYW5ndWFnZSI6InJ1IiwidGVsZWdyYW1faWQiOjkxNjUyNzk1MCwicHJpdmF0ZV9jaGF0X2lkIjo5MTY1Mjc5NTAsInZpbGxhZ2UiOiI0MyA0NyIsImRlZl9wb2ludHMiOjMwMDAwLCJzcGVlZF9tb2RlIjoiaDBiMG0zMCIsInJlbWluZGVyX2F0IjoiMjAyNi0xMi0xMCAwNzoxNDozOSIsInJlbWluZGVyX2F0X21zIjoxNzk2ODg2ODc5NTQ1LCJkZWFkbGluZV9hdF9tcyI6MTc5Njg4NzE3OTU0NSwiZGVhZGxpbmVfYXQiOiIyMDI2LTEyLTEwIDA3OjE5OjM5IiwiZGVhZGxpbmUiOiIwNzoxOTozOSIsInRhcmdldF94Ijo0NCwidGFyZ2V0X3kiOjUxLCJhdHRhY2tfdGltZSI6IjIwMjYtMTItMTAgMDc6NTU6MDAiLCJhdHRhY2tfdGltZV9kaXNwbGF5IjoiMTAuMTIuMjAyNiAwNzo1NTowMCJ9AaJezd+FgScECFWBdwUIAAhlNTIzMjhjZC0wYjc1LTQzMjYtOGQ5Yy04NzU5ZWU2ODU2OGJ7ImtpbmQiOiJkaXNjb3JkX3JlcXVlc3RfZXhwaXJ5IiwicmVxdWVzdF9pZCI6MTE1LCJyZW1pbmRlcl9hdCI6IjIwMjYtMTItMTAgMDc6NTU6MDAiLCJyZW1pbmRlcl9hdF9tcyI6MTc5Njg4OTMwMDAwMH0Bol7yzWaBJwMIVYF3BQgACDY3MmExMDNhLTNhMWMtNGU3OS04ZWY4LTBmOTQ3N2YzZWQ4OXsia2luZCI6ImRpc2NvcmRfcmVxdWVzdF9leHBpcnkiLCJyZXF1ZXN0X2lkIjoxMTQsInJlbWluZGVyX2F0IjoiMjAyNi0xMi0xMCAwNzo1NTowMCIsInJlbWluZGVyX2F0X21zIjoxNzk2ODg5MzAwMDAwfQGiXvLPfoEnAghVgXcFCAAIMWNiMDJlMTAtNzIyNC00NmUzLWEzMjItMWQ0MzE0MjdjNTYzeyJraW5kIjoiZGlzY29yZF9yZXF1ZXN0X2V4cGlyeSIsInJlcXVlc3RfaWQiOjExMywicmVtaW5kZXJfYXQiOiIyMDI2LTEyLTEwIDA3OjU1OjAwIiwicmVtaW5kZXJfYXRfbXMiOjE3OTY4ODkzMDAwMDB9AaJe8s3qgScBCFWBdwUIAAg1NTU2N2ExOS1iMWU4LTQ5YTgtYWNjNC05YzhkNTVlZTYwM2R7ImtpbmQiOiJkaXNjb3JkX3JlcXVlc3RfZXhwaXJ5IiwicmVxdWVzdF9pZCI6MTEyLCJyZW1pbmRlcl9hdCI6IjIwMjYtMTItMTAgMDc6NTU6MDAiLCJyZW1pbmRlcl9hdF9tcyI6MTc5Njg4OTMwMDAwMH0Bol7yzswKAAAABw7iAA+vDwsP2A+GD10O4g80DzQP2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDVQE3YzI2YzYxMi00NGM4LTQyYjAtYmYxNS03NTJjNTUxNmQ0YjcLKANVAWM2YzY0ZGI5LTMxN2ItNDZjNS1iZWUwLTZmMjA0YzRmYThhMggoA1UBZjBhMDhkMTAtMGU5Yy00MGNiLTk1MWUtNTk0MmVmMzE3YzRmBygDVQEyNzU0ZTQxMi0zNTM2LTQ2M2EtOGFhMy04MDkyODM1NjYyNjQGKANVAWYyNzlhMDExLTY3MzctNGY0My05YmZhLWEyZjFmZTk2NmU2NgUoA1UBZTUyMzI4Y2QtMGI3NS00MzI2LThkOWMtODc1OWVlNjg1NjhiBCgDVQE2NzJhMTAzYS0zYTFjLTRlNzktOGVmOC0wZjk0NzdmM2VkODkDKANVATFjYjAyZTEwLTcyMjQtNDZlMy1hMzIyLTFkNDMxNDI3YzU2MwInA1UJNTU1NjdhMTktYjFlOC00OWE4LWFjYzQtOWM4ZDU1ZWU2MDNkCgAAAAcPrQAPuQ/FD60P0Q/pD/UP3Q/dD48AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARBAUFAQELBAUIAQGhEQQFBQEBoZpacTEBoZpdyToRBAUFAQGiXEl4IAGiXEtPBQgLBAUIAQGiXvLM/QcLBAUIAQGiXlDuzwYLBAUIAQGiXs3fhQULBAUIAQGiXvLNZgQLBAUIAQGiXvLPfgMLBAUIAQGiXvLN6gIKBAUICQGiXvLOzA=="
 }
