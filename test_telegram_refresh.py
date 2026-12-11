@@ -530,6 +530,54 @@ class SharedTargetsAccessTests(unittest.TestCase):
   o=self.ops;v=dict(x=15,y=3,player='Enemy',village='Target',type='Офф',priority=3,comment='')
   o.save(o.TARGETS,{'15|3':v});o.show_target(317595036,'15|3');self.assertIn('targetdelete:15|3',str(self.sender.call_args))
 
+class DefenceRequiredEditTests(unittest.TestCase):
+ def setUp(self):
+  import copy
+  from contextlib import ExitStack
+  self.copy=copy.deepcopy;self.stack=ExitStack();self.addCleanup(self.stack.close)
+  self.user={'id':defence.bot.OWNER_TELEGRAM_ID};self.player={'state':None};self.data={str(self.user['id']):self.player}
+  self.req=dict(id=17,status='active',target_x=15,target_y=3,required_def=2000,collected_def=2500,attack_time='2099-01-02 22:00:00',attack_time_display='02.01.2099 22:00:00',contributions=[{'telegram_id':55,'def_points':2500}])
+  self.db=[self.copy(self.req)]
+  def mock(obj,name,**kw):return self.stack.enter_context(patch.object(obj,name,**kw))
+  mock(defence.bot,'get_player',return_value=(self.data,self.player));mock(defence,'sync_player_race');mock(defence.bot,'load_json',side_effect=lambda *a:self.copy(self.db))
+  def save(path,value):
+   if path==defence.bot.REQUESTS_FILE:self.db=self.copy(value)
+  self.save=mock(defence.bot,'save_json',side_effect=save);mock(defence.bot,'save_players')
+  self.send=mock(defence.bot,'send');mock(defence.bot,'answer_callback');self.edit=mock(defence.bot,'edit')
+  self.sync=mock(defence,'sync_request_to_worker');self.plan=mock(defence,'refresh_optimal_plans');self.centre=mock(defence,'refresh_center')
+ def click(self,action,private=False):
+  chat={'id':self.user['id'],'type':'private'} if private else {'id':-100,'type':'supergroup'}
+  defence.callback_query({'id':'test','from':self.user,'data':action,'message':{'chat':chat,'message_id':10,'message_thread_id':defence.bot.THREAD_ID}})
+ def text(self,value,private=False):
+  chat={'id':self.user['id'],'type':'private'} if private else {'id':-100,'type':'supergroup'}
+  defence.process_text({'from':self.user,'chat':chat,'text':value,'message_thread_id':defence.bot.THREAD_ID})
+ def test_increase_fully_collected_request_and_decrease_preserve_contributions(self):
+  for amount in (5000,1000):
+   self.click('required_def_edit:17');self.text(str(amount))
+   self.assertEqual(self.db[0]['required_def'],amount);self.assertEqual(self.db[0]['contributions'],self.req['contributions']);self.assertEqual(self.db[0]['collected_def'],2500);self.assertIsNone(self.player['state'])
+  self.assertEqual(self.sync.call_count,2);self.assertEqual(self.plan.call_count,2);self.assertEqual(self.centre.call_count,2);self.edit.assert_not_called()
+ def test_menu_and_private_input_and_cancel(self):
+  self.click('required_def_menu',True);self.assertIn('required_def_edit:17',str(self.send.call_args))
+  self.click('required_def_edit:17',True);self.text('50 000',True);self.assertEqual(self.db[0]['required_def'],50000)
+  self.click('required_def_edit:17',True);self.click('required_def_cancel:17',True);self.assertIsNone(self.player['state'])
+ def test_non_coordinator_cannot_open_or_submit(self):
+  self.user={'id':55};self.click('required_def_menu');self.click('required_def_edit:17')
+  self.player['state']={'type':'edit_required_def','request_id':17,'chat_id':-100};self.text('5000')
+  self.assertEqual(self.db,[self.req]);self.sync.assert_not_called()
+ def test_bad_amount_and_closed_or_deleted_request(self):
+  self.click('required_def_edit:17')
+  for value in ('0','-1','3.5','abc','9'*5000):
+   self.text(value);self.assertEqual(self.db,[self.req]);self.assertIsNotNone(self.player['state'])
+  for change in ({'status':'cancelled'},{'attack_time':'2000-01-01 00:00:00'}):
+   self.db=[dict(self.req,**change)];self.text('5000');self.assertIsNone(self.player['state'])
+   self.click('required_def_edit:17');self.assertIsNone(self.player['state'])
+   self.player['state']={'type':'edit_required_def','request_id':17,'chat_id':-100}
+  self.db=[];self.text('5000');self.assertIsNone(self.player['state']);self.sync.assert_not_called()
+ def test_other_chat_and_concurrent_change_cannot_overwrite_request(self):
+  self.click('required_def_edit:17');self.text('5000',True);self.assertEqual(self.db,[self.req])
+  from defence_store import Conflict
+  self.save.side_effect=Conflict('changed');self.text('5000');self.assertEqual(self.db,[self.req]);self.assertIsNotNone(self.player['state']);self.sync.assert_not_called()
+
 class DefenceConfirmationTests(unittest.TestCase):
  def setUp(self):
   import copy
@@ -1640,6 +1688,7 @@ class OperationCardWaveColorTests(unittest.TestCase):
   for count,badge in [(2,'🟣2'),(4,'🟡4')]:
    a['waves']=count;a['wave_plan']=[{'text':'fixture'} for _ in range(count)];o.save(o.OPERATIONS,{'op':self.op});o.personal_job(1,1,'op','before');text=self.sender.call_args.args[1]
    self.assertIn('Волн: '+badge+' · Спам',text);self.assertNotIn('🟡 Спам',text)
+
 
 
 

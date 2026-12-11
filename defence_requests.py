@@ -138,6 +138,7 @@ def request_menu():
     return bot.kb([
         [{"text": bot.tr('➕ Запросить деф'), "callback_data": "request_def"}],
         [{"text": bot.tr('🛡 Отправить деф'), "callback_data": "send_def"}],
+        [{"text": bot.tr('✏️ Изменить нужный деф'), "callback_data": "required_def_menu"}],
         [{"text": bot.tr('🗑 Удалить заявку'), "callback_data": "delete_request_menu"}],
         [{"text": bot.tr('⚙️ Мои настройки'), "callback_data": "settings"}],
         [{"text": bot.tr('📖 Инструкция'), "callback_data": "def_guide"}],
@@ -1322,6 +1323,13 @@ def adopt_pinned_centre(message):
     return True
 
 
+def required_def_editable(req):
+    if not req or req.get('status')!='active':return False
+    try:attack=request_datetime(req)
+    except (KeyError,ValueError,TypeError):return False
+    return attack is not None and attack.timestamp()>datetime.now(SERVER_TZ).timestamp()
+
+
 def process_text(message):
     if adopt_pinned_centre(message):return
     user = message.get("from", {})
@@ -1333,7 +1341,7 @@ def process_text(message):
         _, private_player = bot.get_player(user)
         private_state = private_player.get("state")
         private_type = private_state.get("type") if isinstance(private_state, dict) else None
-        if private_type not in {"send_total_amount", "send_village_amount", "send_draft"} or text.startswith("/"):
+        if private_type not in {"send_total_amount", "send_village_amount", "send_draft", "edit_required_def"} or text.startswith("/"):
             return _original_process_text(message)
     if not is_private and not bot.in_def_thread(message):
         return
@@ -1365,6 +1373,38 @@ def process_text(message):
         return _original_process_text(message)
 
     typ = state.get("type")
+    if typ == 'edit_required_def':
+        if not bot.is_owner(user):
+            player['state']=None;bot.save_players(data)
+            bot.send(chat_id,bot.tr('⛔ Изменять нужный деф может только координатор.'))
+            return
+        if state.get('chat_id')!=chat_id:
+            bot.send(chat_id,bot.tr('Вернитесь в чат, где начали изменение заявки.'))
+            return
+        compact=text.replace(' ','').replace('\u00a0','')
+        if len(compact)>10 or not compact.isascii() or not compact.isdigit() or not 0<int(compact)<=2147483647:
+            bot.send(chat_id,bot.tr('Введите положительное целое количество очков дефа, например 50000.'),force_reply=True)
+            return
+        required=int(compact);req_id=state['request_id']
+        requests=bot.load_json(bot.REQUESTS_FILE,[])
+        req=next((r for r in requests if int(r.get('id',-1))==req_id),None)
+        if not required_def_editable(req):
+            player['state']=None;bot.save_players(data)
+            bot.send(chat_id,bot.tr('❌ Эта заявка уже закрыта или недоступна.'),request_menu())
+            return
+        previous=int(req.get('required_def',0))
+        req['required_def']=required
+        from defence_store import Conflict
+        try:bot.save_json(bot.REQUESTS_FILE,requests)
+        except Conflict:
+            bot.send(chat_id,bot.tr('Заявка изменилась во время сохранения. Проверьте её и повторите ввод количества дефа.'),force_reply=True)
+            return
+        player['state']=None;bot.save_players(data)
+        bot.send(chat_id,f'✅ Заявка #{req_id}: требуется <b>{required}</b> очков дефа (было {previous}).\nСобрано: <b>{int(req.get("collected_def",0) or 0)}</b>.',request_menu())
+        sync_request_to_worker(req)
+        refresh_optimal_plans(chat_id=chat_id)
+        refresh_center(chat_id=chat_id,create_if_missing=False)
+        return
     source_player = player
     if typ in {"send_total_amount", "send_village_amount", "send_draft"}:
         source_player = defence_source_player(data, player, user["id"], state.get("request_id"))
@@ -1539,7 +1579,7 @@ def callback_query(q):
     is_private = message.get("chat", {}).get("type") == "private"
     if is_private:
         private_action = q.get("data", "")
-        if private_action != "send_def" and not private_action.startswith(("send_quick:", "send_untimed:", "send_other:", "send_account:", "send_req:", "send_amount:", "send_village:", "send_speed:", "send_add:", "send_finish:")):
+        if private_action not in ("send_def","required_def_menu") and not private_action.startswith(("required_def_edit:","required_def_cancel:","send_quick:", "send_untimed:", "send_other:", "send_account:", "send_req:", "send_amount:", "send_village:", "send_speed:", "send_add:", "send_finish:")):
             return _original_callback_query(q)
     if not is_private and message.get("message_thread_id") != bot.THREAD_ID:
         return
@@ -1553,6 +1593,34 @@ def callback_query(q):
         bot.save_json(bot.PLAYERS_FILE, data)
     if q.get("id"):
         bot.answer_callback(q.get("id"))
+
+    if action=='required_def_menu' or action.startswith(('required_def_edit:','required_def_cancel:')):
+        if not bot.is_owner(user):
+            bot.send(chat_id,bot.tr('⛔ Изменять нужный деф может только координатор.'))
+            return
+        if action.startswith('required_def_cancel:'):
+            req_s=action.split(':',1)[1];current=player.get('state') or {}
+            if current.get('type')=='edit_required_def' and str(current.get('request_id'))==req_s and current.get('chat_id')==chat_id:
+                player['state']=None;bot.save_players(data)
+                bot.send(chat_id,bot.tr('Изменение количества дефа отменено.'),request_menu())
+            return
+        requests=bot.load_json(bot.REQUESTS_FILE,[])
+        active=[r for r in requests if required_def_editable(r)]
+        if action=='required_def_menu':
+            rows=[[{'text':f'#{r["id"]} · {r["target_x"]}|{r["target_y"]} · {r["required_def"]}',
+                    'callback_data':f'required_def_edit:{r["id"]}'}] for r in active]
+            bot.send(chat_id,bot.tr('✏️ Выберите заявку для изменения нужного дефа:') if active else bot.tr('Активных заявок нет.'),bot.kb(rows) if rows else request_menu())
+            return
+        req_s=action.split(':',1)[1]
+        req=next((r for r in active if str(r.get('id'))==req_s),None)
+        if req is None:
+            bot.send(chat_id,bot.tr('❌ Эта заявка уже закрыта или недоступна.'),request_menu())
+            return
+        player['state']={'type':'edit_required_def','request_id':int(req['id']),'chat_id':chat_id}
+        bot.save_players(data)
+        bot.send(chat_id,f'✏️ <b>Заявка #{req["id"]} · {req["target_x"]}|{req["target_y"]}</b>\nТребуется: <b>{req["required_def"]}</b> · собрано: <b>{int(req.get("collected_def",0) or 0)}</b>\nВведите новое общее количество необходимых очков дефа.',force_reply=True)
+        bot.send(chat_id,bot.tr('Можно отменить изменение.'),bot.kb([[{'text':bot.tr('❌ Отмена'),'callback_data':f'required_def_cancel:{req["id"]}'}]]))
+        return
 
     source_player = player
     selected_account = False
@@ -2136,3 +2204,4 @@ if __name__ == "__main__":
         if message:
             handle_update(message=message)
         refresh_center(chat_id=os.environ.get("CHAT_ID") or None, create_if_missing=False)
+
