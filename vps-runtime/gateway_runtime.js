@@ -66,6 +66,7 @@ async function refreshArtifactMenu(){
   const data=await artifactData({user:EXPECTED_APP,action:'list'});data.language='en';
   const signature=JSON.stringify(data.rows);if(signature===artifactSignature&&artifactPin)return;
   if(!artifactPin){const pins=await client.rest.get(`/channels/${ART_CHANNEL}/pins`);const messages=Array.isArray(pins)?pins:(pins.items||[]).map(x=>x.message);artifactPin=messages.find(m=>m.author?.id===EXPECTED_APP&&m.content?.startsWith('🏺 Artefact bookings'))?.id;}
+  if(!artifactPin){const recent=await client.rest.get(`/channels/${ART_CHANNEL}/messages?limit=100`);artifactPin=recent.find(m=>m.author?.id===EXPECTED_APP&&m.content?.startsWith('🏺 Artefact bookings'))?.id;}
   const body=artPage(data);
   if(artifactPin)await client.rest.patch(`/channels/${ART_CHANNEL}/messages/${artifactPin}`,{body});
   else{const m=await client.rest.post(`/channels/${ART_CHANNEL}/messages`,{body});artifactPin=m.id;}
