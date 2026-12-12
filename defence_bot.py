@@ -10,7 +10,7 @@ import requests
 
 from contextlib import contextmanager
 from contextvars import ContextVar
-from functools import wraps
+from functools import wraps, lru_cache
 _language = ContextVar('defence_telegram_language', default='ru')
 TRANSLATIONS = {
     'Галл': 'Gaul',
@@ -366,6 +366,7 @@ def shared_language(function):
 
 
 def handle_language(message=None, callback=None):
+    if message is not None and ignore_telegram_command(message):return False
     query=callback or {}
     message=message or query.get('message') or {}
     action=str(query.get('data') or '')
@@ -472,6 +473,33 @@ def tg(method, **kwargs):
     if not result.get("ok"):
         raise RuntimeError(result)
     return result.get("result")
+
+
+@lru_cache(maxsize=1)
+def telegram_bot_username():
+    return str((tg('getMe') or {}).get('username') or '').casefold()
+
+
+def telegram_command(message):
+    text = str(message.get('text') or '').split()
+    token = text[0] if text else ''
+    if not token.startswith('/'):
+        return None
+    command, addressed, username = token.partition('@')
+    if addressed:
+        try:
+            own_username = telegram_bot_username()
+        except Exception:
+            # Fail closed if Telegram cannot identify the addressed bot.
+            return None
+        if not own_username or username.casefold() != own_username:
+            return None
+    return command
+
+
+def ignore_telegram_command(message):
+    text = str(message.get('text') or '').lstrip()
+    return text.startswith('/') and telegram_command(message) not in {'/def', '/start', '/language'}
 
 
 def is_private_chat_id(chat_id):
@@ -979,6 +1007,8 @@ def to_int(value):
 
 
 def process_text(message):
+    if ignore_telegram_command(message):
+        return
     user = message.get("from", {})
     text = (message.get("text") or "").strip()
     is_private = message.get("chat", {}).get("type") == "private"
@@ -987,14 +1017,14 @@ def process_text(message):
     data, player = get_player(user)
     state = player.get("state")
     chat_id = message["chat"]["id"]
-    if text.startswith("/start") and is_private:
+    if telegram_command(message) == "/start" and is_private:
         player["state"] = None
         player["private_chat_id"] = chat_id
         player["private_notifications"] = True
         save_players(data)
         send(chat_id, settings_text(player), settings_kb(is_owner(user)), thread_id=None)
         return
-    if text.startswith("/def") and not is_private:
+    if telegram_command(message) == "/def" and not is_private:
         player["state"] = None
         save_players(data)
         send(chat_id, tr('<b>🛡 ЦЕНТР ДЕФА</b>\n\nВыберите раздел:'), main_menu())

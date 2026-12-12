@@ -1331,6 +1331,7 @@ def required_def_editable(req):
 
 
 def process_text(message):
+    if bot.ignore_telegram_command(message):return
     if adopt_pinned_centre(message):return
     user = message.get("from", {})
     text = (message.get("text") or "").strip()
@@ -1351,9 +1352,9 @@ def process_text(message):
     chat_id = message["chat"]["id"]
     state = player.get("state")
 
-    if text.startswith("/start"):
+    if bot.telegram_command(message) == "/start":
         return
-    if text.startswith("/def"):
+    if bot.telegram_command(message) == "/def":
         # Keep the pinned centre authoritative, but also show the current
         # requests in the freshly opened control message. This makes /def useful
         # even when the pinned message is outside the user's current viewport.
@@ -2134,6 +2135,7 @@ def callback_query(q):
 
 
 def handle_update(message=None, callback=None):
+    if message is not None and bot.ignore_telegram_command(message):return
     current=message or (callback or {}).get('message') or {}
     user=(callback or {}).get('from') or current.get('from') or {}
     profile=bot.players().get(str(user.get('id'))) or {}
@@ -2204,4 +2206,5 @@ if __name__ == "__main__":
         if message:
             handle_update(message=message)
         refresh_center(chat_id=os.environ.get("CHAT_ID") or None, create_if_missing=False)
+
 

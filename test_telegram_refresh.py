@@ -1733,3 +1733,34 @@ class OperationCardWaveColorTests(unittest.TestCase):
 
 
 
+
+
+class DefenceCommandIsolationTests(unittest.TestCase):
+ def message(self,text):
+  return {'text':text,'from':{'id':123},'chat':{'id':-100,'type':'supergroup'},'message_thread_id':defence.bot.THREAD_ID}
+ def test_foreign_and_unknown_commands_have_no_side_effects(self):
+  for text in ['/def@art_coord_bot','/definitely','/defence','/start@art_coord_bot','/language@art_coord_bot','/reserve 12 34']:
+   for handler in [defence.handle_update,defence.process_text,defence.bot.process_text,defence.bot.handle_language]:
+    with self.subTest(text=text,handler=handler.__name__),patch.object(defence.bot,'telegram_bot_username',return_value='def_bot'),patch.object(defence.bot,'get_player') as get_player,patch.object(defence.bot,'players') as players,patch.object(defence.bot,'send') as send,patch.object(defence.bot,'send_private') as private,patch.object(defence,'refresh_center') as refresh:
+     handler(self.message(text))
+     get_player.assert_not_called();players.assert_not_called();send.assert_not_called();private.assert_not_called();refresh.assert_not_called()
+ def test_exact_command_opens_centre_with_arguments_and_own_username(self):
+  for text in ['/def','/def@Def_Bot','/def help']:
+   with self.subTest(text=text),patch.object(defence.bot,'telegram_bot_username',return_value='def_bot'),patch.object(defence.bot,'get_player',return_value=({},{})),patch.object(defence,'sync_player_race'),patch.object(defence.bot,'save_json'),patch.object(defence.bot,'load_json',return_value=[]),patch.object(defence,'active_requests_text',return_value=('centre',False)),patch.object(defence.bot,'send') as send,patch.object(defence,'refresh_center') as refresh:
+    defence.process_text(self.message(text));send.assert_called_once();refresh.assert_called_once()
+ def test_username_lookup_is_cached_and_failure_is_closed(self):
+  defence.bot.telegram_bot_username.cache_clear()
+  try:
+   with patch.object(defence.bot,'tg',return_value={'username':'Def_Bot'}) as tg:
+    self.assertEqual(defence.bot.telegram_command(self.message('/def@def_bot')),'/def')
+    self.assertEqual(defence.bot.telegram_command(self.message('/start@Def_Bot')),'/start');tg.assert_called_once_with('getMe')
+   defence.bot.telegram_bot_username.cache_clear()
+   with patch.object(defence.bot,'tg',side_effect=requests.Timeout('fixture')):
+    self.assertTrue(defence.bot.ignore_telegram_command(self.message('/def@def_bot')))
+    self.assertFalse(defence.bot.ignore_telegram_command(self.message('/def')))
+  finally:defence.bot.telegram_bot_username.cache_clear()
+ def test_other_bot_start_and_plain_text_do_not_open_centre(self):
+  with patch.object(defence.bot,'telegram_bot_username',return_value='def_bot'),patch.object(defence.bot,'get_player',return_value=({},{})),patch.object(defence,'sync_player_race'),patch.object(defence.bot,'send') as send,patch.object(defence,'refresh_center') as refresh:
+   for text in ['/start','/start@def_bot','hello','user@example.com']:
+    defence.process_text(self.message(text))
+   send.assert_not_called();refresh.assert_not_called()
