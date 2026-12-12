@@ -69,7 +69,7 @@ async function refreshArtifactMenu(){
   const body=artPage(data);
   if(artifactPin)await client.rest.patch(`/channels/${ART_CHANNEL}/messages/${artifactPin}`,{body});
   else{const m=await client.rest.post(`/channels/${ART_CHANNEL}/messages`,{body});artifactPin=m.id;}
-  await client.rest.put(`/channels/${ART_CHANNEL}/pins/${artifactPin}`);
+  try{await client.rest.put(`/channels/${ART_CHANNEL}/pins/${artifactPin}`);}catch(error){if(Number(error.status)!==403&&Number(error.code)!==50013)throw error;}
   artifactSignature=signature;
  }finally{artifactSyncing=false;}
 }
