@@ -343,6 +343,8 @@ class Bot:
         self.db.executescript('''
         CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, nick TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS bookings(id INTEGER PRIMARY KEY AUTOINCREMENT, x INTEGER NOT NULL, y INTEGER NOT NULL, owner INTEGER NOT NULL, name TEXT NOT NULL, created REAL NOT NULL, UNIQUE(x,y));
+        CREATE TABLE IF NOT EXISTS booking_sessions(uid INTEGER PRIMARY KEY, topic INTEGER NOT NULL, created REAL NOT NULL);
         CREATE TABLE IF NOT EXISTS sessions(uid INTEGER PRIMARY KEY, data TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS points(id INTEGER PRIMARY KEY AUTOINCREMENT, owner INTEGER NOT NULL, data TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS targets(id INTEGER PRIMARY KEY AUTOINCREMENT, data TEXT NOT NULL);
@@ -814,6 +816,75 @@ class Bot:
         lines.append('При отказе согласуйте изменения с участниками вручную. Выданные волны автоматически не отменяются.')
         self.send(uid, '\n'.join(lines), [[button('🔄 Обновить', 'operation'), button('🏁 Завершить операцию', f'close:{p["id"]}')]])
 
+    def booking_send(self, topic, text, rows=None, force=False):
+        payload=dict(chat_id=GROUP,text=text,parse_mode='HTML')
+        if topic:payload['message_thread_id']=topic
+        if force:payload['reply_markup']={'force_reply':True,'selective':True}
+        elif rows:payload['reply_markup']={'inline_keyboard':rows}
+        return self.call('sendMessage',**payload)
+
+    def booking_menu(self, topic, uid, page=0, deleting=False):
+        records=list(self.db.execute('SELECT * FROM bookings ORDER BY id'))
+        if deleting:records=[r for r in records if r['owner']==uid or self.admin(uid)]
+        pages=max(1,(len(records)+9)//10);page=max(0,min(page,pages-1));rows=[]
+        lines=['<b>🏺 Бронь координат артефактов</b>',f'Всего: {len(records)} · Страница {page+1}/{pages}']
+        for r in records[page*10:(page+1)*10]:
+            lines.append(f'<code>{r["x"]}/{r["y"]}</code> — <a href="tg://user?id={r["owner"]}">{esc(r["name"])}</a>')
+            if deleting:rows.append([button(f'🗑 {r["x"]}/{r["y"]}',f'bookdel:{r["id"]}')])
+        if not records:lines.append('Броней пока нет.' if not deleting else 'Нет доступных для удаления броней.')
+        action='bookremove' if deleting else 'booklist'
+        nav=[]
+        if page:nav.append(button('⬅️',f'{action}:{page-1}'))
+        if page+1<pages:nav.append(button('➡️',f'{action}:{page+1}'))
+        if nav:rows.append(nav)
+        rows.extend([[button('➕ Забронировать координаты','bookadd')],
+                     [button('📋 Все брони','booklist:0'),button('🗑 Удалить бронь','bookremove:0')],
+                     [{'text':'📍 Регистрация и задания','url':f'https://t.me/{USERNAME}?start=register'}]])
+        self.booking_send(topic,'\n'.join(lines),rows)
+
+    def booking_handle(self, uid, sender, msg, cb=None):
+        topic=msg.get('message_thread_id',0)
+        text=msg.get('text','').strip()
+        parts=text.split(maxsplit=1);command=parts[0].split('@') if text.startswith('/') else []
+        action=(cb or {}).get('data','')
+        if cb and not action.startswith('art:book'):return
+        if command and len(command)>1 and command[1].lower()!=USERNAME:return
+        if not cb and command and command[0] not in ('/start','/art','/book','/cancel'):return
+        session=self.db.execute('SELECT * FROM booking_sessions WHERE uid=?',(uid,)).fetchone()
+        if not cb and not command and (not session or session['topic']!=topic or self.clock()-session['created']>1800):return
+        if cb:self.call('answerCallbackQuery',callback_query_id=cb['id'])
+        try:
+            if cb:
+                action=action[4:];bits=action.split(':')
+                if bits[0] in ('booklist','bookremove'):
+                    self.booking_menu(topic,uid,int(bits[1]) if len(bits)>1 else 0,bits[0]=='bookremove');return
+                if action=='bookadd':
+                    with self.db:self.db.execute('INSERT OR REPLACE INTO booking_sessions VALUES(?,?,?)',(uid,topic,self.clock()))
+                    self.booking_send(topic,f'<a href="tg://user?id={uid}">{esc(sender.get("first_name","Участник"))}</a>, введите координаты артефактов, например:\n<code>25/38\n-12/9</code>\nМожно несколько координат. Проверки деревни по карте нет. /cancel — отмена.',force=True);return
+                if bits[0]=='bookdel':
+                    row=self.db.execute('SELECT * FROM bookings WHERE id=?',(int(bits[1]),)).fetchone()
+                    if not row:raise ValueError('Эта бронь уже удалена.')
+                    if row['owner']!=uid and not self.admin(uid):raise ValueError('Можно удалить только свою бронь.')
+                    with self.db:
+                        self.db.execute('DELETE FROM bookings WHERE id=?',(row['id'],));self.record(uid,f'booking delete {row["x"]}/{row["y"]}')
+                    self.booking_send(topic,f'✅ Бронь {row["x"]}/{row["y"]} удалена.');self.booking_menu(topic,uid);return
+                return
+            if command and command[0] in ('/start','/art','/cancel'):
+                with self.db:self.db.execute('DELETE FROM booking_sessions WHERE uid=?',(uid,))
+                self.booking_menu(topic,uid);return
+            if command and command[0]=='/book':
+                if len(parts)<2:raise ValueError('Пример: /book 25/38 -12/9')
+                text=parts[1]
+            pairs=coordinate_list(text);name=str(sender.get('first_name') or uid)[:80]
+            with self.db:
+                existing={(r['x'],r['y']):r for r in self.db.execute('SELECT * FROM bookings')}
+                conflicts=[existing[p] for p in pairs if p in existing and existing[p]['owner']!=uid]
+                if conflicts:raise ValueError('Ничего не добавлено. Уже заняты: '+', '.join(f'{r["x"]}/{r["y"]} — {r["name"]}' for r in conflicts[:10]))
+                for x,y in pairs:self.db.execute('INSERT OR IGNORE INTO bookings(x,y,owner,name,created) VALUES(?,?,?,?,?)',(x,y,uid,name,self.clock()))
+                self.db.execute('DELETE FROM booking_sessions WHERE uid=?',(uid,));self.record(uid,'booking add '+str(pairs))
+            self.booking_send(topic,'✅ Забронировано: '+', '.join(f'{x}/{y}' for x,y in pairs));self.booking_menu(topic,uid)
+        except ValueError as error:self.booking_send(topic,esc(error))
+
     def group_menu(self):
         self.send(GROUP, '<b>🏺 Координатор артефактов</b>\n'
                   'Зарегистрируйте катоточки, оффки, конки и сокровищницы заранее. '
@@ -830,12 +901,8 @@ class Bot:
         chat = msg.get('chat', {})
         private = chat.get('type') == 'private'
         if not private:
-            if chat.get('id') != GROUP or msg.get('message_thread_id') != TOPIC:
-                return
-            text = msg.get('text', '').strip()
-            command = text.split()[0].split('@') if text.startswith('/') else []
-            if command and (len(command) == 1 or command[1].lower() == USERNAME) and command[0] in ('/art', '/start'):
-                self.group_menu()
+            if chat.get('id') != GROUP:return
+            self.booking_handle(uid,sender,msg,cb)
             return
         if not self.member(uid):
             self.send(uid, 'Доступ только участникам нашей группы. Если вы уже в группе, попросите назначить бота администратором для проверки участия.')
@@ -1119,6 +1186,7 @@ def main():
         raise RuntimeError('Existing webhook: polling not started')
     bot = Bot(root / 'coordinator.sqlite', api)
     api('setMyCommands', commands=[{'command': 'start', 'description': 'Меню координатора артефактов'},
+                                   {'command': 'book', 'description': 'Бронь координат: /book 25/38 -12/9'},
                                    {'command': 'art', 'description': 'Меню артефактов'},
                                    {'command': 'cancel', 'description': 'Отменить ввод'},
                                    {'command': 'id', 'description': 'Мой Telegram ID'}])
@@ -1155,3 +1223,4 @@ if __name__ == '__main__':
     except Exception as error:
         logging.error('Coordinator stopped: %s', type(error).__name__)
         raise SystemExit(1)
+

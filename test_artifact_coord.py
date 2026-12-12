@@ -222,6 +222,37 @@ class PlannerTests(unittest.TestCase):
                 validate_point(p)
 
 
+class BookingTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.calls=[]
+        self.bot=Bot(Path(self.tmp.name)/'test.sqlite',lambda m,**kw:self.calls.append((m,kw)),clock=lambda:NOW,world=object())
+        self.addCleanup(self.bot.db.close)
+    def message(self,uid,text,topic=9,group=GROUP):
+        self.bot.handle({'message':{'chat':{'id':group,'type':'supergroup'},'message_thread_id':topic,'text':text,'from':{'id':uid,'first_name':'Player'}}})
+    def click(self,uid,action,topic=9):
+        self.bot.handle({'callback_query':{'id':'cb','data':'art:'+action,'from':{'id':uid,'first_name':'Player'},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':topic}}})
+    def test_group_start_and_multi_booking_without_world(self):
+        self.message(1,'/start@art_coord_bot');self.assertIn('art:bookadd',str(self.calls))
+        self.click(1,'bookadd');self.message(1,'25/38\n-12/9\n25/38')
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],2)
+        self.assertTrue(all(k.get('message_thread_id')==9 for m,k in self.calls if m=='sendMessage'))
+    def test_conflict_atomicity_and_ownership_delete(self):
+        self.message(1,'/book 25/38');self.message(2,'/book 25/38 26/39')
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],1)
+        self.click(2,'bookdel:1');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],1)
+        self.click(1,'bookdel:1');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
+        self.message(1,'/book 25/38');self.click(OWNER,'bookdel:2');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
+    def test_invalid_cancel_other_topic_and_other_group(self):
+        self.click(1,'bookadd');self.message(1,'201/0');self.message(1,'25/38',topic=10)
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
+        self.message(1,'/cancel');self.message(1,'25/38');self.message(1,'/book 25/38',group=-99)
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
+    def test_pagination_and_restart_preserve_bookings(self):
+        self.message(1,'/book '+' '.join(f'{i}/0' for i in range(21)))
+        self.click(1,'booklist:2');self.assertIn('3/3',self.calls[-1][1]['text'])
+        self.bot.db.commit();db=__import__('sqlite3').connect(self.bot.path)
+        self.assertEqual(db.execute('SELECT count(*) FROM bookings').fetchone()[0],21);db.close()
+
 class BotTests(unittest.TestCase):
     def test_menu_has_types_and_no_nickname_setting(self):
         self.bot.menu(1)
@@ -400,7 +431,8 @@ class BotTests(unittest.TestCase):
         self.assertEqual((kw['chat_id'], kw['message_thread_id']), (GROUP, TOPIC))
         before = len(self.calls)
         self.bot.handle({'message': {'chat': {'id': GROUP, 'type': 'supergroup'}, 'message_thread_id': 9, 'text': '/art', 'from': {'id': 123}}})
-        self.assertEqual(len(self.calls), before)
+        self.assertGreater(len(self.calls), before)
+        self.assertEqual(self.calls[-1][1]['message_thread_id'],9)
 
     def test_quick_registration_without_nick(self):
         self.bot.callback(1,'choose:horse:0')
@@ -507,3 +539,4 @@ class BotTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
