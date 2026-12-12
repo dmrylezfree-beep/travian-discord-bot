@@ -855,7 +855,8 @@ class Bot:
         pages=max(1,(len(records)+9)//10);page=max(0,min(page,pages-1));rows=[]
         lines=['<b>🏺 Бронь координат артефактов</b>','Ввод: X Y через пробел, например <code>25 38</code>. Несколько пар — с новой строки.',f'Всего: {len(records)} · Страница {page+1}/{pages}']
         for r in records[page*10:(page+1)*10]:
-            lines.append(f'<code>{r["x"]}/{r["y"]}</code> — <a href="tg://user?id={r["owner"]}">{esc(r["name"])}</a>')
+            owner_label=esc(r['name'])+' (Discord)' if str(r['owner']).startswith('discord:') else f'<a href="tg://user?id={r["owner"]}">{esc(r["name"])}</a>'
+            lines.append(f'<code>{r["x"]}/{r["y"]}</code> — {owner_label}')
             if deleting:rows.append([button(f'🗑 {r["x"]}/{r["y"]}',f'bookdel:{r["id"]}')])
         if not records:lines.append('Броней пока нет.' if not deleting else 'Нет доступных для удаления броней.')
         action='bookremove' if deleting else 'booklist'
@@ -1224,6 +1225,15 @@ class Bot:
 
     def tick(self):
         now = self.clock()
+        bookings=[tuple(r) for r in self.db.execute('SELECT id,x,y,owner,name FROM bookings ORDER BY id')]
+        if self.get('bookings_sync_signature')!=bookings:
+            # JSON stores tuples as lists; use the same representation on both sides.
+            signature=json.loads(json.dumps(bookings))
+            if self.get('bookings_sync_signature')!=signature:
+                for row in list(self.db.execute("SELECT k FROM meta WHERE k LIKE 'booking_menu_pin:%'")):
+                    suffix=row['k'].split(':',1)[1]
+                    if suffix.isdigit():self.booking_menu(int(suffix),OWNER)
+                with self.db:self.put('bookings_sync_signature',signature)
         if now - self.get('backup_at', 0) > 86400:
             backup = self.path.parent / 'backups'
             backup.mkdir(mode=0o700, exist_ok=True)
@@ -1261,6 +1271,44 @@ class Bot:
                 with self.db:
                     self.db.execute('UPDATE outbox SET delivered=1 WHERE id=?', (row['id'],))
             time.sleep(.06)
+
+
+def discord_bookings_cli():
+    """Local authenticated Gateway helper. No network, no Telegram polling."""
+    import sys
+    payload=json.load(sys.stdin)
+    root=Path(os.environ.get('ART_COORD_DATA_DIR','/var/lib/travian-art-coord'))
+    db=sqlite3.connect(root/'coordinator.sqlite',timeout=5)
+    db.row_factory=sqlite3.Row
+    try:
+        actor='discord:'+str(payload.get('user',''))
+        if not re.fullmatch(r'discord:\d{5,25}',actor):raise ValueError('Invalid Discord identity')
+        action=payload.get('action','list')
+        with db:
+            db.execute('BEGIN IMMEDIATE')
+            if action=='reserve':
+                pairs=coordinate_list(payload.get('coordinates',''))
+                existing={(r['x'],r['y']):r for r in db.execute('SELECT * FROM bookings')}
+                conflicts=[existing[p] for p in pairs if p in existing and existing[p]['owner']!=actor]
+                if conflicts:
+                    print(json.dumps({'ok':False,'conflicts':[{'x':r['x'],'y':r['y'],'name':r['name']} for r in conflicts[:10]]}));return
+                name='@'+str(payload.get('username') or payload['user'])[:70]
+                for x,y in pairs:db.execute('INSERT OR IGNORE INTO bookings(x,y,owner,name,created) VALUES(?,?,?,?,?)',(x,y,actor,name,time.time()))
+            elif action=='delete':
+                row=db.execute('SELECT * FROM bookings WHERE id=?',(int(payload['id']),)).fetchone()
+                if row and row['owner']!=actor and not payload.get('admin'):raise ValueError('Not your booking')
+                db.execute('DELETE FROM bookings WHERE id=?',(int(payload['id']),))
+            elif action=='language':
+                if payload.get('language') not in LANGUAGES:raise ValueError('Invalid language')
+                db.execute('INSERT OR REPLACE INTO meta VALUES(?,?)',(f'language:{actor}',json.dumps(payload['language'])))
+            elif action!='list':raise ValueError('Invalid action')
+            rows=[dict(r) for r in db.execute('SELECT id,x,y,owner,name FROM bookings ORDER BY id')]
+            row=db.execute('SELECT v FROM meta WHERE k=?',(f'language:{actor}',)).fetchone()
+            language=json.loads(row[0]) if row else 'en'
+        print(json.dumps({'ok':True,'rows':rows,'language':language},ensure_ascii=False))
+    except (ValueError,sqlite3.IntegrityError) as error:
+        print(json.dumps({'ok':False,'error':str(error)},ensure_ascii=False))
+    finally:db.close()
 
 
 def main():
@@ -1310,6 +1358,10 @@ def main():
 
 
 if __name__ == '__main__':
+    import sys
+    if '--discord-bookings-json' in sys.argv:
+        discord_bookings_cli()
+        raise SystemExit(0)
     try:
         main()
     except KeyboardInterrupt:
@@ -1317,6 +1369,7 @@ if __name__ == '__main__':
     except Exception as error:
         logging.error('Coordinator stopped: %s', type(error).__name__)
         raise SystemExit(1)
+
 
 
 
