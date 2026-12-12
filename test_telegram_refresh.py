@@ -6,6 +6,33 @@ sys.path.append(str(Path(__file__).resolve().parents[1]/'source'))
 sys.path.append('/opt/travian-discord-bot')
 import requests
 import defence_requests as defence
+class AllianceOpsEnglishTests(unittest.TestCase):
+ def test_output_boundary_translates_buttons_but_preserves_callback_and_user_text(self):
+  import alliance_ops_bot as o
+  user=o.protected_escape('Столица <Мечник>')
+  p={'text':'Игрок: <b>'+user+'</b>\nПриход: <code>10.12.2026 08:00:00</code>',
+     'reply_markup':{'inline_keyboard':[[o.btn('🏷 Тип','settype:target:Столица')]]}}
+  translated=o.english_payload(p)
+  self.assertIn('Player:',translated['text']);self.assertIn('Столица &lt;Мечник&gt;',translated['text'])
+  b=translated['reply_markup']['inline_keyboard'][0][0];self.assertEqual(b['text'],'🏷 Type');self.assertEqual(b['callback_data'],'settype:target:Столица')
+  self.assertEqual(p['reply_markup']['inline_keyboard'][0][0]['text'],'🏷 Тип')
+ def test_english_and_legacy_troop_templates_and_fake_wave_counts(self):
+  import alliance_ops_bot as o
+  for tid,names in o.TROOPS.items():
+   text='\n'.join(f'{o.UI_ENGLISH.get(n,n)}: {i+1}' for i,n in enumerate(names))
+   army,error=o.parse_army(text,tid);self.assertIsNone(error);self.assertEqual(army,{n:i+1 for i,n in enumerate(names)})
+   legacy='\n'.join(f'{n}: {i+1}' for i,n in enumerate(names));self.assertEqual(o.parse_army(legacy,tid)[0],army)
+  self.assertEqual(o.spam_wave_units('19 infantry + 1 catapult'),(19,1))
+  self.assertEqual(o.spam_wave_units('19 units of any type + 1 catapult'),(19,1))
+ def test_api_uses_english_for_send_and_edit(self):
+  import alliance_ops_bot as o
+  from unittest.mock import Mock
+  response=Mock();response.json.return_value={'ok':True,'result':True}
+  with patch.object(o.requests,'post',return_value=response) as post:
+   for method in ('sendMessage','editMessageText'):
+    o.api(method,{'chat_id':1,'text':'⛔ Только для координатора.','reply_markup':{'inline_keyboard':[[o.btn('⬅️ Меню','menu')]]}})
+    payload=post.call_args.kwargs['json'];self.assertEqual(payload['text'],'⛔ Coordinators only.');self.assertEqual(payload['reply_markup']['inline_keyboard'][0][0]['text'],'⬅️ Menu')
+
 class RefreshTests(unittest.TestCase):
  def test_unchanged_centre_is_success_without_reposting(self):
   response=requests.Response();response.status_code=400;response._content=b'{"description":"Bad Request: message is not modified"}'
@@ -176,7 +203,7 @@ class AllianceOpsSupportTests(unittest.TestCase):
  def test_new_target_preview_shows_alliance_and_saves_it(self):
   o=self.ops;self.snapshot(7);uid=next(iter(o.COORDINATORS));o.state(uid,'target_coords',{})
   o.handle_message({'from':{'id':uid},'chat':{'id':uid,'type':'private'},'text':'1 0'})
-  self.assertIn('Альянс: <b>Enemy</b>',self.sender.call_args.args[1])
+  self.assertIn('Alliance: <b>Enemy</b>',self.ops.english_ui(self.sender.call_args.args[1]))
   with patch.object(o,'api'):
    for data in ['newtype:Офф']:o.callback({'id':'test','from':{'id':uid},'message':{'chat':{'id':uid}},'data':data})
   self.assertEqual(o.load(o.TARGETS)['1|0']['alliance_id'],7)
@@ -1688,6 +1715,7 @@ class OperationCardWaveColorTests(unittest.TestCase):
   for count,badge in [(2,'🟣2'),(4,'🟡4')]:
    a['waves']=count;a['wave_plan']=[{'text':'fixture'} for _ in range(count)];o.save(o.OPERATIONS,{'op':self.op});o.personal_job(1,1,'op','before');text=self.sender.call_args.args[1]
    self.assertIn('Волн: '+badge+' · Спам',text);self.assertNotIn('🟡 Спам',text)
+
 
 
 

@@ -4,6 +4,29 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
 
+
+UI_ENGLISH = {'\n\n<b>Волны:</b>\n': '\n\n<b>Waves:</b>\n', '\n\nБаза целей пуста. Сначала добавьте цели.': '\n\nTarget database is empty. Add targets first.', '\n\nВыберите действие:': '\n\nChoose an action:', '\n\nВыберите точку для удаления. Её напоминания будут отменены.': '\n\nSelect a save point to delete. Its reminders will be cancelled.', '\n\nТип: <b>': '\n\nType: <b>', '\n\n🛡 Сейв-точки: ': '\n\n🛡 Save points: ', '\nАктивных заданий в этой операции у вас больше нет.': '\nYou no longer have active tasks in this operation.', '\nБудут удалены все её отправки: <b>': '\nAll sends from this village will be deleted: <b>', '\nВсе зарегистрированные офф-деревни уже добавлены или пока нет доступных деревень.': '\nAll registered offence villages have been added, or none are available yet.', '\nВсего: ': '\nTotal: ', '\nИз плана убраны офф-деревни: ': '\nOffence villages removed from the plan: ', '\nИз плана убраны цели: ': '\nTargets removed from the plan: ', '\nНе доставлено: ': '\nNot delivered: ', '\nОбновлено: <code>': '\nUpdated: <code>', '\nОтправление: <code>': '\nDeparture: <code>', '\nОфф-деревня: <b>': '\nOffence village: <b>', '\nПо целям; внутри — по смещению оффера от минуса к плюсу.\n': '\nGrouped by target; within each target, by offer offset from negative to positive.\n', '\nПосле добавления участник получит уведомление. Проверьте время отправок и настройте реальные атаки при необходимости.': '\nThe participant will be notified after addition. Check departure times and configure real attacks if needed.', '\nПриход: <code>': '\nArrival: <code>', '\nПроверьте задания и повторно подтвердите готовность.': '\nCheck your tasks and confirm readiness again.', '\nРаса: ': '\nTribe: ', '\nРаса: <b>': '\nTribe: <b>', '\nРасстояние: ': '\nDistance: ', '\nСтатус: ': '\nStatus: ', '\nУчастник получит уведомление об изменении плана. Уже отправленные в игре войска это действие не отзывает.': '\nThe participant will be notified. This does not recall troops already sent in game.', '\nУчастники с изменёнными заданиями получат уведомление.': '\nParticipants with changed tasks will be notified.', '\nЦелей в этой группе больше нет — выберите другие альянсы.': '\nNo targets remain in this group. Select other alliances.', '\nЦель останется в общей базе. Остальные цели, офферы и другие операции сохранятся. Уже отправленные в игре войска это действие не отзывает.': '\nThe target remains in the shared database. Other targets, offers and operations are kept. This does not recall troops already sent in game.', '\nЭто последняя цель: в операции не останется заданий.': '\nThis is the last target: no tasks will remain in the operation.', '\n🏘 Из: <b>': '\n🏘 From: <b>', ' (не изменятся).': ' (unchanged).', ' · Арена: ': ' · Tournament Square: ', ' · Волн: ': ' · Waves: ', ' · Расстояние: ': ' · Distance: ', ' · Скорость: ': ' · Speed: ', ' · Страница ': ' · Page ', ' · ✅ Отправлено': ' · ✅ Sent', ' войск': ' troops', ' волн': ' waves', ' волн · арена ': ' waves · TS ', ' волн — проверьте вручную.': ' waves — check manually.', ' волн).': ' waves).', ' доставлено, ': ' delivered, ', ' из ': ' of ', ' катапульт.</b>': ' catapults.</b>', ' катапульт</b> (': ' catapults</b> (', ' клеток': ' fields', ' опубликована!</b>\nВаш персональный план готов.': ' published!</b>\nYour personal plan is ready.', ' отправок.': ' sends.', ' ошибок.': ' errors.', ' пехоты + ': ' infantry + ', ' сек': ' sec', ' сек\n\nИзменение перезапишет смещение <b>всех</b> отправок этого оффера.': ' sec\n\nThis overwrites the offset of <b>all</b> sends from this offer.', ' сек · ': ' sec · ', ' сек установлено для ': ' sec set for ', ' сек</b>': ' sec</b>', ' сек</b>\nВыход: ': ' sec</b>\nDeparture: ', ' сек</b>\nСкорость: ': ' sec</b>\nSpeed: ', ' целей': ' targets', ' — время уже прошло': ' — time has already passed', ' — отправка <code>': ' — departure <code>', ' ⚠️ Не учтён состав ': ' ⚠️ Composition not counted for ', '. Выберите деревню для просмотра армии.': '. Select a village to view its army.', '. Изменённые личные планы требуют повторного подтверждения готовности.': '. Changed personal plans require readiness confirmation again.', '. Индивидуальные смещения сохранены.': '. Individual offsets preserved.', '. Не отправляйте войска по их прежним заданиям. Уже отправленные в игре войска не отозваны.': '. Do not send troops using their old tasks. Troops already sent in game have not been recalled.', '. Не отправляйте войска по прежним заданиям на эти деревни. Уже отправленные в игре войска не отозваны.': '. Do not send troops to these villages using the old tasks. Troops already sent in game have not been recalled.', '. Уже отправленных без изменений: ': '. Already sent and unchanged: ', '/5</b>\nКомментарий: ': '/5</b>\nComment: ', '100 пехоты + 220 катапульт': '100 infantry + 220 catapults', '19 любых юнитов + 1 катапульта': '19 units of any type + 1 catapult', ': план изменён!</b>': ': plan changed!</b>\n', '</b>\n\nВведите уровень арены от <b>0</b> до <b>20</b>.': '</b>\n\nEnter Tournament Square level from <b>0</b> to <b>20</b>.', '</b>\n\nВыберите тип:': '</b>\n\nChoose a type:', '</b>\n\nНажмите, чтобы добавить или убрать цель. Все отправки создаются как спам; реальные атаки можно настроить в черновике.': '</b>\n\nTap to add or remove a target. All sends are created as fakes; real attacks can be configured in the draft.', '</b>\n\nСкопируйте шаблон, впишите числа и отправьте обратно.\n\n<pre>': '</b>\n\nCopy the template, enter troop counts and send it back.\n\n<pre>', '</b>\nАльянс: <b>': '</b>\nAlliance: <b>', '</b>\nВажность: <b>': '</b>\nPriority: <b>', '</b>\nВведите дату и время прибытия по серверу Travian.\nФормат: <code>05.10.2026 20:00:00</code>': '</b>\nEnter arrival date and time in Travian server time.\nFormat: <code>05.10.2026 20:00:00</code>\n', '</b>\nКоординаты: <code>': '</b>\nCoordinates: <code>', '</b>\nНаселение: ': '</b>\nPopulation: ', '</b>\nОбщее смещение: ': '</b>\nDefault offset: ', '</b>\nОтправить: <b>': '</b>\nSend: <b>', '</b>\nОтправление: <code>': '</b>\nDeparture: <code>', '</b>\nРедактируйте состав каждой волны обычным текстом.': "</b>\nEdit each wave's composition as plain text.", '</b>\nСтатус: <b>': '</b>\nStatus: <b>', '</b>\n⚔️ Отправок: <b>': '</b>\n⚔️ Sends: <b>', '</b>\n🎯 Целей: <b>': '</b>\n🎯 Targets: <b>', '</b>\n👥 Офферов: <b>': '</b>\n👥 Offers: <b>', '</b> (время Travian)': '</b> (Travian time)', '</b> (время Travian)\nВернуться: <b>': '</b> (Travian time)\nReturn: <b>', '</b> (время Travian). ': '</b> (Travian time). ', '</b> в секундах.\nНапример: <code>0</code>, <code>-1</code>, <code>+2</code>.': '</b> in seconds.\nFor example: <code>0</code>, <code>-1</code>, <code>+2</code>.', '</b> — за минуту до реальной атаки.\nСкорость 3, полный поход туда и обратно.': '</b> — one minute before the real attack.\nSpeed 3, full round trip.\n', '</b>, офф-деревень: <b>': '</b>, offence villages: <b>', '</b>. Все новые отправки — спам; реальные атаки можно настроить отдельно.': '</b>. All new sends are fakes; configure real attacks separately.', '</b>. Выход: <b>': '</b>. Departure: <b>', '</b>. Пересчитано отправок: ': '</b>. Sends recalculated: ', '</b>. Регистрация деревни, другие офферы и цели операции сохранятся.': '</b>. Village registration, other offers and operation targets are kept.', '</b>. Создано отправок: <b>': '</b>. Sends created: <b>', '</b>\\nВведите новую дату и время прибытия по серверу Travian в формате <code>10.10.2026 23:30:00</code>.\\nИндивидуальные смещения сохранятся. Уже отправленных атак: ': '</b>\nEnter the new arrival date and time in Travian server time: <code>10.10.2026 23:30:00</code>.\nIndividual offsets are kept. Attacks already sent: ', '</code>\n\n<b>Волны (': '</code>\n\n<b>Waves (', '</code>\nАльянс: <b>': '</code>\nAlliance: <b>', '</code>\nАрена: ': '</code>\nTournament Square: ', '</code>\nБудут удалены все отправки на эту деревню: <b>': '</code>\nAll sends to this village will be deleted: <b>', '</code>\nИгрок: <b>': '</code>\nPlayer: <b>', '</code>\nПрибытие: <code>': '</code>\nArrival: <code>', '</code>\nСмещение: <b>': '</code>\nOffset: <b>', '</code>\n🐎 Базовая скорость: <b>': '</code>\n🐎 Base speed: <b>', '</code> не найдена в последнем снимке мира.': '</code> was not found in the latest world snapshot.', '</code> убрана у всех офферов. Удалено отправок: <b>': '</code> removed for all offers. Sends deleted: <b>', '<b>Войска:</b>': '<b>Troops:</b>\n', '<i>Продолжение цели</i>\n': '<i>Target continued</i>\n', 'Автор: ': 'Created by: ', 'Альянс #': 'Alliance #', 'Альянс не определён': 'Alliance unknown', 'Арена: <b>': 'Tournament Square: <b>', 'Баллиста': 'Ballista', 'Без альянса': 'No alliance', 'В операции нет реальных отправок: захвата или уничтожения.': 'No real attacks (capture or destroy) in this operation.', 'В операции нет целей. Сначала добавьте цели операции.': 'No targets in the operation. Add operation targets first.', 'В операции пока нет отправок.': 'No sends in this operation yet.', 'В плане нет предстоящей реальной атаки. Сейв рассчитывается для уничтожения или захвата; спам не служит временем возврата.': 'No upcoming real attack in the plan. Saving is calculated against destruction or capture; fakes are not used as a return deadline.', 'Введите комментарий (или - для очистки).': 'Enter a comment (or - to clear).', 'Введите скорость (клеток/час).': 'Enter speed (fields/hour).', 'Введите смещение в секундах: -2, 0, +1.': 'Enter offset in seconds: -2, 0, +1.', 'Введите состав волны текстом.': 'Enter wave composition as text.', 'Введите уровень арены 0–20.': 'Enter Tournament Square level 0–20.', 'Введите хотя бы одну точку или «-» для очистки.': 'Enter at least one point, or - to clear.', 'Вернуться: <b>': 'Return: <b>', 'Вождь': 'Chief', 'Воин Хопеш': 'Khopesh Warrior', 'Волн: ': 'Waves: ', 'Время операции не изменилось.': 'Operation time unchanged.', 'Всадник Анхур': 'Anhur Guard', 'Всадник Решеф': 'Resheph Chariot', 'Всего зарезервировать': 'Total to reserve', 'Всего: ': 'Total: ', 'Вы можете создать свою операцию или зарегистрировать офф-деревню.': 'You can create your own operation or register an offence village.', 'Выберите новый тип отправки. Состав волн будет заменён шаблоном.': 'Choose a new send type. Wave composition will be replaced with its template.', 'Выберите тип цели кнопкой.': 'Select target type using a button.', 'Выберите хотя бы один альянс с доступными целями.': 'Select at least one alliance with available targets.', 'Выбирайте проверенные свободные оазисы или неактивные деревни: бот не проверяет гарнизон точки.': 'Choose checked empty oases or inactive villages: the bot does not check the garrison.', 'Галлы': 'Gauls', 'Германцы': 'Teutons', 'Гоплит': 'Hoplite', 'Готовность: ': 'Readiness: ', 'Гром Теутатеса': 'Theutates Thunder', 'Гунны': 'Huns', 'Да, удалить': 'Yes, delete', 'Дальше ➡️': 'Next ➡️', 'Дальше ➡️ (': 'Next ➡️ (', 'Деревня недоступна.': 'Village unavailable.', 'Деревня: <b>': 'Village: <b>', 'Деф': 'Defence', 'До реальной атаки — оставить дома на время сейва': 'Before the real attack — keep home during the save', 'Друид-всадник': 'Druidrider', 'Дубинщик': 'Clubswinger', 'Египтяне': 'Egyptians', 'Задайте постоянные точки в настройках офф-деревни.': 'Set permanent save points in the offence village settings.', 'Игрок: <b>': 'Player: <b>', 'Из распознанных волн всего': 'Total from recognized waves', 'Изменение состава этой операции недоступно.': 'The composition of this operation cannot be changed.', 'Изменение целей этой операции недоступно.': 'Targets of this operation cannot be changed.', 'Императорская конница': 'Equites Imperatoris', 'Империанец': 'Imperian', 'Используйте /start, чтобы открыть меню.': 'Use /start to open the menu.', 'Каждая точка — два числа: 13|3. Несколько точек вводите с новой строки.': 'Each point needs two coordinates: 13/3. Enter additional points on new lines.', 'Камнемёт': 'Stone Catapult', 'Катапульта': 'Catapult', 'Конница Цезаря': 'Equites Caesaris', 'Конница легата': 'Equites Legati', 'Координаты должны быть от −200 до 200.': 'Coordinates must be between −200 and 200.', 'Координаты: <code>': 'Coordinates: <code>', 'Копейщик': 'Spearman', 'Коринфский всадник': 'Corinthian Rider', 'Легионер': 'Legionnaire', 'Логад': 'Logades', 'Лучник': 'Bowman', 'Марксман': 'Marksman', 'Мародёр': 'Marauder', 'Мечник': 'Swordsman', 'Можно сохранить до 10 сейв-точек.': 'You can save up to 10 save points.', 'Наблюдатель': 'Spotter', 'Нажмите точку, чтобы включить личное напоминание за 5 минут до выхода. Для этой атаки выбирается одна точка.': 'Tap a point to enable a personal reminder 5 minutes before departure. One point can be selected for this attack.', 'Напоминание придёт в ближайшее время: до выхода меньше пяти минут.': 'Reminder is due soon: less than five minutes until departure.', 'Напомню за 5 минут — ': 'Reminder 5 minutes before — ', 'Наёмник': 'Mercenary', 'Не определено': 'Unknown', 'Не удалось распознать шаблон войск.': 'Troop template not recognized.', 'Неизвестно': 'Unknown', 'Некорректное число для «': 'Invalid count for “', 'Номарх': 'Nomarch', 'ОПУБЛИКОВАНА': 'PUBLISHED', 'Обычная': 'Regular', 'Огненная катапульта': 'Fire Catapult', 'Одновременно с реальной атакой': 'At the same time as the real attack', 'Операция': 'Operation', 'Операция уже опубликована. Откройте её заново.': 'Operation already published. Reopen it.', 'Операция №': 'Operation #', 'От самой ранней к самой поздней.': 'From earliest to latest.', 'Откройте добавление цели заново.': 'Restart adding the target.', 'Отмена': 'Cancel', 'Отправка: <b>': 'Send: <b>', 'Отправлено: <b>': 'Sent: <b>', 'Офф': 'Offence', 'Офф-деревень: <b>': 'Offence villages: <b>', 'Офф-деревня больше недоступна.': 'Offence village is no longer available.', 'Офф-деревня удалена. Выберите офферов заново.': 'Offence village deleted. Select offers again.', 'Офф-деревня: <b>': 'Offence village: <b>', 'Паладин': 'Paladin', 'Полный поход туда и обратно, без бонусов героя и артефактов.': 'Full round trip, without hero or artefact bonuses.', 'После реальной атаки — не отправлять с основным оффом': 'After the real attack — do not send with the main army', 'Предводитель': 'Chieftain', 'Преторианец': 'Praetorian', 'Прибыть в точку: ': 'Reach save point: ', 'Профиль создателя': 'Creator profile', 'Раб': 'Slave Militia', 'Разведчик': 'Scout', 'Разведчик Сопду': 'Sopdu Explorer', 'Раса: <b>': 'Tribe: <b>', 'Реальная атака: <code>': 'Real attack: <code>', 'Римляне': 'Romans', 'Сейв-точка не должна совпадать с офф-деревней.': 'Save point cannot be the offence village itself.', 'Сейв-точка совпадает с вашей офф-деревней.': 'Save point matches your offence village.', 'Сейв-точки ещё не заданы.': 'No save points set yet.', 'Сейв-точки пока не заданы.': 'No save points set yet.', 'Сейв-точки теперь задаются в «Моих офф-деревнях» → нужная деревня → «Сейв-точки».': 'Save points are now set under My offence villages → select village → Save points.', 'Сенатор': 'Senator', 'Скаут': 'Scout', 'Скорость: <b>3</b> · Текущая арена: <b>': 'Speed: <b>3</b> · Current Tournament Square: <b>', 'Следопыт': 'Pathfinder', 'Смещение: <b>': 'Offset: <b>', 'Спам': 'Fake', 'Спартанцы': 'Spartans', 'Стенобитное орудие': 'Ram', 'Степной всадник': 'Steppe Rider', 'Столица': 'Capital', 'Страж': 'Sentinel', 'Страж Аш': 'Ash Warden', 'Таран': 'Ram', 'Тевтонская конница': 'Teutonic Knight', 'Только неотмеченные отправки этой офф-деревни в операции:': 'Only sends from this offence village not marked as sent in the operation:', 'Топорщик': 'Axeman', 'Точка недоступна или время выхода уже прошло. Обновите план.': 'Point unavailable or departure time passed. Refresh the plan.', 'Требушет': 'Trebuchet', 'Удалить <code>': 'Delete <code>', 'Удалить опубликованную операцию без возможности восстановления?': 'Delete this published operation permanently?', 'Удалить эту офф-деревню из регистрации? В уже созданных планах она сохранится.': 'Remove this offence village from registration? Existing plans will keep it.', 'Уже сохранено 10 точек. Сначала удалите ненужную.': '10 points already saved. Remove an unused point first.', 'Уйти: <code>': 'Leave: <code>', 'Укажите состав': 'Enter composition', 'Фаланга': 'Phalanx', 'Целей этого альянса больше нет.': 'This alliance has no targets left.', 'Цели или их альянс изменились. Выберите альянсы и цели заново.': 'Targets or their alliance changed. Select alliances and targets again.', 'ЧЕРНОВИК': 'DRAFT', 'Шаблон: 19 пехоты + 1 катапульта на волну; изменённый состав учитывается, если указаны количества. Запас до и после нужен суммарно: возврат спама не предполагается. Просроченные отправки без отметки тоже учтены.': 'Template: 19 infantry + 1 catapult per wave; edited composition is counted when numbers are given. Before/after reserves are cumulative: fakes are not assumed to return. Overdue sends not marked as sent are counted too.', 'Щитоносец': 'Shieldsman', 'Эдуйская конница': 'Haeduan', 'Элпида': 'Elpida Rider', 'Эта отправка уже удалена.': 'This send has already been deleted.', 'Эта офф-деревня больше недоступна. Обновите список.': 'This offence village is no longer available. Refresh the list.', 'Эта офф-деревня уже есть в операции. Повторные отправки не созданы.': 'This offence village is already in the operation. No duplicate sends created.', 'Эта офф-деревня уже зарегистрирована.': 'This offence village is already registered.', 'Эта офф-деревня уже убрана из операции.': 'This offence village has already been removed from the operation.', 'Эта реальная атака уже отправлена, её время прошло или план изменён.': 'This real attack is already sent, its time passed, or the plan changed.', 'Эта сейв-точка уже добавлена.': 'This save point has already been added.', 'Эта точка уже удалена.': 'This point has already been deleted.', 'Эта цель не относится к выбранным альянсам.': 'This target does not belong to the selected alliances.', 'Эта цель уже есть в общей базе.': 'This target already exists in the shared database.', 'Эта цель уже убрана из операции.': 'This target has already been removed from the operation.', 'Эфор': 'Ephor', 'весь офф': 'entire offensive army', 'весь офф + все тараны + 220 катапульт': 'entire offensive army + all rams + 220 catapults', 'вожди + сопровождение + катапульты': 'chiefs + escort + catapults', 'не заданы': 'not set', 'не указан': 'not specified', '↩ Отменить отметку': '↩ Unmark as sent', '⌛ До отправки: <b>': '⌛ Until departure: <b>', '⏰ Отправки в ближайшие 5 минут': '⏰ Sends in the next 5 minutes', '⏰ Следующая: <b>': '⏰ Next: <b>', '⏱ <b>Массовое изменение</b>\nЗадать одинаковое смещение всем отправкам операции (включая ранее изменённые).': '⏱ <b>Bulk edit</b>\nSet the same offset for all sends in the operation (including previously edited sends).', '⏱ <b>Смещения офферов</b>\n\nВведите смещение для <b>': '⏱ <b>Offer offsets</b>\n\nEnter offset for <b>', '⏱ Введите новое смещение в секундах. Оно перезапишет смещение всех выбранных отправок.': '⏱ Enter a new offset in seconds. It overwrites the offset of all selected sends.', '⏱ Изменить смещение всех': '⏱ Change all offsets', '⏱ Смещение': '⏱ Offset', '⏱ Смещение для <b>': '⏱ Offset for <b>', '⏱ Смещение оффера': '⏱ Offer offset', '⏱ Установить смещение всем': '⏱ Set offset for all', '⏳ Ожидает': '⏳ Pending', '⏳ не подтверждена': '⏳ not confirmed', '⚔️ <b>Войска — ': '⚔️ <b>Troops — ', '⚔️ <b>Мои операции</b>\nВсего: ': '⚔️ <b>My operations</b>\nTotal: ', '⚔️ <b>Мой офф</b>': '⚔️ <b>My offensive army</b>\n', '⚔️ <b>Операций пока нет.</b>': '⚔️ <b>No operations yet.</b>', '⚔️ <b>Офф-деревни игроков</b>\nВсего деревень: ': "⚔️ <b>Players' offence villages</b>\nTotal villages: ", '⚔️ <b>Реальные отправки: захват и уничтожение</b>\n': '⚔️ <b>Real attacks: capture and destruction</b>\n', '⚔️ <b>Центр операций альянса</b>\n\n': '⚔️ <b>Alliance operations centre</b>\n\n', '⚔️ Зарегистрированных офферов пока нет.': '⚔️ No registered offers yet.', '⚔️ Мои операции': '⚔️ My operations', '⚔️ Открыть отправку в Travian': '⚔️ Open send in Travian', '⚔️ Реальные отправки': '⚔️ Real attacks', '⚔️ Список офферов': '⚔️ Offer list', '⚙️ Создать черновик (': '⚙️ Create draft (', '⚠️ Время не рассчитано': '⚠️ Time not calculated', '⚠️ Настройки или отправки изменились. Проверьте удаление ещё раз.\n\n': '⚠️ Settings or sends changed. Check the removal again.\n\n', '⚠️ Цель или отправки изменились. Проверьте удаление ещё раз.\n\n': '⚠️ Target or sends changed. Check the removal again.\n\n', '⛔ Операция недоступна.': '⛔ Operation unavailable.', '⛔ План недоступен.': '⛔ Plan unavailable.', '⛔ Только для координатора.': '⛔ Coordinators only.', '⛔ Этот план недоступен.': '⛔ This plan is unavailable.', '✅ Арена обновлена. Пересчитано ещё не отправленных заданий в черновиках и опубликованных операциях: ': '✅ Tournament Square updated. Pending tasks recalculated in drafts and published operations: ', '✅ Все отправки отмечены выполненными.': '✅ All sends marked as completed.', '✅ Да': '✅ Yes', '✅ Данные сохранены.\n\n': '✅ Data saved.\n\n', '✅ Добавлена офф-деревня <b>': '✅ Offence village added: <b>', '✅ Добавлена сейв-точка ': '✅ Save point added: ', '✅ Найдено: <b>': '✅ Found: <b>', '✅ Новое время операции: <b>': '✅ New operation time: <b>', '✅ Отправлено': '✅ Sent', '✅ Офф-деревня убрана из операции. Удалено отправок: <b>': '✅ Offence village removed from the operation. Sends deleted: <b>', '✅ Подтверждаю готовность': '✅ Confirm readiness', '✅ Сейв-точки очищены.': '✅ Save points cleared.', '✅ Сейв-точки сохранены.': '✅ Save points saved.', '✅ Смещение ': '✅ Offset ', '✅ Удалена сейв-точка ': '✅ Save point deleted: ', '✅ Удалить': '✅ Delete', '✅ Цель <code>': '✅ Target <code>', '✅ подтверждена': '✅ confirmed', '✏️ Введите новые координаты. Затем укажите арену и войска новой деревни. Сейв-точки будут очищены. Уже созданные планы сохранят прежние координаты; для изменения плана обратитесь к координатору.': '✏️ Enter new coordinates, then Tournament Square and troops for the new village. Save points will be cleared. Existing plans keep the old coordinates; contact the coordinator to change a plan.', '✏️ Волна ': '✏️ Wave ', '✏️ Изменить координаты': '✏️ Edit coordinates', '❌ Арена 0–20.': '❌ Tournament Square 0–20.', '❌ Арена должна быть числом 0–20.': '❌ Tournament Square must be a number from 0 to 20.', '❌ Введите время сервера Travian: <code>05.10.2026 20:00:00</code>. В час перевода часов выберите однозначное время.': '❌ Enter Travian server time: <code>05.10.2026 20:00:00</code>. During daylight saving clock changes, choose an unambiguous time.', '❌ Введите дату и время сервера Travian: <code>10.10.2026 23:30:00</code>. В час перевода часов выберите однозначное время.': '❌ Enter Travian server date and time: <code>10.10.2026 23:30:00</code>. During daylight saving clock changes, choose an unambiguous time.', '❌ Введите координаты одной точки: <code>13|3</code>.': '❌ Enter coordinates of one point: <code>13/3</code>.', '❌ Введите координаты через пробел, например <code>55 46</code>.': '❌ Enter coordinates separated by a space, e.g. <code>55 46</code>.', '❌ Введите целое число секунд.': '❌ Enter a whole number of seconds.', '❌ Введите целое число секунд: <code>0</code>, <code>-1</code>, <code>+2</code>.': '❌ Enter whole seconds: <code>0</code>, <code>-1</code>, <code>+2</code>.', '❌ Введите число.': '❌ Enter a number.', '❌ Волна не найдена.': '❌ Wave not found.', '❌ Выберите хотя бы одну офф-деревню.': '❌ Select at least one offence village.', '❌ Выберите хотя бы одну цель.': '❌ Select at least one target.', '❌ Деревня <code>': '❌ Village <code>', '❌ Для этой расы пока нет шаблона войск.': '❌ No troop template for this tribe yet.', '❌ Должна остаться хотя бы одна волна.': '❌ At least one wave must remain.', '❌ Максимум 20 волн.': '❌ Maximum 20 waves.', '❌ Нет': '❌ No', '❌ Операция не найдена.': '❌ Operation not found.', '❌ Отмена': '❌ Cancel', '❌ Отправка не найдена.': '❌ Send not found.', '❌ Оффер не найден.': '❌ Offer not found.', '❌ Скорость должна быть больше нуля.': '❌ Speed must be greater than zero.', '❌ Точка совпадает с офф-деревней.': '❌ Point matches the offence village.', '❌ Цель не найдена.': '❌ Target not found.', '➕ <b>Добавить офф-деревню</b>\nВыберите зарегистрированную деревню. Для неё сразу создадутся спам-отправки на все цели операции. Скорость — базовая для операции, арена — из настроек деревни, смещение — 0 секунд. Его можно изменить в разделе «По офферам».\nДоступно деревень: ': '➕ <b>Add offence village</b>\nSelect a registered village. Fake sends will be created for all operation targets. Speed is the operation default, Tournament Square comes from the village, offset is 0 seconds. Change it under By offer.\nAvailable villages: ', '➕ <b>Новая отправка</b>\nВыберите оффера.': '➕ <b>New send</b>\nSelect an offer.', '➕ Введите координаты новой офф-деревни через пробел.': '➕ Enter coordinates of the new offence village separated by a space.', '➕ Введите координаты одной сейв-точки, например <code>13|3</code>.': '➕ Enter coordinates of one save point, e.g. <code>13/3</code>.', '➕ Введите координаты цели через пробел.': '➕ Enter target coordinates separated by a space.', '➕ Волна': '➕ Wave', '➕ Добавить офф-деревню': '➕ Add offence village', '➕ Добавить сейв-точку': '➕ Add save point', '➕ Добавить цель': '➕ Add target', '➕ Отправка': '➕ Send', '➖ Убрать последнюю': '➖ Remove last', '➡️ Далее (': '➡️ Next (', '⬅️ Весь план': '⬅️ Full plan', '⬅️ К деревне': '⬅️ To village', '⬅️ К операции': '⬅️ To operation', '⬅️ К офферам': '⬅️ To offers', '⬅️ К списку': '⬅️ To list', '⬅️ К списку офферов': '⬅️ To offer list', '⬅️ К целям': '⬅️ To targets', '⬅️ Меню': '⬅️ Menu', '⬅️ Мои деревни': '⬅️ My villages', '⬅️ Мой план': '⬅️ My plan', '⬅️ Назад': '⬅️ Back', '⬅️ Операции': '⬅️ Operations', '⬅️ Операция': '⬅️ Operation', '⬅️ Отмена': '⬅️ Cancel', '⬅️ Отправка': '⬅️ Send', '⬅️ Офферы': '⬅️ Offers', '⬅️ Сейв-точки': '⬅️ Save points', '⭐ Важность': '⭐ Priority', '⭐ Выберите важность:': '⭐ Choose priority:', '🌊 <b>Волны отправки №': '🌊 <b>Waves for send #', '🌊 Волны': '🌊 Waves', '🎯 <b>База целей пуста.</b>': '🎯 <b>Target database is empty.</b>', '🎯 <b>База целей</b>\nВсего: ': '🎯 <b>Target database</b>\nTotal: ', '🎯 <b>Новая цель</b>\n': '🎯 <b>New target</b>\n', '🎯 <b>Цели операции · ': '🎯 <b>Operation targets · ', '🎯 <b>Цели операции</b>': '🎯 <b>Operation targets</b>', '🎯 <b>Цель: ': '🎯 <b>Target: ', '🎯 База целей': '🎯 Target database', '🎯 Выберите цель новой отправки.': '🎯 Select target for the new send.', '🎯 По целям': '🎯 By target', '🏘 <b>Мои офф-деревни</b>\nВыберите деревню. Войска, арена и сейв-точки хранятся отдельно.': '🏘 <b>My offence villages</b>\nSelect a village. Troops, Tournament Square and save points are stored separately.', '🏘 Мои офф-деревни': '🏘 My offence villages', '🏟 Арена': '🏟 Tournament Square', '🏟 Введите уровень арены этой деревни: 0–20.': "🏟 Enter this village's Tournament Square level: 0–20.", '🏳️ <b>Выберите альянсы для операции</b>\nОтметьте один или несколько альянсов и нажмите «Дальше». Затем будут доступны цели всех выбранных альянсов. Данные — по последнему доступному снимку карты.': '🏳️ <b>Select alliances for the operation</b>\nSelect one or more alliances and press Next. Targets from all selected alliances will then be available. Data comes from the latest available world snapshot.', '🏳️ Альянс целей: <b>': '🏳️ Target alliance: <b>', '🏳️ Изменить альянсы': '🏳️ Change alliances', '🏷 Выберите тип:': '🏷 Choose type:', '🏷 Тип': '🏷 Type', '🐎 Скорость': '🐎 Speed', '👑 Захват': '👑 Capture', '👥 <b>Выберите офферов операции</b>': '👥 <b>Select operation offers</b>', '👥 <b>Офферы операции</b>': '👥 <b>Operation offers</b>', '👥 По офферам': '👥 By offer', '💡 <b>Резерв для спама</b>': '💡 <b>Fake reserve</b>', '💡 <b>Спам · ': '💡 <b>Fakes · ', '💡 Юниты для спама': '💡 Troops for fakes', '💬 Комментарий': '💬 Comment', '📊 Готовность и прогресс': '📊 Readiness and progress', '📋 <b>Мои личные планы</b>': '📋 <b>My personal plans</b>', '📋 Задание ': '📋 Task ', '📋 Мой план': '📋 My plan', '📋 Открыть план': '📋 Open plan', '📋 Сейчас у вас нет актуального плана.': '📋 You have no current plan.', '📝 Введите комментарий. Для очистки отправьте <code>-</code>.': '📝 Enter a comment. Send <code>-</code> to clear.', '📝 Комментарий': '📝 Comment', '📝 Создать операцию': '📝 Create operation', '📝 Создать черновик': '📝 Create draft', '📢 Опубликовать': '📢 Publish', '📢 Рассылка завершена: ': '📢 Broadcast complete: ', '📣 Повторить рассылку': '📣 Repeat broadcast', '🔄 Войска': '🔄 Troops', '🔄 Обновите войска этой деревни:\n<pre>': '🔄 Update troops for this village:\n<pre>', '🔄 Обновить': '🔄 Refresh', '🔄 Обновлено: ': '🔄 Updated: ', '🔔 <b>Пора подготовить сейв армии</b>\n': '🔔 <b>Time to prepare an army save</b>\n', '🔔 Выбрана точка <b>': '🔔 Selected point <b>', '🔕 Напоминание о сейве отменено.': '🔕 Save reminder cancelled.', '🔕 Отменить напоминание': '🔕 Cancel reminder', '🔥 Уничтожение': '🔥 Destroy', '🔴 Просроченных без отметки: <b>': '🔴 Overdue, not marked as sent: <b>', '🕐 <b>Все отправки по времени</b>': '🕐 <b>All sends by departure time</b>', '🕐 <b>Новая операция</b>\nАльянсы: <b>': '🕐 <b>New operation</b>\nAlliances: <b>', '🕐 Базовый приход: <code>': '🕐 Base arrival: <code>', '🕐 Все отправки по времени': '🕐 All sends by time', '🕐 Отправки по времени выхода: от раннего к позднему. Время сервера Travian.': '🕐 Sends sorted from earliest departure to latest. Travian server time.', '🕒 <b>Изменить время операции</b>\nТекущее: <b>': '🕒 <b>Change operation time</b>\nCurrent: <b>', '🕒 Время сервера Travian (Europe/London): летом UTC+1, зимой UTC.': '🕒 Travian server time (Europe/London): UTC+1 in summer, UTC in winter.', '🕒 Изменить время операции': '🕒 Change operation time', '🗑 <b>Убрать офф-деревню из операции?</b>\n': '🗑 <b>Remove offence village from the operation?</b>\n', '🗑 <b>Убрать цель у всех офферов?</b>\n': '🗑 <b>Remove target for all offers?</b>\n', '🗑 Да, убрать деревню и отправки': '🗑 Yes, remove village and sends', '🗑 Да, убрать цель и отправки': '🗑 Yes, remove target and sends', '🗑 Да, удалить': '🗑 Yes, delete', '🗑 Убрать офф-деревню из операции': '🗑 Remove offence village from operation', '🗑 Убрать цель у всех офферов': '🗑 Remove target for all offers', '🗑 Удалить': '🗑 Delete', '🗑 Удалить деревню': '🗑 Delete village', '🗑 Удалить операцию': '🗑 Delete operation', '🗑 Удалить сейв-точку': '🗑 Delete save point', '🗑 Удалить черновик': '🗑 Delete draft', '🗑 Удалить черновик без возможности восстановления?': '🗑 Delete this draft permanently?', '🗑 Удалить эту отправку?': '🗑 Delete this send?', '🚨 Отправки в ближайшую минуту': '🚨 Sends in the next minute', '🛡 <b>Сейв-точки · ': '🛡 <b>Save points · ', '🛡 <b>Сейв-точки деревни</b>\n': '🛡 <b>Village save points</b>\n', '🛡 Открыть сейв': '🛡 Open army save', '🛡 Сейв-точки': '🛡 Save points', '🟡 Спам': '🟡 Fake', '🟡 Тип атаки': '🟡 Send type', '🟣2 — 2 волны · 🟡4 — 4 волны · ⚪ — другое число волн': '🟣2 — 2 waves · 🟡4 — 4 waves · ⚪ — other wave count'}
+_UI_PATTERN = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(UI_ENGLISH,key=len,reverse=True)))
+
+def protected_text(value):
+    return "\ue000"+str(value)+"\ue001"
+
+def protected_escape(value):
+    return '\ue000'+html.escape(str(value))+'\ue001'
+
+def english_ui(text):
+    parts=re.split('(\ue000.*?\ue001)',str(text),flags=re.S)
+    return ''.join(p[1:-1] if p.startswith('\ue000') and p.endswith('\ue001') else _UI_PATTERN.sub(lambda m:UI_ENGLISH[m.group(0)],p) for p in parts)
+
+def english_payload(payload):
+    payload=dict(payload)
+    if isinstance(payload.get('text'),str):payload['text']=english_ui(payload['text'])
+    markup=payload.get('reply_markup')
+    if isinstance(markup,dict) and 'inline_keyboard' in markup:
+        payload['reply_markup']={**markup,'inline_keyboard':[[{**b,'text':english_ui(b['text'])} for b in row] for row in markup['inline_keyboard']]}
+    return payload
+
+
 TELEGRAM_PROXY_URL = os.environ.get("TELEGRAM_PROXY_URL")
 TELEGRAM_PROXIES = {"https": TELEGRAM_PROXY_URL} if TELEGRAM_PROXY_URL else None
 
@@ -158,6 +181,8 @@ def village_at(x,y):
     return None,p
 
 def api(method,payload=None):
+    if method in ("sendMessage","editMessageText","editMessageReplyMarkup","answerCallbackQuery"):
+        payload=english_payload(payload or {})
     r=requests.post(f"https://api.telegram.org/bot{TOKEN}/{method}",json=payload or {},timeout=40,proxies=TELEGRAM_PROXIES);r.raise_for_status()
     d=r.json()
     if not d.get("ok"):raise RuntimeError(d)
@@ -184,7 +209,7 @@ def parse_army(text,tid):
     names=TROOPS.get(tid,[]); found={}
     for line in text.splitlines():
         if ":" not in line:continue
-        n,v=line.split(":",1); n=n.strip()
+        n,v=line.split(":",1); n=n.strip(); n=next((original for original in names if UI_ENGLISH.get(original,original).casefold()==n.casefold()),n)
         if n not in names:continue
         v=re.sub(r"[\s,.]","",v)
         if not v:v="0"
@@ -227,7 +252,7 @@ def current_plan_offer(op,key):
 
 
 def village_label(o):
-    return f"{o.get('player','?')} · {o['x']}|{o['y']}"
+    return f"{protected_text(o.get('player','?'))} · {o['x']}|{o['y']}"
 
 
 def village_error(uid,v,key=None):
@@ -278,7 +303,7 @@ def menu(uid):
     if uid in COORDINATORS:rows += [[btn("⚔️ Список офферов","offers:ro:list")]]
     return rows
 def fmt_offer(o):
-    lines=[f"⚔️ <b>Мой офф</b>","",f"Игрок: <b>{html.escape(o['player'])}</b>",f"Деревня: <b>{html.escape(o['village'])}</b>",f"Координаты: <code>{o['x']}|{o['y']}</code>",f"Раса: <b>{TRIBES.get(o['tribe_id'],'Неизвестно')}</b>",f"Арена: <b>{o['arena']}</b>","","<b>Войска:</b>"]
+    lines=[f"⚔️ <b>Мой офф</b>","",f"Игрок: <b>{protected_escape(o['player'])}</b>",f"Деревня: <b>{protected_escape(o['village'])}</b>",f"Координаты: <code>{o['x']}|{o['y']}</code>",f"Раса: <b>{TRIBES.get(o['tribe_id'],'Неизвестно')}</b>",f"Арена: <b>{o['arena']}</b>","","<b>Войска:</b>"]
     tr=o.get("army",{}).get("troops",{})
     lines += [f"{html.escape(n)} — {v:,}".replace(",", " ") for n,v in tr.items() if v]
     if not any(tr.values()):lines.append("—")
@@ -297,7 +322,7 @@ def coordinator_offer_list(cid):
     for uid,o in sorted(offers.items(),key=lambda kv:kv[1].get("player","").lower()):
         troops=o.get("army",{}).get("troops",{})
         total=sum(int(v) for v in troops.values())
-        name=html.escape(str(o.get("player","?")))
+        name=protected_escape(str(o.get("player","?")))
         rows.append([btn(f"{name} {o['x']}|{o['y']} · {total:,} войск".replace(","," "),f"offers:ro:view:{uid}")])
     rows.append([btn("⬅️ Меню","menu")])
     send(cid,f"⚔️ <b>Офф-деревни игроков</b>\nВсего деревень: {len(offers)}. Выберите деревню для просмотра армии.",rows)
@@ -316,7 +341,7 @@ def list_targets(cid):
 def show_target(cid,key):
     t=load(TARGETS).get(key)
     if not t:send(cid,"❌ Цель не найдена.");return
-    txt=f"🎯 <b>{html.escape(t['village'])}</b>\nКоординаты: <code>{key}</code>\nИгрок: <b>{html.escape(t['player'])}</b>\nАльянс: <b>{html.escape(target_alliance_name(t))}</b>\nНаселение: {t.get('population','—')}\nРаса: {TRIBES.get(t.get('tribe_id'),'Неизвестно')}\n\nТип: <b>{t.get('type','Не определено')}</b>\nВажность: <b>{t.get('priority',1)}/5</b>\nКомментарий: {html.escape(t.get('comment') or '—')}"
+    txt=f"🎯 <b>{protected_escape(t['village'])}</b>\nКоординаты: <code>{key}</code>\nИгрок: <b>{protected_escape(t['player'])}</b>\nАльянс: <b>{html.escape(target_alliance_name(t))}</b>\nНаселение: {t.get('population','—')}\nРаса: {TRIBES.get(t.get('tribe_id'),'Неизвестно')}\n\nТип: <b>{t.get('type','Не определено')}</b>\nВажность: <b>{t.get('priority',1)}/5</b>\nКомментарий: {protected_escape(t.get('comment') or '—')}"
     rows=[[btn("🏷 Тип",f"targettype:{key}"),btn("⭐ Важность",f"targetprio:{key}")],[btn("📝 Комментарий",f"targetcomment:{key}"),btn("🗑 Удалить",f"targetdelete:{key}")],[btn("⬅️ К списку","targets:list")]]
     if cid not in COORDINATORS:rows=[[btn("⬅️ К списку","targets:list")]]
     send(cid,txt,rows)
@@ -377,9 +402,9 @@ def wave_button(text,data,attack):
 
 
 def op_summary(op):
-    return (f"📝 <b>{html.escape(op['name'])}</b>\n"
+    return (f"📝 <b>{protected_escape(op['name'])}</b>\n"
             f"Статус: <b>{'ОПУБЛИКОВАНА' if op.get('status')=='published' else 'ЧЕРНОВИК'}</b>\n\n"+
-            (f"🏳️ Альянс целей: <b>{html.escape(op['enemy_alliance'])}</b>\n" if op.get("enemy_alliance") else "")+
+            (f"🏳️ Альянс целей: <b>{protected_escape(op['enemy_alliance'])}</b>\n" if op.get("enemy_alliance") else "")+
             f"🕐 Базовый приход: <code>{html.escape(op['arrival'])}</code>\n"
             f"🐎 Базовая скорость: <b>{op['base_speed']}</b>\n"
             f"👥 Офферов: <b>{len(op['offers'])}</b>\n"
@@ -443,10 +468,10 @@ def op_target_detail(cid,oid,key):
     if not owned_operation(cid,oid):send(cid,'⛔ Операция недоступна.');return
     op=load(OPERATIONS).get(oid)
     if not op or key not in op["targets"]:return
-    t=op["targets"][key]; lines=[f"🎯 <b>{html.escape(t['player'])} — {html.escape(t['village'])}</b>",f"<code>{key}</code> · {op_mode_name(t['mode'])}",""]
+    t=op["targets"][key]; lines=[f"🎯 <b>{protected_escape(t['player'])} — {protected_escape(t['village'])}</b>",f"<code>{key}</code> · {op_mode_name(t['mode'])}",""]
     for a in op["attacks"].values():
         if a["target_key"]==key:
-            lines.append(f"• {html.escape(a['offer_player'])}: <code>{a['arrival']}</code> · {a['waves']} волн")
+            lines.append(f"• {protected_escape(a['offer_player'])}: <code>{a['arrival']}</code> · {a['waves']} волн")
     rows=[[btn(f"⚔️ {a['offer_player']} · {a['arrival']}",f"oa:{oid}:{a['id']}")] for a in op["attacks"].values() if a["target_key"]==key]
     if op.get('status') in ('draft','published'):
         rows.append([btn('🗑 Убрать цель у всех офферов',f'otrmask:{oid}:{key}')])
@@ -457,7 +482,7 @@ def op_offer_detail(cid,oid,uid):
     if not owned_operation(cid,oid):send(cid,'⛔ Операция недоступна.');return
     op=load(OPERATIONS).get(oid)
     if not op or uid not in op["offers"]:return
-    o=op["offers"][uid]; lines=[f"👤 <b>{html.escape(o['player'])}</b>",f"Смещение: <b>{o['offset']:+d} сек</b>",""]
+    o=op["offers"][uid]; lines=[f"👤 <b>{protected_escape(o['player'])}</b>",f"Смещение: <b>{o['offset']:+d} сек</b>",""]
     lines.insert(1,WAVE_LEGEND)
     lines.append('🕐 Отправки по времени выхода: от раннего к позднему. Время сервера Travian.')
     rows=[]
@@ -465,7 +490,7 @@ def op_offer_detail(cid,oid,uid):
         if a["offer_id"]==uid:
             t=op["targets"][a["target_key"]]
             clock=departure.strftime('%d.%m.%Y %H:%M:%S') if departure else '⚠️ Время не рассчитано'
-            lines.append(f"• {op_mode_name(a['mode'])} <code>{a['target_key']}</code> {html.escape(t['player'])} — отправка <code>{clock}</code> · {a['waves']} волн")
+            lines.append(f"• {op_mode_name(a['mode'])} <code>{a['target_key']}</code> {protected_escape(t['player'])} — отправка <code>{clock}</code> · {a['waves']} волн")
             rows.append([wave_button(f"{op_mode_name(a['mode'])} · {a['target_key']} · {clock}",f"oa:{oid}:{a['id']}",a)])
     if op.get("status") in ("draft","published"):rows.append([btn("🗑 Убрать офф-деревню из операции",f"oormask:{oid}:{uid}")])
     rows += [[btn("⏱ Смещение оффера",f"oofferedit:{oid}:{uid}")],[btn("⬅️ К офферам",f"opoffers:{oid}")]];send(cid,"\n".join(lines),rows)
@@ -625,7 +650,7 @@ def op_store(ops, msg="Edit operation"):
                 a.pop("reminder_minute_sent_for",None)
             removed=[village_label(offer) for key,offer in old.get('offers',{}).items()
                      if op_owner(old,key)==uid and key not in op.get('offers',{})]
-            text=f"⚠️ <b>{html.escape(op['name'])}: план изменён!</b>"
+            text=f"⚠️ <b>{protected_escape(op['name'])}: план изменён!</b>"
             if removed:
                 text+='\nИз плана убраны офф-деревни: '+html.escape(', '.join(removed))+'. Не отправляйте войска по их прежним заданиям. Уже отправленные в игре войска не отозваны.'
             removed_targets=sorted({a['target_key'] for a in old_jobs.values()
@@ -715,7 +740,7 @@ def real_send_pages(op,oid):
         offer=op.get('offers',{}).get(attack.get('offer_id'),{})
         destination=f"{target['x']}|{target['y']}" if 'x' in target and 'y' in target else str(key)[:30]
         origin=f"{offer.get('x','?')}|{offer.get('y','?')}"
-        player=html.escape(str(offer.get('player') or attack.get('offer_player') or '?')[:40])
+        player=protected_escape(str(offer.get('player') or attack.get('offer_player') or '?')[:40])
         clock=departure.strftime('%d.%m %H:%M:%S') if departure else '⚠️ Время не рассчитано'
         mode=html.escape(str(op_mode_name(attack.get('mode','?')))[:40])
         text=(f'<b>{index}. {player}</b> · <code>{html.escape(origin)}</code> · '
@@ -724,7 +749,7 @@ def real_send_pages(op,oid):
               (' · ✅ Отправлено' if attack.get('sent_at') else '')+'\n')
         button=[wave_button(f'{index}. {origin} → {destination} · {int(attack.get("offset",0)):+d} сек',f'oa:{oid}:{aid}',attack)]
         if not groups or groups[-1][0]!=key:
-            heading='━━━━━━━━━━━━━━━━━━━━\n'+f'🎯 <b>Цель: {html.escape(destination)} — {html.escape(str(target.get("player") or "?")[:40])}</b>\n'
+            heading='━━━━━━━━━━━━━━━━━━━━\n'+f'🎯 <b>Цель: {html.escape(destination)} — {protected_escape(str(target.get("player") or "?")[:40])}</b>\n'
             groups.append((key,heading,[]))
         groups[-1][2].append((text,button))
     blocks=[]
@@ -747,7 +772,7 @@ def real_send_pages(op,oid):
 def show_real_sends(cid,oid,op,page=0,message_id=None):
     pages,total=real_send_pages(op,oid);page=max(0,min(int(page),len(pages)-1))
     body,rows=pages[page];buttons=list(rows)
-    text=('⚔️ <b>Реальные отправки: захват и уничтожение</b>\n'+html.escape(str(op.get('name','Операция'))[:40])+
+    text=('⚔️ <b>Реальные отправки: захват и уничтожение</b>\n'+protected_escape(str(op.get('name','Операция'))[:40])+
           '\nПо целям; внутри — по смещению оффера от минуса к плюсу.\n'+TIME_NOTE+
           f'\nВсего: {total} · Страница {page+1}/{len(pages)}\n\n'+body)
     nav=[]
@@ -773,7 +798,7 @@ def op_departures(cid,oid,page=0,message_id=None,real_only=False):
     action='opdepartures'
     page_size=5;pages=max(1,(len(jobs)+page_size-1)//page_size)
     page=max(0,min(int(page),pages-1))
-    lines=['🕐 <b>Все отправки по времени</b>',html.escape(str(op.get('name','Операция'))[:40]),
+    lines=['🕐 <b>Все отправки по времени</b>',protected_escape(str(op.get('name','Операция'))[:40]),
            'От самой ранней к самой поздней.',TIME_NOTE,WAVE_LEGEND,f'Всего: {len(jobs)} · Страница {page+1}/{pages}','']
     buttons=[]
     for index,(departure,aid,attack) in enumerate(jobs[page*page_size:(page+1)*page_size],page*page_size+1):
@@ -782,8 +807,8 @@ def op_departures(cid,oid,page=0,message_id=None,real_only=False):
         origin=f"{offer.get('x','?')}|{offer.get('y','?')}"
         destination=f"{target['x']}|{target['y']}" if 'x' in target and 'y' in target else str(attack.get('target_key','?'))
         clock=departure.strftime('%d.%m.%Y %H:%M:%S') if departure else '⚠️ Время не рассчитано'
-        player=html.escape(str(offer.get('player') or attack.get('offer_player') or '?')[:40])
-        target_player=html.escape(str(target.get('player') or '?')[:40])
+        player=protected_escape(str(offer.get('player') or attack.get('offer_player') or '?')[:40])
+        target_player=protected_escape(str(target.get('player') or '?')[:40])
         mode=html.escape(str(op_mode_name(attack.get('mode','?')))[:40])
         lines.extend([f'<b>{index}. {clock}</b>'+(' · ✅ Отправлено' if attack.get('sent_at') else ''),
                       f'👤 {player} · 🏘 <code>{html.escape(origin)}</code>',
@@ -814,7 +839,7 @@ def op_attack_view(cid,oid,aid):
     a=op["attacks"][aid];t=op["targets"][a["target_key"]];o=op["offers"][a["offer_id"]]
     departure,dist=op_travel(a,op)
     waves="\n".join(f"{i}. {html.escape(w.get('text','—'))}" for i,w in enumerate(a["wave_plan"],1))
-    msg=(f"⚔️ <b>{html.escape(o['player'])} → {html.escape(t['player'])}</b>\n"
+    msg=(f"⚔️ <b>{protected_escape(o['player'])} → {protected_escape(t['player'])}</b>\n"
          f"🎯 <code>{a['target_key']}</code> · {attack_caption(a)}\n"
          f"Приход: <code>{a['arrival']}</code>\n"
          f"Смещение: <b>{a['offset']:+d} сек</b>\n"
@@ -822,7 +847,7 @@ def op_attack_view(cid,oid,aid):
          f"Расстояние: {dist:.2f}\n"
          f"Отправление: <code>{departure.strftime('%d.%m.%Y %H:%M:%S') if departure else '—'}</code>\n\n"
          f"<b>Волны ({len(a['wave_plan'])}):</b>\n{waves}\n\n"
-         f"💬 {html.escape(a.get('comment') or '—')}")
+         f"💬 {protected_escape(a.get('comment') or '—')}")
     send(cid,msg,[[btn("⏱ Смещение",f"oedit:{oid}:{aid}:offset"),btn("🐎 Скорость",f"oedit:{oid}:{aid}:speed")],
         [btn("🏟 Арена",f"oedit:{oid}:{aid}:arena"),btn("🟡 Тип атаки",f"otypes:{oid}:{aid}")],
         [btn("🌊 Волны",f"owaves:{oid}:{aid}"),btn("💬 Комментарий",f"oedit:{oid}:{aid}:comment")],
@@ -842,7 +867,7 @@ def op_offer_edit_menu(cid,oid,ouid):
     op=load(OPERATIONS).get(oid)
     if not op or ouid not in op["offers"]:return
     o=op["offers"][ouid]
-    send(cid,f"👥 <b>{html.escape(o['player'])}</b>\nОбщее смещение: {o['offset']:+d} сек\n\nИзменение перезапишет смещение <b>всех</b> отправок этого оффера.",
+    send(cid,f"👥 <b>{protected_escape(o['player'])}</b>\nОбщее смещение: {o['offset']:+d} сек\n\nИзменение перезапишет смещение <b>всех</b> отправок этого оффера.",
          [[btn("⏱ Изменить смещение всех",f"obulk:{oid}:offer:{ouid}")],[btn("⬅️ Офферы",f"opoffers:{oid}")]])
 
 def op_all_edit_menu(cid,oid):
@@ -876,7 +901,7 @@ def op_remove_target(cid,oid,key,token=None):
     signature=target_removal_token(op,key)
     if token is None or token!=signature:
         count=len({a.get('offer_id') for a in attacks.values()})
-        text=('🗑 <b>Убрать цель у всех офферов?</b>\n'+html.escape(target.get('player',''))+' — '+html.escape(target.get('village',''))+
+        text=('🗑 <b>Убрать цель у всех офферов?</b>\n'+protected_escape(target.get('player',''))+' — '+protected_escape(target.get('village',''))+
               f' <code>{html.escape(key)}</code>\nБудут удалены все отправки на эту деревню: <b>{len(attacks)}</b>, офф-деревень: <b>{count}</b>.'+
               '\nЦель останется в общей базе. Остальные цели, офферы и другие операции сохранятся. Уже отправленные в игре войска это действие не отзывает.')
         if len(op['targets'])==1:text+='\nЭто последняя цель: в операции не останется заданий.'
@@ -1074,8 +1099,8 @@ def spam_wave_units(text):
         m=re.fullmatch(r"(\d+)\s+(.+)",part)
         if not m:return None
         count=int(m[1]);unit=m[2].strip()
-        if re.fullmatch(r"катапульт[аы]?|катапульт|огненн\w* катапульт\w*|требушет\w*|камнем[её]т\w*|баллист\w*",unit):catapults+=count
-        elif re.fullmatch(r"пехот\w*|любых юнитов|люб\w* воин\w*|легионер\w*|преториан\w*|империан\w*|дубинщик\w*|копейщик\w*|топорщик\w*|фаланг\w*|мечник\w*|раб\w*|страж\w* аш|воин\w* хопеш|на[её]мник\w*|лучник\w*|гоплит\w*|страж\w*|щитонос\w*",unit):infantry+=count
+        if re.fullmatch(r"catapults?|fire catapults?|trebuchets?|stone catapults?|ballistae?|катапульт[аы]?|катапульт|огненн\w* катапульт\w*|требушет\w*|камнем[её]т\w*|баллист\w*",unit):catapults+=count
+        elif re.fullmatch(r"infantry|units of any type|any units|legionnaires?|praetorians?|imperians?|clubswingers?|spearmen|axemen|phalanxes?|swordsmen|slave militia|ash wardens?|khopesh warriors?|mercenar(?:y|ies)|bowmen|hoplites?|sentinels?|shieldsmen|пехот\w*|любых юнитов|люб\w* воин\w*|легионер\w*|преториан\w*|империан\w*|дубинщик\w*|копейщик\w*|топорщик\w*|фаланг\w*|мечник\w*|раб\w*|страж\w* аш|воин\w* хопеш|на[её]мник\w*|лучник\w*|гоплит\w*|страж\w*|щитонос\w*",unit):infantry+=count
         else:return None
     return infantry,catapults
 
@@ -1179,7 +1204,7 @@ def send_save_reminders():
             marker=start.isoformat()+'|'+str(point)
             if current.timestamp()<start.timestamp()-300 or same_time_marker(selection.get('sent_for'),marker):continue
             oid=selection['oid'];aid=selection['aid']
-            text=(f"🔔 <b>Пора подготовить сейв армии</b>\n{html.escape(op.get('name','Операция'))}\n"
+            text=(f"🔔 <b>Пора подготовить сейв армии</b>\n{protected_escape(op.get('name','Операция'))}\n"
                   f"🏘 Из: <b>{offer['x']}|{offer['y']}</b> → <b>{point[0]}|{point[1]}</b>\n"
                   f"Отправить: <b>{start.strftime('%d.%m.%Y %H:%M:%S')}</b> (время Travian)\n"
                   f"Вернуться: <b>{back.strftime('%d.%m %H:%M:%S')}</b> — за минуту до реальной атаки.\n"
@@ -1198,7 +1223,7 @@ def personal_support(cid,uid,oid,kind="save",aid=None):
     buttons=[]
     if real:
         departure=op_travel(real,op)[0]
-        lines=[f"🛡 <b>Сейв-точки · {html.escape(op['name'])}</b>" if kind=="save" else f"💡 <b>Спам · {html.escape(op['name'])}</b>",
+        lines=[f"🛡 <b>Сейв-точки · {protected_escape(op['name'])}</b>" if kind=="save" else f"💡 <b>Спам · {protected_escape(op['name'])}</b>",
                f"Офф-деревня: <b>{html.escape(village_label(op['offers'][real['offer_id']]))}</b>",
                f"Реальная атака: <code>{html.escape(real['target_key'])}</code>",
                f"Отправка: <b>{departure.strftime('%d.%m.%Y %H:%M:%S')}</b> (время Travian)",""]
@@ -1246,7 +1271,7 @@ def personal_op(cid,uid,oid,message_id=None):
     pending=[(op_travel(a,op)[0],a) for a in jobs if not a.get("sent_at")]
     future=[(dt,a) for dt,a in pending if dt and dt.timestamp()>current.timestamp()]
     overdue=[(dt,a) for dt,a in pending if dt and dt.timestamp()<=current.timestamp()]
-    lines=[f"⚔️ <b>{html.escape(op['name'])}</b>",
+    lines=[f"⚔️ <b>{protected_escape(op['name'])}</b>",
            "Автор: "+creator_tag(op),
            f"Готовность: {'✅ подтверждена' if op.get('ready',{}).get(str(uid)) else '⏳ не подтверждена'}",
            f"Отправлено: <b>{done} из {len(jobs)}</b>",""]
@@ -1286,12 +1311,12 @@ def personal_job(cid,uid,oid,aid):
     if not a or op_owner(op,a["offer_id"])!=str(uid):return
     departure,dist=op_travel(a,op)
     waves="\n".join(f"{i}. {html.escape(w.get('text','—'))}" for i,w in enumerate(a.get("wave_plan",[]),1))
-    msg=(f"🎯 <b>{html.escape(op['name'])} · {a['target_key']}</b>\n"
+    msg=(f"🎯 <b>{protected_escape(op['name'])} · {a['target_key']}</b>\n"
          f"{attack_caption(a)}\nОфф-деревня: <b>{html.escape(village_label(op['offers'][a['offer_id']]))}</b>\n"
          f"Отправление: <code>{departure.strftime('%d.%m.%Y %H:%M:%S') if departure else '—'}</code>\n"
          f"Прибытие: <code>{a['arrival']}</code>\n"
          f"Арена: {a['arena']} · Скорость: {a['speed']} · Расстояние: {dist:.2f}\n\n"
-         f"<b>Волны:</b>\n{waves}\n\n💬 {html.escape(a.get('comment') or '—')}\n"
+         f"<b>Волны:</b>\n{waves}\n\n💬 {protected_escape(a.get('comment') or '—')}\n"
          f"Статус: {'✅ Отправлено' if a.get('sent_at') else '⏳ Ожидает'}")
     target=op["targets"][a["target_key"]]
     link=(f"https://ts8.x1.asia.travian.com/build.php?id=39&tt=2"
@@ -1305,7 +1330,7 @@ def operation_progress(cid,oid):
     if not owned_operation(cid,oid):send(cid,'⛔ Операция недоступна.');return
     op=load(OPERATIONS).get(oid)
     if not op:return
-    lines=[f"📊 <b>{html.escape(op['name'])}</b>"]
+    lines=[f"📊 <b>{protected_escape(op['name'])}</b>"]
     for uid,o in op["offers"].items():
         jobs=[a for a in personal_jobs(op,op_owner(op,uid)) if a["offer_id"]==uid]
         done=sum(bool(a.get("sent_at")) for a in jobs)
@@ -1334,7 +1359,7 @@ def send_reminders():
             for offer_uid,jobs in grouped.items():
                 jobs.sort(key=lambda item:(item[0].timestamp(),str(item[1]["id"])))
                 heading="🚨 Отправки в ближайшую минуту" if threshold==60 else "⏰ Отправки в ближайшие 5 минут"
-                lines=[f"<b>{html.escape(op['name'])}: {heading}</b>"]
+                lines=[f"<b>{protected_escape(op['name'])}: {heading}</b>"]
                 buttons=[]
                 for departure,a,marker in jobs:
                     target=op["targets"].get(a["target_key"])
@@ -1399,9 +1424,9 @@ def handle_message(m):
             error=village_error(uid,v,d.get('key'))
             if error:send(cid,'❌ '+error);return
             if d.get('key') and not owns_offer(uid,d['key']):state(uid);send(cid,'Деревня недоступна.');return
-            state(uid,"reg_arena",{"village":v,"key":d.get('key')});send(cid,f"✅ Найдено: <b>{html.escape(v['player'])}</b> — {html.escape(v['village'])}\nРаса: <b>{TRIBES.get(v['tribe_id'])}</b>\n\nВведите уровень арены от <b>0</b> до <b>20</b>.");return
+            state(uid,"reg_arena",{"village":v,"key":d.get('key')});send(cid,f"✅ Найдено: <b>{protected_escape(v['player'])}</b> — {protected_escape(v['village'])}\nРаса: <b>{TRIBES.get(v['tribe_id'])}</b>\n\nВведите уровень арены от <b>0</b> до <b>20</b>.");return
         d={"village":v};state(uid,"target_type",d)
-        send(cid,f"🎯 <b>Новая цель</b>\n{html.escape(v['player'])} — {html.escape(v['village'])} <code>{v['x']}|{v['y']}</code>\nАльянс: <b>{html.escape(target_alliance_name(v))}</b>\n\nВыберите тип:",[[btn(x,f"newtype:{x}")] for x in TARGET_TYPES]);return
+        send(cid,f"🎯 <b>Новая цель</b>\n{protected_escape(v['player'])} — {protected_escape(v['village'])} <code>{v['x']}|{v['y']}</code>\nАльянс: <b>{protected_escape(target_alliance_name(v))}</b>\n\nВыберите тип:",[[btn(x,f"newtype:{x}")] for x in TARGET_TYPES]);return
     if step=="reg_arena":
         if not text.isdigit() or not 0<=int(text)<=20:send(cid,"❌ Арена должна быть числом 0–20.");return
         d["arena"]=int(text);state(uid,"reg_army",d);v=d["village"]
@@ -1594,7 +1619,7 @@ def callback(c):
         ok=0;failed=[]
         for ouid in op_members(op):
             try:
-                send(int(ouid),f"📢 <b>{html.escape(op['name'])} опубликована!</b>\nВаш персональный план готов.",[[btn("📋 Открыть план",f"mine:op:{oid}")]])
+                send(int(ouid),f"📢 <b>{protected_escape(op['name'])} опубликована!</b>\nВаш персональный план готов.",[[btn("📋 Открыть план",f"mine:op:{oid}")]])
                 ok+=1
             except Exception as e:failed.append(ouid);print("publish delivery error",ouid,repr(e),flush=True)
         send(cid,f"📢 Рассылка завершена: {ok} доставлено, {len(failed)} ошибок."+("\nНе доставлено: "+", ".join(failed) if failed else ""));show_op(cid,oid);return
@@ -1878,6 +1903,7 @@ def main():
         try:send_reminders()
         except Exception as e:print("reminder loop error",repr(e),flush=True)
 if __name__=="__main__":main()
+
 
 
 
