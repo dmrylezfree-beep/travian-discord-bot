@@ -923,7 +923,17 @@ class Bot:
                 if bits[0]=='booklanguage':
                     self.language_menu(uid,topic);return
                 if bits[0]=='booklang':
-                    self.set_language(uid,bits[1]);self.booking_menu(topic,uid);return
+                    self.set_language(uid,bits[1])
+                    labels={'ru':'✅ Язык выбран: Русский','en':'✅ Language selected: English','ja':'✅ 言語を日本語に設定しました'}
+                    rows=[[button('➕ Забронировать координаты','bookadd')],
+                          [button('📋 Все брони','booklist:0'),button('🗑 Удалить бронь','bookremove:0')],
+                          [button('🌐 Язык / Language / 言語','booklanguage')]]
+                    if msg.get('message_id'):
+                        self.call('editMessageText',chat_id=GROUP,message_id=msg['message_id'],
+                                  text=labels[bits[1]],parse_mode='HTML',
+                                  reply_markup={'inline_keyboard':translated_rows(rows,bits[1])})
+                    else:self.booking_send(topic,labels[bits[1]],rows)
+                    self.booking_menu(topic,uid);return
                 if bits[0] in ('booklist','bookremove'):
                     self.booking_menu(topic,uid,int(bits[1]) if len(bits)>1 else 0,bits[0]=='bookremove');return
                 if action=='bookadd':
