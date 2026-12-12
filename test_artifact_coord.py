@@ -222,6 +222,37 @@ class PlannerTests(unittest.TestCase):
                 validate_point(p)
 
 
+class LanguageTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.calls=[]
+        self.bot=Bot(Path(self.tmp.name)/'test.sqlite',lambda m,**kw:self.calls.append((m,kw)),clock=lambda:NOW,world=object());self.addCleanup(self.bot.db.close)
+    def test_private_menus_buttons_help_and_errors_are_translated(self):
+        import re
+        for lang in ('en','ja'):
+            self.bot.set_language(OWNER,lang)
+            for method in (self.bot.menu,self.bot.help,self.bot.type_menu,self.bot.configure):
+                method(OWNER)
+                payload=self.calls[-1][1];self.assertFalse(re.search('[А-Яа-яЁё]',json.dumps(payload,ensure_ascii=False)),payload)
+            self.bot.send(OWNER,'Можно удалить только свою бронь.')
+            self.assertFalse(re.search('[А-Яа-яЁё]',self.calls[-1][1]['text']))
+    def test_group_language_choice_persists_and_does_not_change_others(self):
+        for uid,lang in ((1,'en'),(2,'ja')):
+            self.bot.handle({'callback_query':{'id':'cb','data':'art:booklang:'+lang,'from':{'id':uid},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':9}}})
+            self.assertEqual(self.bot.get(f'language:{uid}'),lang)
+            self.assertEqual(self.calls[-1][1]['message_thread_id'],9)
+        self.assertEqual(self.bot.get('language:1'),'en')
+        self.bot.send(1,'Броней пока нет.');self.assertEqual(self.calls[-1][1]['text'],'No bookings yet.')
+        self.bot.send(2,'Броней пока нет.');self.assertEqual(self.calls[-1][1]['text'],'予約はまだありません。')
+    def test_all_catalog_strings_and_localized_inputs(self):
+        import re
+        from artifact_coord_bot import TRANSLATIONS,translate
+        for text in TRANSLATIONS:
+            for lang in ('en','ja'):
+                self.assertFalse(re.search('[А-Яа-яЁё]',translate(text,lang)),(text,lang))
+        self.assertEqual(parse_points('cavalry 74 17')[0]['kind'],'horse')
+        self.assertEqual(parse_points('宝物庫＋英雄20 74 17')[0]['treasury'],20)
+        self.assertEqual(parse_targets('25 38; 小; Test; 1')[0]['size'],'small')
+
 class BookingTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.calls=[]
@@ -539,4 +570,5 @@ class BotTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
