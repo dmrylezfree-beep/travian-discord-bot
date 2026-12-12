@@ -7,6 +7,17 @@ sys.path.append('/opt/travian-discord-bot')
 import requests
 import defence_requests as defence
 class AllianceOpsEnglishTests(unittest.TestCase):
+ def test_language_choice_persists_per_user_and_preserves_russian_user_names(self):
+  import alliance_ops_bot as o
+  import tempfile
+  with tempfile.TemporaryDirectory() as tmp,patch.object(o,'DATA',Path(tmp)),patch.object(o,'ensure'),patch.object(o,'send'),patch.object(o,'start'),patch.object(o,'api'):
+   self.assertIn('language',str(o.menu(1)))
+   o.callback({'id':'fixture','from':{'id':1},'message':{'chat':{'id':1,'type':'private'}},'data':'language:ru'})
+   self.assertEqual(o.interface_language(1),'ru');self.assertEqual(o.interface_language(2),'en')
+   p=o.interface_payload({'chat_id':1,'text':'Игрок: '+o.protected_escape('Мечник')})
+   self.assertEqual(p['text'],'Игрок: Мечник')
+   o.callback({'id':'fixture','from':{'id':1},'message':{'chat':{'id':1,'type':'private'}},'data':'language:en'})
+   self.assertEqual(o.interface_language(1),'en')
  def test_output_boundary_translates_buttons_but_preserves_callback_and_user_text(self):
   import alliance_ops_bot as o
   user=o.protected_escape('Столица <Мечник>')

@@ -26,6 +26,19 @@ def english_payload(payload):
         payload['reply_markup']={**markup,'inline_keyboard':[[{**b,'text':english_ui(b['text'])} for b in row] for row in markup['inline_keyboard']]}
     return payload
 
+def interface_language(uid):
+    return load(DATA/'languages.json').get(str(uid),'en')
+
+def interface_payload(payload):
+    if interface_language(payload.get('chat_id'))=='en':return english_payload(payload)
+    payload=dict(payload)
+    def clean(text):return str(text).replace('\ue000','').replace('\ue001','')
+    if isinstance(payload.get('text'),str):payload['text']=clean(payload['text'])
+    markup=payload.get('reply_markup')
+    if isinstance(markup,dict) and 'inline_keyboard' in markup:
+        payload['reply_markup']={**markup,'inline_keyboard':[[{**b,'text':clean(b['text'])} for b in row] for row in markup['inline_keyboard']]}
+    return payload
+
 
 TELEGRAM_PROXY_URL = os.environ.get("TELEGRAM_PROXY_URL")
 TELEGRAM_PROXIES = {"https": TELEGRAM_PROXY_URL} if TELEGRAM_PROXY_URL else None
@@ -182,7 +195,7 @@ def village_at(x,y):
 
 def api(method,payload=None):
     if method in ("sendMessage","editMessageText","editMessageReplyMarkup","answerCallbackQuery"):
-        payload=english_payload(payload or {})
+        payload=interface_payload(payload or {})
     r=requests.post(f"https://api.telegram.org/bot{TOKEN}/{method}",json=payload or {},timeout=40,proxies=TELEGRAM_PROXIES);r.raise_for_status()
     d=r.json()
     if not d.get("ok"):raise RuntimeError(d)
@@ -301,6 +314,7 @@ def menu(uid):
           [btn("⚔️ Мои операции","ops:list"),btn("📝 Создать операцию","ops:new")]]
     rows += [[btn("🎯 База целей","targets:list"),btn("➕ Добавить цель","targets:add")]]
     if uid in COORDINATORS:rows += [[btn("⚔️ Список офферов","offers:ro:list")]]
+    rows.append([btn('🌐 Язык / Language','language')])
     return rows
 def fmt_offer(o):
     lines=[f"⚔️ <b>Мой офф</b>","",f"Игрок: <b>{protected_escape(o['player'])}</b>",f"Деревня: <b>{protected_escape(o['village'])}</b>",f"Координаты: <code>{o['x']}|{o['y']}</code>",f"Раса: <b>{TRIBES.get(o['tribe_id'],'Неизвестно')}</b>",f"Арена: <b>{o['arena']}</b>","","<b>Войска:</b>"]
@@ -1554,6 +1568,14 @@ def callback(c):
     parts=x.split(':');action=parts[0]
     if action in OP_MANAGEMENT_ACTIONS and (len(parts)<2 or not owned_operation(uid,parts[1])):
         send(cid,'⛔ Операция недоступна.');return
+    if x=='language':
+        send(cid,'🌐 Выберите язык / Choose language',[[btn('🇷🇺 Русский','language:ru'),btn('🇬🇧 English','language:en')],[btn('⬅️ Меню','menu')]])
+        return
+    if x in ('language:ru','language:en'):
+        language=x.split(':')[1];languages=load(DATA/'languages.json');languages[str(uid)]=language;save(DATA/'languages.json',languages)
+        send(cid,'✅ Language selected: English' if language=='en' else '✅ Выбран русский язык.')
+        start(cid,uid)
+        return
     if x=="menu":state(uid);start(cid,uid);return
     if x=="offers:ro:list":
         if uid not in COORDINATORS:return
