@@ -853,6 +853,8 @@ class Bot:
         session=self.db.execute('SELECT * FROM booking_sessions WHERE uid=?',(uid,)).fetchone()
         if not cb and not command and (not session or session['topic']!=topic or self.clock()-session['created']>1800):return
         if cb:self.call('answerCallbackQuery',callback_query_id=cb['id'])
+        display_name=('@'+str(sender['username'])) if sender.get('username') else str(sender.get('first_name') or uid)
+        with self.db:self.db.execute('UPDATE bookings SET name=? WHERE owner=?',(display_name[:80],uid))
         try:
             if cb:
                 action=action[4:];bits=action.split(':')
@@ -860,7 +862,7 @@ class Bot:
                     self.booking_menu(topic,uid,int(bits[1]) if len(bits)>1 else 0,bits[0]=='bookremove');return
                 if action=='bookadd':
                     with self.db:self.db.execute('INSERT OR REPLACE INTO booking_sessions VALUES(?,?,?)',(uid,topic,self.clock()))
-                    self.booking_send(topic,f'<a href="tg://user?id={uid}">{esc(sender.get("first_name","Участник"))}</a>, введите координаты артефактов, например:\n<code>25 38\n-12 9</code>\nФормат: X Y, два числа через пробел. Каждую следующую пару вводите с новой строки. Проверки деревни по карте нет. /cancel — отмена.',force=True);return
+                    self.booking_send(topic,f'<a href="tg://user?id={uid}">{esc(display_name)}</a>, введите координаты артефактов, например:\n<code>25 38\n-12 9</code>\nФормат: X Y, два числа через пробел. Каждую следующую пару вводите с новой строки. Проверки деревни по карте нет. /cancel — отмена.',force=True);return
                 if bits[0]=='bookdel':
                     row=self.db.execute('SELECT * FROM bookings WHERE id=?',(int(bits[1]),)).fetchone()
                     if not row:raise ValueError('Эта бронь уже удалена.')
@@ -875,7 +877,7 @@ class Bot:
             if command and command[0]=='/book':
                 if len(parts)<2:raise ValueError('Пример: /book 25 38 -12 9')
                 text=parts[1]
-            pairs=coordinate_list(text);name=str(sender.get('first_name') or uid)[:80]
+            pairs=coordinate_list(text);name=display_name[:80]
             with self.db:
                 existing={(r['x'],r['y']):r for r in self.db.execute('SELECT * FROM bookings')}
                 conflicts=[existing[p] for p in pairs if p in existing and existing[p]['owner']!=uid]
