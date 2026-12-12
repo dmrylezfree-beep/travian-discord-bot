@@ -863,11 +863,46 @@ class Bot:
         if page:nav.append(button('⬅️',f'{action}:{page-1}'))
         if page+1<pages:nav.append(button('➡️',f'{action}:{page+1}'))
         if nav:rows.append(nav)
-        rows.append([button('🌐 Язык / Language / 言語','booklanguage')])
         rows.extend([[button('➕ Забронировать координаты','bookadd')],
                      [button('📋 Все брони','booklist:0'),button('🗑 Удалить бронь','bookremove:0')],
-                     [{'text':'📍 Регистрация и задания','url':f'https://t.me/{USERNAME}?start=register'}]])
-        self.booking_send(topic,'\n'.join(lines),rows)
+                     [button('🌐 Язык / Language / 言語','booklanguage')]])
+        if not deleting and page==0:self.booking_pinned_menu(topic,'\n'.join(lines),rows)
+        else:self.booking_send(topic,'\n'.join(lines),rows)
+
+    def booking_pinned_menu(self, topic, text, rows):
+        key=f'booking_menu_pin:{topic}'
+        message_id=self.get(key)
+        content={'text':translate(text,self.ui_language),'rows':translated_rows(rows,self.ui_language)}
+        if message_id and self.get(key+':content')==content:
+            try:self.call('pinChatMessage',chat_id=GROUP,message_id=message_id,disable_notification=True)
+            except ApiError as error:
+                if error.code!=400:raise
+                message_id=None
+            else:return
+        if message_id:
+            try:
+                self.call('editMessageText',chat_id=GROUP,message_id=message_id,
+                          text=translate(text,self.ui_language),parse_mode='HTML',
+                          reply_markup={'inline_keyboard':translated_rows(rows,self.ui_language)})
+            except ApiError as error:
+                if error.code!=400:raise
+            else:
+                self.call('pinChatMessage',chat_id=GROUP,message_id=message_id,disable_notification=True)
+                with self.db:self.put(key+':content',content)
+                return
+        result=self.booking_send(topic,text,rows)
+        if not isinstance(result,dict) or not result.get('message_id'):return
+        message_id=result['message_id']
+        try:self.call('pinChatMessage',chat_id=GROUP,message_id=message_id,disable_notification=True)
+        except ApiError as error:
+            logging.warning('Could not pin booking menu (code %s). Check bot pin permissions.',error.code)
+            return
+        previous=self.get(key)
+        with self.db:
+            self.put(key,message_id);self.put(key+':content',content)
+        if previous and previous!=message_id:
+            try:self.call('unpinChatMessage',chat_id=GROUP,message_id=previous)
+            except ApiError:pass
 
     def booking_handle(self, uid, sender, msg, cb=None):
         topic=msg.get('message_thread_id',0)
@@ -1272,5 +1307,6 @@ if __name__ == '__main__':
     except Exception as error:
         logging.error('Coordinator stopped: %s', type(error).__name__)
         raise SystemExit(1)
+
 
 

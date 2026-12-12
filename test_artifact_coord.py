@@ -239,7 +239,7 @@ class LanguageTests(unittest.TestCase):
         for uid,lang in ((1,'en'),(2,'ja')):
             self.bot.handle({'callback_query':{'id':'cb','data':'art:booklang:'+lang,'from':{'id':uid},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':9}}})
             self.assertEqual(self.bot.get(f'language:{uid}'),lang)
-            self.assertEqual(self.calls[-1][1]['message_thread_id'],9)
+            self.assertEqual(next(kw for m,kw in reversed(self.calls) if m=='sendMessage')['message_thread_id'],9)
         self.assertEqual(self.bot.get('language:1'),'en')
         self.bot.send(1,'Броней пока нет.');self.assertEqual(self.calls[-1][1]['text'],'No bookings yet.')
         self.bot.send(2,'Броней пока нет.');self.assertEqual(self.calls[-1][1]['text'],'予約はまだありません。')
@@ -252,6 +252,26 @@ class LanguageTests(unittest.TestCase):
         self.assertEqual(parse_points('cavalry 74 17')[0]['kind'],'horse')
         self.assertEqual(parse_points('宝物庫＋英雄20 74 17')[0]['treasury'],20)
         self.assertEqual(parse_targets('25 38; 小; Test; 1')[0]['size'],'small')
+
+class PinnedBookingMenuTests(unittest.TestCase):
+    def test_menu_has_language_last_no_private_link_and_edits_same_pin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            calls=[]
+            def api(method,**kw):
+                calls.append((method,kw));return {'message_id':42} if method=='sendMessage' else True
+            b=Bot(Path(tmp)/'test.sqlite',api)
+            try:
+                b.booking_menu(TOPIC,OWNER)
+                send=next(kw for m,kw in calls if m=='sendMessage');rows=send['reply_markup']['inline_keyboard']
+                self.assertEqual(rows[-1][0]['callback_data'],'art:booklanguage')
+                self.assertFalse(any('url' in button for row in rows for button in row))
+                self.assertEqual(b.get(f'booking_menu_pin:{TOPIC}'),42)
+                self.assertTrue(any(m=='pinChatMessage' for m,kw in calls));calls.clear()
+                b.booking_menu(TOPIC,OWNER);self.assertFalse(any(m=='sendMessage' for m,kw in calls))
+                with b.db:b.db.execute('INSERT INTO bookings(x,y,owner,name,created) VALUES(1,2,?,?,0)',(OWNER,'@owner'))
+                b.booking_menu(TOPIC,OWNER);edit=next(kw for m,kw in calls if m=='editMessageText');self.assertEqual(edit['message_id'],42);self.assertIn('1/2',edit['text'])
+                calls.clear();b.booking_menu(TOPIC,OWNER,deleting=True);self.assertFalse(any(m=='pinChatMessage' for m,kw in calls))
+            finally:b.db.close()
 
 class BookingTests(unittest.TestCase):
     def setUp(self):
@@ -463,7 +483,7 @@ class BotTests(unittest.TestCase):
         before = len(self.calls)
         self.bot.handle({'message': {'chat': {'id': GROUP, 'type': 'supergroup'}, 'message_thread_id': 9, 'text': '/art', 'from': {'id': 123}}})
         self.assertGreater(len(self.calls), before)
-        self.assertEqual(self.calls[-1][1]['message_thread_id'],9)
+        self.assertEqual(next(kw for m,kw in reversed(self.calls) if m=='sendMessage')['message_thread_id'],9)
 
     def test_quick_registration_without_nick(self):
         self.bot.callback(1,'choose:horse:0')
@@ -570,5 +590,6 @@ class BotTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
 
