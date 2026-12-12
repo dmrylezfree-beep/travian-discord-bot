@@ -827,7 +827,7 @@ class Bot:
         records=list(self.db.execute('SELECT * FROM bookings ORDER BY id'))
         if deleting:records=[r for r in records if r['owner']==uid or self.admin(uid)]
         pages=max(1,(len(records)+9)//10);page=max(0,min(page,pages-1));rows=[]
-        lines=['<b>🏺 Бронь координат артефактов</b>',f'Всего: {len(records)} · Страница {page+1}/{pages}']
+        lines=['<b>🏺 Бронь координат артефактов</b>','Ввод: X Y через пробел, например <code>25 38</code>. Несколько пар — с новой строки.',f'Всего: {len(records)} · Страница {page+1}/{pages}']
         for r in records[page*10:(page+1)*10]:
             lines.append(f'<code>{r["x"]}/{r["y"]}</code> — <a href="tg://user?id={r["owner"]}">{esc(r["name"])}</a>')
             if deleting:rows.append([button(f'🗑 {r["x"]}/{r["y"]}',f'bookdel:{r["id"]}')])
@@ -860,7 +860,7 @@ class Bot:
                     self.booking_menu(topic,uid,int(bits[1]) if len(bits)>1 else 0,bits[0]=='bookremove');return
                 if action=='bookadd':
                     with self.db:self.db.execute('INSERT OR REPLACE INTO booking_sessions VALUES(?,?,?)',(uid,topic,self.clock()))
-                    self.booking_send(topic,f'<a href="tg://user?id={uid}">{esc(sender.get("first_name","Участник"))}</a>, введите координаты артефактов, например:\n<code>25/38\n-12/9</code>\nМожно несколько координат. Проверки деревни по карте нет. /cancel — отмена.',force=True);return
+                    self.booking_send(topic,f'<a href="tg://user?id={uid}">{esc(sender.get("first_name","Участник"))}</a>, введите координаты артефактов, например:\n<code>25 38\n-12 9</code>\nФормат: X Y, два числа через пробел. Каждую следующую пару вводите с новой строки. Проверки деревни по карте нет. /cancel — отмена.',force=True);return
                 if bits[0]=='bookdel':
                     row=self.db.execute('SELECT * FROM bookings WHERE id=?',(int(bits[1]),)).fetchone()
                     if not row:raise ValueError('Эта бронь уже удалена.')
@@ -873,7 +873,7 @@ class Bot:
                 with self.db:self.db.execute('DELETE FROM booking_sessions WHERE uid=?',(uid,))
                 self.booking_menu(topic,uid);return
             if command and command[0]=='/book':
-                if len(parts)<2:raise ValueError('Пример: /book 25/38 -12/9')
+                if len(parts)<2:raise ValueError('Пример: /book 25 38 -12 9')
                 text=parts[1]
             pairs=coordinate_list(text);name=str(sender.get('first_name') or uid)[:80]
             with self.db:
@@ -1186,7 +1186,7 @@ def main():
         raise RuntimeError('Existing webhook: polling not started')
     bot = Bot(root / 'coordinator.sqlite', api)
     api('setMyCommands', commands=[{'command': 'start', 'description': 'Меню координатора артефактов'},
-                                   {'command': 'book', 'description': 'Бронь координат: /book 25/38 -12/9'},
+                                   {'command': 'book', 'description': 'Бронь координат: /book 25 38 -12 9'},
                                    {'command': 'art', 'description': 'Меню артефактов'},
                                    {'command': 'cancel', 'description': 'Отменить ввод'},
                                    {'command': 'id', 'description': 'Мой Telegram ID'}])
