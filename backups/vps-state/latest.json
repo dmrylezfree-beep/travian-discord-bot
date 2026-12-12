@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-12T14:12:24.391452+00:00",
+  "created_at": "2026-12-12T15:12:28.988917+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -1430,6 +1430,22 @@
         "telegram_id": 2126224388,
         "username": "",
         "first_name": "Михаил",
+        "race": null,
+        "villages": [],
+        "substitutes": [],
+        "state": null,
+        "private_chat_id": null,
+        "private_notifications": true,
+        "hero_inventory": {
+          "standards": [],
+          "boots": [],
+          "maps": []
+        }
+      },
+      "561621847": {
+        "telegram_id": 561621847,
+        "username": "mifikus91",
+        "first_name": "Евгений",
         "race": null,
         "villages": [],
         "substitutes": [],
@@ -9642,6 +9658,149 @@
       }
     },
     "data/alliance_ops/operations.json": {
+      "5ce98bf1ffc04c30": {
+        "arrival": "15.12.2026 20:00:00",
+        "arrival_iso": "2026-12-15T20:00:00+00:00",
+        "attacks": {
+          "1": {
+            "arena": 0,
+            "arrival": "15.12.2026 20:00:00",
+            "arrival_iso": "2026-12-15T20:00:00+00:00",
+            "comment": "",
+            "id": "1",
+            "mode": "spam",
+            "offer_id": "317595036",
+            "offer_player": "RyLeZ",
+            "offset": 0,
+            "speed": 3,
+            "target_key": "22|146",
+            "wave_plan": [
+              {
+                "text": "19 любых юнитов + 1 катапульта"
+              },
+              {
+                "text": "19 любых юнитов + 1 катапульта"
+              }
+            ],
+            "waves": 2
+          },
+          "2": {
+            "arena": 0,
+            "arrival": "15.12.2026 20:00:00",
+            "arrival_iso": "2026-12-15T20:00:00+00:00",
+            "comment": "",
+            "id": "2",
+            "mode": "spam",
+            "offer_id": "317595036",
+            "offer_player": "RyLeZ",
+            "offset": 0,
+            "speed": 3,
+            "target_key": "26|143",
+            "wave_plan": [
+              {
+                "text": "19 любых юнитов + 1 катапульта"
+              },
+              {
+                "text": "19 любых юнитов + 1 катапульта"
+              },
+              {
+                "text": "19 любых юнитов + 1 катапульта"
+              },
+              {
+                "text": "19 любых юнитов + 1 катапульта"
+              }
+            ],
+            "waves": 4
+          }
+        },
+        "base_speed": 3,
+        "comment": "",
+        "created_at": "2026-12-12T14:32:23+00:00",
+        "created_by": 317595036,
+        "creator_name": "Дмитрий",
+        "creator_username": "dmrylez",
+        "enemy_alliance": "KIND",
+        "enemy_alliance_key": "16",
+        "enemy_alliance_keys": [
+          "16"
+        ],
+        "id": "5ce98bf1ffc04c30",
+        "name": "Операция №1",
+        "offers": {
+          "317595036": {
+            "arena": 0,
+            "army_snapshot": {
+              "troops": {
+                "Императорская конница": 0,
+                "Империанец": 500,
+                "Конница Цезаря": 0,
+                "Конница легата": 0,
+                "Легионер": 0,
+                "Огненная катапульта": 100,
+                "Преторианец": 0,
+                "Сенатор": 0,
+                "Таран": 0
+              },
+              "updated_at": "2026-10-17T14:39:22+03:00"
+            },
+            "offset": 0,
+            "player": "RyLeZ",
+            "save_points": [],
+            "telegram_id": 317595036,
+            "village": "Че тут у вас",
+            "x": 22,
+            "y": 63
+          }
+        },
+        "published_at": "2026-12-12T14:32:42+00:00",
+        "ready": {
+          "317595036": "2026-12-12T14:35:17+00:00"
+        },
+        "status": "published",
+        "targets": {
+          "22|146": {
+            "alliance": "KIND",
+            "alliance_id": 16,
+            "alliance_snapshot": "map_2026-12-12.sql",
+            "comment": "",
+            "created_at": "2026-11-24T08:52:22+00:00",
+            "map_missing": false,
+            "mode": "spam",
+            "player": "anuses",
+            "player_id": 215,
+            "population": 576,
+            "priority": 1,
+            "tribe_id": 3,
+            "type": "Обычная",
+            "updated_at": "2026-11-24T08:52:22+00:00",
+            "village": "Chunghua",
+            "village_id": 32680,
+            "x": 22,
+            "y": 146
+          },
+          "26|143": {
+            "alliance": "KIND",
+            "alliance_id": 16,
+            "alliance_snapshot": "map_2026-12-12.sql",
+            "comment": "",
+            "created_at": "2026-11-24T08:52:02+00:00",
+            "map_missing": false,
+            "mode": "spam",
+            "player": "anuses",
+            "player_id": 215,
+            "population": 899,
+            "priority": 1,
+            "tribe_id": 3,
+            "type": "Столица",
+            "updated_at": "2026-11-24T08:52:02+00:00",
+            "village": "Pingtung",
+            "village_id": 30812,
+            "x": 26,
+            "y": 143
+          }
+        },
+        "time_zone": "Europe/London"
+      },
       "7cf05a293f0942bc": {
         "arrival": "20.10.2026 20:00:01",
         "arrival_iso": "2026-10-20T20:00:01+01:00",
