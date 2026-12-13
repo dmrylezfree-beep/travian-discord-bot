@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-13T16:15:37.610291+00:00",
+  "created_at": "2026-12-13T17:15:42.472309+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -285,8 +285,8 @@
             "coordinates": "50 13",
             "arena": 15,
             "troops": {
-              "phalanx": 2275,
-              "druidrider": 9030
+              "phalanx": 3000,
+              "druidrider": 10050
             },
             "hero": {
               "present": true
@@ -306,7 +306,17 @@
             "coordinates": "18 14",
             "arena": 8,
             "troops": {
-              "druidrider": 1040
+              "druidrider": 1280
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "4 25",
+            "arena": 4,
+            "troops": {
+              "phalanx": 2200
             },
             "hero": {
               "present": false
@@ -319,13 +329,13 @@
         "private_notifications": true,
         "hero_inventory": {
           "standards": [
-            15
+            20
           ],
           "boots": [
             25
           ],
           "maps": [
-            30
+            40
           ]
         },
         "travian_uid": 476,
@@ -1408,7 +1418,7 @@
             "coordinates": "86 -24",
             "arena": 9,
             "troops": {
-              "praetorian": 6000
+              "praetorian": 900
             },
             "hero": {
               "present": false
@@ -1416,7 +1426,7 @@
           }
         ],
         "substitutes": [],
-        "state": "add_village_coords",
+        "state": null,
         "private_chat_id": 7416442183,
         "private_notifications": true,
         "hero_inventory": {
@@ -9981,7 +9991,7 @@
       "-137|-29": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:42:15+00:00",
         "map_missing": false,
@@ -10000,7 +10010,7 @@
       "-138|-29": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:42:27+00:00",
         "map_missing": false,
@@ -10019,7 +10029,7 @@
       "-20|-8": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:38:28+00:00",
         "map_missing": false,
@@ -10038,7 +10048,7 @@
       "-22|-7": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T22:11:14+00:00",
         "map_missing": false,
@@ -10057,7 +10067,7 @@
       "-27|-18": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:21:40+00:00",
         "map_missing": false,
@@ -10076,7 +10086,7 @@
       "-27|-20": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T09:23:30+00:00",
         "map_missing": false,
@@ -10095,7 +10105,7 @@
       "-28|-16": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T22:12:25+00:00",
         "map_missing": false,
@@ -10114,7 +10124,7 @@
       "-40|-2": {
         "alliance": "Сокол",
         "alliance_id": 8,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:24:35+00:00",
         "map_missing": false,
@@ -10133,7 +10143,7 @@
       "-43|3": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T22:12:02+00:00",
         "map_missing": false,
@@ -10152,7 +10162,7 @@
       "-44|3": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:37:09+00:00",
         "map_missing": false,
@@ -10171,7 +10181,7 @@
       "-47|-98": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:44:38+00:00",
         "map_missing": false,
@@ -10190,7 +10200,7 @@
       "-47|-99": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T23:10:42+00:00",
         "map_missing": false,
@@ -10209,7 +10219,7 @@
       "-4|77": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:57:55+00:00",
         "map_missing": false,
@@ -10228,7 +10238,7 @@
       "-53|-85": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:22:42+00:00",
         "map_missing": false,
@@ -10247,7 +10257,7 @@
       "-55|-127": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T23:30:07+00:00",
         "map_missing": false,
@@ -10266,7 +10276,7 @@
       "-69|-24": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:39:14+00:00",
         "map_missing": false,
@@ -10285,7 +10295,7 @@
       "-74|-68": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:18:06+00:00",
         "map_missing": false,
@@ -10304,7 +10314,7 @@
       "-74|-69": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:18:26+00:00",
         "map_missing": false,
@@ -10323,7 +10333,7 @@
       "-81|-85": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T22:55:16+00:00",
         "map_missing": false,
@@ -10342,7 +10352,7 @@
       "-85|-31": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:39:30+00:00",
         "map_missing": false,
@@ -10361,7 +10371,7 @@
       "-89|-81": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:43:13+00:00",
         "map_missing": false,
@@ -10380,7 +10390,7 @@
       "-96|-48": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-07T19:25:03+00:00",
         "map_missing": false,
@@ -10399,7 +10409,7 @@
       "0|78": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:57:08+00:00",
         "map_missing": false,
@@ -10418,7 +10428,7 @@
       "11|36": {
         "alliance": "Fun Е",
         "alliance_id": 11,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-11-27T13:03:33+00:00",
         "map_missing": false,
@@ -10437,7 +10447,7 @@
       "20|73": {
         "alliance": "world",
         "alliance_id": 2,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:54:24+00:00",
         "map_missing": false,
@@ -10456,7 +10466,7 @@
       "21|69": {
         "alliance": "",
         "alliance_id": 0,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:53:43+00:00",
         "map_missing": false,
@@ -10475,7 +10485,7 @@
       "22|146": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:22+00:00",
         "map_missing": false,
@@ -10494,7 +10504,7 @@
       "22|70": {
         "alliance": "world",
         "alliance_id": 2,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:54:12+00:00",
         "map_missing": false,
@@ -10513,7 +10523,7 @@
       "26|143": {
         "alliance": "KIND",
         "alliance_id": 16,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:02+00:00",
         "map_missing": false,
@@ -10532,7 +10542,7 @@
       "2|73": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:56:55+00:00",
         "map_missing": false,
@@ -10551,7 +10561,7 @@
       "32|-22": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-11-18T11:18:52+03:00",
         "map_missing": false,
@@ -10570,7 +10580,7 @@
       "38|66": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T16:58:37+00:00",
         "map_missing": false,
@@ -10589,7 +10599,7 @@
       "56|-5": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T17:10:12+00:00",
         "map_missing": false,
@@ -10608,7 +10618,7 @@
       "8|41": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-12.sql",
+        "alliance_snapshot": "map_2026-12-13.sql",
         "comment": "",
         "created_at": "2026-12-04T17:01:44+00:00",
         "map_missing": false,
