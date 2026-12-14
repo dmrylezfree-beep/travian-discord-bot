@@ -721,3 +721,24 @@ class ReusableParticipantSiegeTests(unittest.TestCase):
         ps.append(point(6,owner=7,player_id=101,kind='cata'))
         r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
         self.assertEqual(len(r['choices']),2)
+
+class FastTrainVariantsTests(unittest.TestCase):
+    def test_registered_catapult_offence_can_leave_siege_at_home(self):
+        ps=[point(1,x=67,y=50,arena=18,tribe_id=1,player_id=101,treasury=20),point(2,x=-9,y=21,kind='cata',player_id=101),point(3,x=9,y=8,arena=8,kind='treasury',player_id=202)]
+        t=target(x=-15,y=20,size='unique')
+        settings=dict(SETTINGS,gap=1)
+        r=solve(ps,[t],settings,NOW,seconds=.1)
+        w=r['choices'][0]['waves']
+        self.assertEqual([v['role'] for v in w],['clean','cata','capture'])
+        self.assertEqual(w[0]['point'],1);self.assertEqual(w[0]['speed'],7)
+        self.assertEqual(w[0]['siege'],'none');self.assertEqual(w[0]['cats'],0)
+        self.assertEqual(w[1]['arrive'],w[0]['arrive']+1);self.assertEqual(w[2]['arrive'],w[1]['arrive']+1)
+        self.assertGreater(w[1]['depart'],NOW)
+        solo=travel(ps[0],t)
+        self.assertLess(w[-1]['arrive']-NOW,solo)
+        self.assertEqual(ps[0]['speed'],3);self.assertEqual(ps[0]['cats'],60)
+    def test_variants_share_offence_and_hero_resources(self):
+        ps=[point(1,tribe_id=3,player_id=101),point(2,kind='cata',player_id=202),point(3,kind='cata',player_id=303),point(4,kind='treasury',player_id=404),point(5,kind='treasury',player_id=505)]
+        r=solve(ps,[target(1),target(2,x=12)],dict(SETTINGS,gap=1),NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),1)
+        w=r['choices'][0]['waves'];self.assertEqual(w[0]['speed'],6)

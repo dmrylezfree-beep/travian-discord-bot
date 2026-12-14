@@ -40,6 +40,7 @@ TRANSLATIONS.update({'<b>Настройки операции</b>\nКатапул
 TRANSLATIONS.update({'🧮 Рекомендовать выходы': {'en': '🧮 Recommend departures', 'ja': '🧮 出発を提案'}, '📊 Рекомендация': {'en': '📊 Recommendation', 'ja': '📊 提案'}, '🔄 Пересчитать': {'en': '🔄 Recalculate', 'ja': '🔄 再計算'}, 'Рекомендация #': {'en': 'Recommendation #', 'ja': '提案 #'}, 'Целей подобрано: ': {'en': 'Targets covered: ', 'ja': '対象目標：'}, 'Считаю рекомендации выхода по всем целям.': {'en': 'Calculating departure recommendations for all targets.', 'ja': '全目標の出発候補を計算しています。'}, 'Это рекомендация. Согласуйте выходы с участниками и проверьте время пути в игре.': {'en': 'This is a recommendation. Coordinate departures with players and verify travel times in game.', 'ja': 'これは提案です。参加者と出発を調整し、ゲーム内の移動時間を確認してください。'}, 'Механика заданий отключена. Бот показывает рекомендации без подтверждений и напоминаний.': {'en': 'Assignments are disabled. The bot provides recommendations without confirmations or reminders.', 'ja': '任務機能は無効です。確認や通知なしで提案を表示します。'}, 'Настройки и рекомендации — в личных сообщениях бота. Время — серверное.': {'en': 'Settings and recommendations are available in the bot’s private chat. Times use server time.', 'ja': '設定と提案はボットとの個人チャットで利用できます。時刻はサーバー時間です。'}})
 TRANSLATIONS.update({'Приоритет: быстрейший захват уникальных → целей вне +/+ → целей внутри +/+.': {'en': 'Priority: unique artefacts, then targets 1 → 2 → 3, then total capture time.', 'ja': '優先順：ユニーク秘宝、目標1→2→3、合計占領時間。'}})
 TRANSLATIONS.update({'Есть ли в этой оффке пустая сокровищница? Выберите уровень.': {'en': 'Does this offence village have an empty Treasury? Select its level.', 'ja': 'この攻撃村に空の宝物庫はありますか？レベルを選択してください。'}, 'Нет сокровищницы': {'en': 'No Treasury', 'ja': '宝物庫なし'}, 'Сокровищница 10': {'en': 'Treasury 10', 'ja': '宝物庫10'}, 'Сокровищница 20': {'en': 'Treasury 20', 'ja': '宝物庫20'}, 'не указана — измените точку': {'en': 'not specified — edit the village', 'ja': '未設定 — 村を編集してください'}, 'Приоритет: быстрейший захват уникальных → целей вне +/+ → целей внутри +/+.': {'en': 'Priority: fastest capture of uniques, then targets outside +/+, then targets inside +/+.', 'ja': '優先順：ユニークの最速占領、+/+外の目標、+/+内の目標。'}, 'Сначала укажите координаты, арену и состав выхода.': {'en': 'Enter coordinates, Tournament Square level and troops first.', 'ja': '先に座標、競技場、部隊を入力してください。'}})
+TRANSLATIONS.update({' без катапульт и таранов': {'en': ' without catapults or rams', 'ja': '（投石機・破城槌なし）'}})
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
 def translate(text, language):
@@ -403,7 +404,7 @@ class Bot:
         self.db.execute('INSERT INTO audit(actor,action,created) VALUES(?,?,?)', (uid, action, self.clock()))
 
     def settings(self):
-        settings = dict(self.get('settings', {'cats': 55, 'gap': 2, 'release': 0}))
+        settings = dict(self.get('settings', {'cats': 55, 'gap': 1, 'release': 0}))
         settings.pop('power', None)
         return settings
 
@@ -705,7 +706,7 @@ class Bot:
             t = result['targets'][str(c['target'])]
             text += f'\n<b>({t["x"]}|{t["y"]}) {esc(t["name"])} · П{t["priority"]} · захват {date(c["arrival"])}</b>\n'
             for w in c['waves']:
-                text += f'{ROLE[w["role"]]}{' + герой' if w['hero'] else ''} — {esc(w["nick"])} ({w["x"]}|{w["y"]})\nОтправка {date(w["depart"])} → приход {date(w["arrive"])}\n'
+                text += f'{ROLE[w["role"]]}{' без катапульт и таранов' if w["role"]=="clean" else ""}{' + герой' if w['hero'] else ''} — {esc(w["nick"])} ({w["x"]}|{w["y"]})\nОтправка {date(w["depart"])} → приход {date(w["arrive"])}\n'
         for key, why in result['unassigned'].items():
             t = result['targets'][key]
             text += f'\n⚠️ ({t["x"]}|{t["y"]}) {esc(t["name"])}: {esc(why)}\n'

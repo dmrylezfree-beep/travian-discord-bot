@@ -71,6 +71,14 @@ def candidates(points, target, settings, start, cap=160):
     for p in eligible:
         if p['kind'] in ('off','horse') and not p.get('treasury_configured'):
             p['treasury']=max([p.get('treasury',0)]+[h.get('treasury',0) for h in eligible if h['kind']=='treasury' and (h['x'],h['y'])==(p['x'],p['y']) and resources(h,hero=True) & resources(p,hero=True) == resources(p,hero=True)])
+    # An offence registered with siege may also leave siege at home.
+    # Variants share village and hero resources, so only one can be selected.
+    variants=[]
+    for p in eligible:
+        if p['kind']=='off' and p.get('siege','cata')!='none' and p.get('tribe_id') in (1,2,3):
+            variants.append(dict(p,id=str(p['id'])+':infantry',source_id=p['id'],
+                                 speed=6 if p['tribe_id']==3 else 7,cats=0,siege='none'))
+    eligible += variants
     cleaners = [p for p in eligible if p['kind'] in ('off', 'horse')]
     siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p.get('siege','cata')=='cata' and (p.get('quick') or p['cats'] >= cats_needed)]
     holders = [p for p in eligible if p.get('hero') and p.get('treasury', 0) >= level]
@@ -82,7 +90,7 @@ def candidates(points, target, settings, start, cap=160):
         return [], f'Нет захватчика с пустой сокровищницей {level}.', False
     trimmed = any(len(role) > 24 for role in (cleaners, siege, holders))
     def nearby(role):
-        return sorted(role, key=lambda p: (max(start, p.get('ready', 0)) + travel(p, target), p['id']))[:24]
+        return sorted(role, key=lambda p: (max(start, p.get('ready', 0)) + travel(p, target), str(p['id'])))[:24]
     cleaners, siege, holders = map(nearby, (cleaners, siege, holders))
     result = []
     times = {p['id']: travel(p, target) for p in eligible}
@@ -91,7 +99,7 @@ def candidates(points, target, settings, start, cap=160):
         return max(start, p.get('ready', 0)) + times[p['id']]
 
     def wave(p, role, arrival, hero=None):
-        return {'point': p['id'], 'owner': p['owner'], 'nick': p['nick'],
+        return {'point': p.get('source_id',p['id']), 'speed':p['speed'], 'siege':p.get('siege','cata' if p['kind'] in ('off','cata') else 'none'), 'owner': p['owner'], 'nick': p['nick'],
                 'x': p['x'], 'y': p['y'], 'role': role,
                 'hero': p.get('hero', False) if hero is None else hero,
                 'cats': (p.get('cats') or cats_needed) if role in ('combined', 'cata', 'all') else 0,
