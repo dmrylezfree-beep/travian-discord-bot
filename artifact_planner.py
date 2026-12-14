@@ -25,7 +25,7 @@ def travel(point, target):
 
 
 def resources(point, hero=None):
-    r = {f"v:{point['x']}:{point['y']}"}
+    r = {f"c:{point['x']}:{point['y']}" if point['kind']=='cata' else f"v:{point['x']}:{point['y']}"}
     if point.get('hero') if hero is None else hero:
         account = f"game:{point['player_id']}" if point.get('player_id') else f"telegram:{point['owner']}"
         r.add('h:' + account)
@@ -65,7 +65,7 @@ def target_priority(target):
 
 def candidates(points, target, settings, start, cap=160):
     gap = settings['gap']
-    cats_needed = settings['cats']
+    cats_needed = 60
     level = 10 if target['size'] == 'small' else 20
     eligible = [dict(p, hero=True) if p['kind'] in ('off','horse') else dict(p,hero=False) if p['kind']=='cata' else dict(p) for p in points if p.get('active', True)]
     for p in eligible:
@@ -80,7 +80,7 @@ def candidates(points, target, settings, start, cap=160):
                                  speed=6 if p['tribe_id']==3 else 7,cats=0,siege='none'))
     eligible += variants
     cleaners = [p for p in eligible if p['kind'] in ('off', 'horse')]
-    siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p.get('siege','cata')=='cata' and (p.get('quick') or p['cats'] >= cats_needed)]
+    siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p.get('siege','cata')=='cata' and ((p['kind']=='off' and p.get('quick')) or p['cats'] >= cats_needed)]
     holders = [p for p in eligible if p.get('hero') and p.get('treasury', 0) >= level]
     if not cleaners:
         return [], 'Нет свободного пробоя.', False
@@ -102,7 +102,7 @@ def candidates(points, target, settings, start, cap=160):
         return {'point': p.get('source_id',p['id']), 'speed':p['speed'], 'siege':p.get('siege','cata' if p['kind'] in ('off','cata') else 'none'), 'owner': p['owner'], 'nick': p['nick'],
                 'x': p['x'], 'y': p['y'], 'role': role,
                 'hero': p.get('hero', False) if hero is None else hero,
-                'cats': (p.get('cats') or cats_needed) if role in ('combined', 'cata', 'all') else 0,
+                'cats': cats_needed if role in ('combined', 'cata', 'all') else 0,
                 'power': 0,
                 'provisional': bool(p.get('quick') or p.get('arena_source') == 'unknown'),
                 'depart': int(arrival - times[p['id']]), 'arrive': int(arrival),
@@ -184,6 +184,25 @@ def solve(points, targets, settings, start, seconds=4, width=64):
     small target sets and reports optimality only when every branch was visited
     and no candidates were removed. No army can be reused within one plan.
     """
+    capacities={}
+    for point in points:
+        if point['kind']=='cata' and point.get('active',True):
+            pool=f"c:{point['x']}:{point['y']}"
+            capacities[pool]=max(capacities.get(pool,0),int(point.get('cats',0))//60)
+    def reserve(used, requested):
+        result=set(used)
+        for resource in sorted(requested):
+            if resource.startswith('c:'):
+                if 'v:'+resource[2:] in result:return None
+                slot=0
+                while f'{resource}:{slot}' in result:slot+=1
+                if slot>=capacities.get(resource,0):return None
+                result.add(f'{resource}:{slot}')
+            else:
+                if resource in result:return None
+                if resource.startswith('v:') and any(r.startswith('c:'+resource[2:]+':') for r in result):return None
+                result.add(resource)
+        return frozenset(result)
     begin = time.monotonic()
     options, reasons, clipped = {}, {}, False
     for t in targets:
@@ -200,9 +219,9 @@ def solve(points, targets, settings, start, seconds=4, width=64):
         for used, chosen in states:
             possibilities = [(used, chosen)]
             for c in options[t['id']]:
-                r = frozenset(c['resources'])
-                if not used & r:
-                    possibilities.append((used | r, chosen + [c]))
+                r = reserve(used,c['resources'])
+                if r is not None:
+                    possibilities.append((r, chosen + [c]))
             for r, cs in possibilities:
                 value = score(cs, start)
                 if r not in merged or value < merged[r][0]:
@@ -225,9 +244,9 @@ def solve(points, targets, settings, start, seconds=4, width=64):
                     incumbent = list(chosen)
                 return
             for c in options[ordered[i]['id']]:
-                r = set(c['resources'])
-                if not used & r:
-                    dfs(i + 1, used | r, chosen + [c])
+                r = reserve(used,c['resources'])
+                if r is not None:
+                    dfs(i + 1, r, chosen + [c])
                 if not complete:
                     return
             dfs(i + 1, used, chosen)

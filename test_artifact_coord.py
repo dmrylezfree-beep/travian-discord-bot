@@ -330,6 +330,7 @@ class BotTests(unittest.TestCase):
             self.assertEqual(self.bot.session(1)['mode'],'arena')
             self.bot.message(1,'16')
             if kind in ('horse','treasury'):self.bot.message(1,'14' if kind=='treasury' else '9')
+            if kind=='cata':self.bot.message(1,'60')
         self.assertEqual(len(self.bot.points()),3)
         self.assertTrue(all(p['arena']==16 for p in self.bot.points()))
 
@@ -343,7 +344,7 @@ class BotTests(unittest.TestCase):
         self.bot.callback(1,'choose:cata:0');self.bot.message(1,'75 18')
         for bad in ('-1','21','1.5'):
             with self.assertRaises(ValueError):self.bot.message(1,bad)
-        self.assertFalse(self.bot.points());self.bot.message(1,'0')
+        self.assertFalse(self.bot.points());self.bot.message(1,'0');self.bot.message(1,'60')
         self.assertEqual(self.bot.points()[0]['arena'],0)
 
     def test_sync_invalidate_draft_before_publishing(self):
@@ -489,7 +490,7 @@ class BotTests(unittest.TestCase):
         self.bot.quick_register(1,'конка 74 17')
         self.bot.callback(OWNER,'edit:1')
         self.bot.callback(OWNER,'choose:cata:0:1')
-        self.bot.message(OWNER,'75 18');self.bot.message(OWNER,'0')
+        self.bot.message(OWNER,'75 18');self.bot.message(OWNER,'0');self.bot.message(OWNER,'60')
         self.assertEqual((self.bot.points()[0]['kind'],self.bot.points()[0]['owner']),('cata',1))
         with self.assertRaises(ValueError):
             self.bot.quick_register(2,'конка 76 19',edit=1)
@@ -790,3 +791,41 @@ class RecommendationLayoutTests(unittest.TestCase):
         self.assertEqual(sum(text.count('🎯 <b>') for text in texts),20)
         self.assertTrue(all('<test>' not in text for text in texts))
         self.assertTrue(all('Отправка' in text for text in texts))
+
+class CatapultCapacityTests(unittest.TestCase):
+    def forces(self,cats):
+        ps=[point(i,siege='none',speed=7,cats=0,player_id=100+i) for i in (1,2,3)]
+        ps += [point(10,kind='cata',cats=cats,player_id=210)]
+        ps += [point(i,kind='treasury',player_id=300+i) for i in (20,21,22)]
+        return ps
+    def test_capacity_boundaries_and_total_spending(self):
+        for cats,expected in ((0,0),(59,0),(60,1),(61,1),(119,1),(120,2),(121,2),(179,2),(180,3)):
+            with self.subTest(cats=cats):
+                r=solve(self.forces(cats),[target(i,x=30+i) for i in (1,2,3)],SETTINGS,NOW,seconds=.1)
+                waves=[w for c in r['choices'] for w in c['waves'] if w['role']=='cata']
+                self.assertEqual(len(waves),expected)
+                self.assertTrue(all(w['cats']==60 for w in waves))
+                self.assertLessEqual(sum(w['cats'] for w in waves),cats)
+    def test_quick_flag_cannot_bypass_missing_catapults(self):
+        ps=self.forces(59);ps[3]['quick']=True
+        self.assertFalse(solve(ps,[target()],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_duplicate_village_entries_do_not_duplicate_inventory(self):
+        ps=self.forces(120);ps.append(dict(ps[3],id=11))
+        r=solve(ps,[target(i,x=30+i) for i in (1,2,3)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),2)
+
+class CatapultQuantityInputTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    def test_quantity_wizard_and_direct_edit(self):
+        self.bot.callback(1,'choose:cata:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
+        self.assertEqual(self.bot.session(1)['mode'],'cat_count')
+        self.assertFalse(self.bot.points());self.bot.message(1,'120')
+        p=self.bot.points()[0];self.assertEqual(p['cats'],120)
+        self.assertIn('целей: 2',self.bot.point_text(p))
+        with self.assertRaises(ValueError):self.bot.callback(2,'cat_count:1')
+        self.bot.callback(1,'cat_count:1')
+        for invalid in ('-1','60.5','abc','1000001'):
+            with self.assertRaises(ValueError):self.bot.message(1,invalid)
+        self.bot.message(1,'59');self.assertEqual(self.bot.points()[0]['cats'],59)
+        self.assertIn('целей: 0',self.bot.point_text(self.bot.points()[0]))
+        self.bot.sync_points();self.assertEqual(self.bot.points()[0]['cats'],59)
