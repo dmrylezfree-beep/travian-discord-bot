@@ -329,12 +329,13 @@ class BotTests(unittest.TestCase):
             self.bot.message(1,xy)
             self.assertEqual(self.bot.session(1)['mode'],'arena')
             self.bot.message(1,'16')
+            if kind in ('horse','treasury'):self.bot.message(1,'14' if kind=='treasury' else '9')
         self.assertEqual(len(self.bot.points()),3)
         self.assertTrue(all(p['arena']==16 for p in self.bot.points()))
 
     def test_arena_sync_and_automatic_contact(self):
         write_offers(self.root,{'7':dict(telegram_id=7,player_id=101,x=74,y=17,arena=12)})
-        self.bot.callback(1,'choose:horse:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
+        self.bot.callback(1,'choose:horse:0');self.bot.message(1,'74 17');self.bot.message(1,'16');self.bot.message(1,'9')
         self.bot.sync_points();p=self.bot.points()[0]
         self.assertEqual((p['arena'],p['arena_source'],p['owner']),(16,'manual',7))
 
@@ -436,12 +437,12 @@ class BotTests(unittest.TestCase):
 
     def test_quick_registration_without_nick(self):
         self.bot.callback(1,'choose:horse:0')
-        self.bot.message(1, '74 17', nickname='Player');self.bot.message(1,'0')
+        self.bot.message(1, '74 17', nickname='Player');self.bot.message(1,'0');self.bot.message(1,'9')
         p = self.bot.points()[0]
         self.assertEqual((p['kind'],p['x'],p['y'],p['nick']), ('horse',74,17,'Alpha'))
         self.assertTrue(p['quick'])
         self.assertIsNone(self.bot.session(1))
-        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),3)
+        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),4)
 
     def test_quick_batch_and_levels(self):
         self.bot.quick_register(1, 'конка 74 17\nкатоточка 75 18\nоффка с катапультами 76 19\nсокровищница + герой 10 77 20\nсокровищница + герой 20 (78|21)')
@@ -481,7 +482,7 @@ class BotTests(unittest.TestCase):
         self.bot.callback(1,'input:old:0:1')
         self.bot.callback(1,'choose:horse:0')
         self.assertEqual(self.bot.session(1)['mode'],'coordinates')
-        self.bot.message(1,'74 17');self.bot.message(1,'0')
+        self.bot.message(1,'74 17');self.bot.message(1,'0');self.bot.message(1,'9')
         self.assertEqual(len(self.bot.points()),1)
 
     def test_quick_edit_and_owner(self):
@@ -742,3 +743,25 @@ class FastTrainVariantsTests(unittest.TestCase):
         r=solve(ps,[target(1),target(2,x=12)],dict(SETTINGS,gap=1),NOW,seconds=.1)
         self.assertEqual(len(r['choices']),1)
         w=r['choices'][0]['waves'];self.assertEqual(w[0]['speed'],6)
+
+class HeroAndHorseSpeedTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    def test_new_hero_and_horse_speed_steps_and_persistence(self):
+        for kind,xy,speed in [('horse','74 17','7.5'),('treasury','75 18','19')]:
+            self.bot.callback(1,'choose:'+kind+(':20' if kind=='treasury' else ':0'))
+            self.bot.message(1,xy);self.bot.message(1,'16')
+            self.assertEqual(self.bot.session(1)['mode'],'point_speed')
+            self.bot.message(1,speed)
+            self.assertEqual(self.bot.points()[-1]['speed'],float(speed))
+            self.assertIn('Скорость',self.bot.point_text(self.bot.points()[-1]))
+    def test_edit_speed_validation_and_authorization(self):
+        self.bot.quick_register(1,'конка 74 17')
+        with self.assertRaises(ValueError):self.bot.callback(2,'point_speed:1')
+        self.bot.callback(1,'point_speed:1')
+        for invalid in ('0','101','nan','inf','abc'):
+            with self.assertRaises(ValueError):self.bot.message(1,invalid)
+        self.bot.message(1,'12,5');p=self.bot.points()[0]
+        self.assertEqual(p['speed'],12.5)
+        t=target(x=100,y=100)
+        self.assertLess(travel(p,t),travel(dict(p,speed=9),t))
+        self.bot.sync_points();self.assertEqual(self.bot.points()[0]['speed'],12.5)

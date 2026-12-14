@@ -2,6 +2,7 @@
 import fcntl
 import html
 import json
+import math
 import logging
 import os
 import re
@@ -41,6 +42,7 @@ TRANSLATIONS.update({'🧮 Рекомендовать выходы': {'en': '�
 TRANSLATIONS.update({'Приоритет: быстрейший захват уникальных → целей вне +/+ → целей внутри +/+.': {'en': 'Priority: unique artefacts, then targets 1 → 2 → 3, then total capture time.', 'ja': '優先順：ユニーク秘宝、目標1→2→3、合計占領時間。'}})
 TRANSLATIONS.update({'Есть ли в этой оффке пустая сокровищница? Выберите уровень.': {'en': 'Does this offence village have an empty Treasury? Select its level.', 'ja': 'この攻撃村に空の宝物庫はありますか？レベルを選択してください。'}, 'Нет сокровищницы': {'en': 'No Treasury', 'ja': '宝物庫なし'}, 'Сокровищница 10': {'en': 'Treasury 10', 'ja': '宝物庫10'}, 'Сокровищница 20': {'en': 'Treasury 20', 'ja': '宝物庫20'}, 'не указана — измените точку': {'en': 'not specified — edit the village', 'ja': '未設定 — 村を編集してください'}, 'Приоритет: быстрейший захват уникальных → целей вне +/+ → целей внутри +/+.': {'en': 'Priority: fastest capture of uniques, then targets outside +/+, then targets inside +/+.', 'ja': '優先順：ユニークの最速占領、+/+外の目標、+/+内の目標。'}, 'Сначала укажите координаты, арену и состав выхода.': {'en': 'Enter coordinates, Tournament Square level and troops first.', 'ja': '先に座標、競技場、部隊を入力してください。'}})
 TRANSLATIONS.update({' без катапульт и таранов': {'en': ' without catapults or rams', 'ja': '（投石機・破城槌なし）'}})
+TRANSLATIONS.update({'Введите базовую скорость в клетках/час, без бонуса арены и сапог. Допустимо число от 1 до 100, например 14 или 7.5.': {'en': 'Enter base speed in fields/hour, excluding Tournament Square and boots bonuses. Enter 1–100, e.g. 14 or 7.5.', 'ja': '競技場と靴のボーナスを除く基本速度（マス/時）を1〜100で入力してください。例：14、7.5。'}, 'Скорость: число от 1 до 100.': {'en': 'Speed: a number from 1 to 100.', 'ja': '速度：1〜100の数値。'}, ' ⚡ Скорость': {'en': ' ⚡ Speed', 'ja': ' ⚡ 速度'}, '⚡ Скорость: ': {'en': '⚡ Speed: ', 'ja': '⚡ 速度：'}, ' кл/ч': {'en': ' fields/h', 'ja': ' マス/時'}})
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
 def translate(text, language):
@@ -520,6 +522,8 @@ class Bot:
             text += '\n\n' + self.point_text(p)
             rows.append([button(f'#{p["id"]} ⏸' if p.get('active', True) else f'#{p["id"]} ▶️', f'toggle:{p["id"]}'),
                          button(f'#{p["id"]} ✏️ Изменить', f'edit:{p["id"]}')])
+            if p['kind'] in ('horse','treasury'):
+                rows.append([button(f'#{p["id"]} ⚡ Скорость',f'point_speed:{p["id"]}')])
         prefix = 'allpoints' if all_points else 'points'
         nav = []
         if page:
@@ -535,6 +539,8 @@ class Bot:
         text = (f'<b>#{p["id"]} {esc(p["nick"])} · {KINDS[p["kind"]]}</b>\n'
                 f'{esc(p.get("village", ""))} ({p["x"]}|{p["y"]}) · {"активна" if p.get("active", True) else "выключена"}\n'
                 f'🏟 Арена: {arena}')
+        if p['kind'] in ('horse','treasury'):
+            text += f'\n⚡ Скорость: {p["speed"]} кл/ч'
         if p['kind']=='off':
             value=str(p.get('treasury',0)) if p.get('treasury_configured') else 'не указана — измените точку'
             if p.get('treasury_configured') and not p.get('treasury'):value='нет'
@@ -957,6 +963,12 @@ class Bot:
                     self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(p), p['id']))
                     self.changed()
                 self.send(uid, self.point_text(p))
+        elif action=='point_speed':
+            self.mutable()
+            point=next((p for p in self.points() if p['id']==int(parts[1])),None)
+            if not point or point['kind'] not in ('horse','treasury') or not self.can_edit(uid,point):raise ValueError('Точка недоступна.')
+            self.session(uid,dict(mode='speed_edit',point=point['id']))
+            self.send(uid,'Введите базовую скорость в клетках/час, без бонуса арены и сапог. Допустимо число от 1 до 100, например 14 или 7.5.')
         elif action == 'targetsize':
             self.require_admin(uid);self.mutable();session=self.session(uid)
             if not session or session.get('mode')!='target_size' or parts[1] not in SIZES:raise ValueError('Сначала введите координаты и название артефакта.')
@@ -1061,7 +1073,27 @@ class Bot:
                 s['mode']='off_speed';self.session(uid,s)
                 self.send(uid,'Выберите самый медленный юнит выхода. Если есть катапульты — скорость 3; тараны — 4. Без осадных выберите пехоту.', [[button('Катапульты · 3','offspeed:3:cata')],[button('Тараны · 4','offspeed:4:ram')],[button('Дубинщик / Империанец · 7','offspeed:7:none')],[button('Мечник · 6','offspeed:6:none')]])
                 return
+            if s['kind'] in ('horse','treasury'):
+                s['mode']='point_speed';self.session(uid,s)
+                self.send(uid,'Введите базовую скорость в клетках/час, без бонуса арены и сапог. Допустимо число от 1 до 100, например 14 или 7.5.')
+                return
             self.register_entries(uid,[dict(kind=s['kind'],treasury=s['treasury'],x=s['x'],y=s['y'],arena=s['arena'])],s.get('edit'))
+            return
+        if mode in ('point_speed','speed_edit'):
+            try:speed=float(text.strip().replace(',','.'))
+            except ValueError:raise ValueError('Скорость: число от 1 до 100.') from None
+            if not math.isfinite(speed) or not 1<=speed<=100:raise ValueError('Скорость: число от 1 до 100.')
+            self.mutable()
+            if mode=='point_speed':
+                self.register_entries(uid,[dict(kind=s['kind'],treasury=s['treasury'],x=s['x'],y=s['y'],arena=s['arena'],speed=speed)],s.get('edit'))
+            else:
+                point=next((p for p in self.points() if p['id']==s['point']),None)
+                if not point or point['kind'] not in ('horse','treasury') or not self.can_edit(uid,point):raise ValueError('Точка недоступна.')
+                point['speed']=speed
+                with self.db:
+                    self.db.execute('UPDATE points SET data=? WHERE id=?',(json.dumps(point),point['id']))
+                    self.changed()
+                self.clear_session(uid);self.send(uid,self.point_text(point))
             return
         if mode == 'target_coords':
             pairs=coordinate_list(text)
