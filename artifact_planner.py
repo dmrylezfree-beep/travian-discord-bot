@@ -25,7 +25,7 @@ def travel(point, target):
 
 
 def resources(point, hero=None):
-    r = {f"v:{point['x']}:{point['y']}", f"u:telegram:{point['owner']}"}
+    r = {f"v:{point['x']}:{point['y']}"}
     if point.get('hero') if hero is None else hero:
         account = f"game:{point['player_id']}" if point.get('player_id') else f"telegram:{point['owner']}"
         r.add('h:' + account)

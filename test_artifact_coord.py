@@ -162,7 +162,7 @@ class PlannerTests(unittest.TestCase):
     def test_two_game_accounts_one_contact_can_use_two_heroes(self):
         ps=[point(1),point(2),point(3,owner=9,kind='treasury',player_id=101),point(4,owner=9,kind='treasury',player_id=102)]
         r=solve(train_points(ps),[target(),target(2)],SETTINGS,NOW,seconds=.1)
-        self.assertEqual(len(r['choices']),1)
+        self.assertEqual(len(r['choices']),2)
     def test_combined_and_capture(self):
         ps = [point(1), point(2, kind='treasury')]
         r = solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)
@@ -700,17 +700,24 @@ class TreasuryAndSectorTests(unittest.TestCase):
         extra=dict(priority=1,arrival=NOW+300)
         self.assertLess(score([fast],NOW),score([slow,extra],NOW))
 
-class OneParticipantPerDepartureTests(unittest.TestCase):
-    def test_two_accounts_same_contact_can_only_capture_one_target(self):
+
+class ReusableParticipantSiegeTests(unittest.TestCase):
+    def test_different_accounts_same_contact_can_use_different_heroes(self):
         ps=[point(1,owner=7,player_id=101,treasury=20),point(2,owner=7,player_id=202,treasury=20)]
         r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),2)
+    def test_participant_can_supply_catapults_in_addition_to_clearing_hero(self):
+        ps=[point(1,owner=7,player_id=101,siege='none',speed=7,cats=0),point(2,owner=7,player_id=101,kind='cata'),point(3,owner=8,player_id=202,kind='treasury')]
+        r=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        self.assertEqual([w['role'] for w in r['choices'][0]['waves']],['clean','cata','capture'])
+    def test_one_hero_cannot_clear_two_targets(self):
+        ps=[point(1,owner=7,player_id=101,treasury=20),point(2,owner=7,player_id=101,treasury=20)]
+        r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
         self.assertEqual(len(r['choices']),1)
-    def test_participant_cannot_fill_two_train_roles(self):
-        ps=[point(1,owner=7,player_id=101,siege='none',speed=7,cats=0),point(2,owner=7,player_id=202,kind='cata'),point(3,owner=8,kind='treasury')]
-        self.assertFalse(solve(ps,[target()],SETTINGS,NOW,seconds=.1)['choices'])
-    def test_distinct_participants_can_capture_distinct_targets(self):
-        ps=[point(1,owner=7,player_id=101,treasury=20),point(2,owner=8,player_id=202,treasury=20)]
+    def test_one_catapult_village_is_used_only_once(self):
+        ps=[point(1,owner=7,player_id=101,siege='none',speed=7,cats=0),point(2,owner=8,player_id=202,siege='none',speed=7,cats=0),point(3,owner=7,player_id=101,kind='cata'),point(4,kind='treasury',player_id=303),point(5,kind='treasury',player_id=404)]
+        r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),1)
+        ps.append(point(6,owner=7,player_id=101,kind='cata'))
         r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
         self.assertEqual(len(r['choices']),2)
-        owners=[w['owner'] for c in r['choices'] for w in c['waves']]
-        self.assertEqual(len(owners),len(set(owners)))
