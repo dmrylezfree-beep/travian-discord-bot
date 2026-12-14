@@ -338,12 +338,6 @@ class BotTests(unittest.TestCase):
         write_offers(self.root,{'1':dict(telegram_id=1,player_id=101,x=1,y=0,arena=20)})
         self.bot.sync_points();self.assertEqual(self.bot.points()[0]['arena'],0)
 
-    def test_sync_does_not_change_published_departures(self):
-        self.publish()
-        before=self.bot.plan(1)
-        write_offers(self.root,{'1':{'telegram_id':1,'player_id':101,'x':1,'y':0,'arena':20}})
-        self.assertEqual(self.bot.sync_points(),0)
-        self.assertEqual(self.bot.plan(1),before)
 
     def test_changed_game_owner_disables_existing_point(self):
         self.bot.quick_register(1,'конка 74 17')
@@ -401,10 +395,6 @@ class BotTests(unittest.TestCase):
                 self.bot.db.execute('INSERT INTO points(owner,data) VALUES(?,?)', (p['owner'], json.dumps(p)))
             self.bot.db.execute('INSERT INTO targets(data) VALUES(?)', (json.dumps(target()),))
 
-    def publish(self):
-        self.fixture()
-        self.bot.calculate(OWNER)
-        self.bot.publish(OWNER, 1)
 
     def test_import_atomic_validation(self):
         self.bot.session(OWNER, {'mode': 'import'})
@@ -419,45 +409,9 @@ class BotTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fn(123)
 
-    def test_stale_plan(self):
-        self.fixture()
-        self.bot.calculate(OWNER)
-        with self.bot.db:
-            self.bot.changed()
-        with self.assertRaises(ValueError):
-            self.bot.publish(OWNER, 1)
 
-    def test_publish_and_restart(self):
-        self.publish()
-        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM tasks').fetchone()[0], 2)
-        with self.assertRaises(ValueError):
-            self.bot.publish(OWNER, 1)
-        with self.assertRaises(ValueError):
-            self.bot.mutable()
-        reopened = Bot(Path(self.tmp.name)/'test.sqlite', self.bot.call, clock=lambda: NOW, world=self.world)
-        self.assertEqual(reopened.plan(1)['phase'], 'published')
-        self.assertEqual(reopened.db.execute('SELECT count(*) FROM outbox').fetchone()[0], 3)
-        reopened.db.close()
 
-    def test_task_authorization_and_order(self):
-        self.publish()
-        with self.assertRaises(ValueError):
-            self.bot.status(123, 1, 'sent')
-        with self.assertRaises(ValueError):
-            self.bot.status(1, 1, 'sent')
-        self.bot.status(1, 1, 'confirmed')
-        self.bot.status(1, 1, 'sent')
-        with self.assertRaises(ValueError):
-            self.bot.status(1, 1, 'declined')
-        self.bot.status(1, 1, 'done')
 
-    def test_delivery_failure_is_visible(self):
-        self.publish()
-        self.blocked.add(1)
-        self.bot.tick()
-        row = self.bot.db.execute("SELECT delivered FROM outbox WHERE tag='task:1'").fetchone()
-        self.assertEqual(row[0], -1)
-        self.assertTrue(self.bot.db.execute("SELECT 1 FROM outbox WHERE tag LIKE 'delivery-failed:%'").fetchone())
 
     def test_correct_group_topic(self):
         self.bot.group_menu()
@@ -544,27 +498,7 @@ class BotTests(unittest.TestCase):
         before=self.bot.points();self.bot.message(OWNER,'/params 1 20 13 300000 0')
         self.assertEqual(self.bot.points(),before)
 
-    def test_timezone_migration_keeps_absolute_times(self):
-        self.publish()
-        before=json.loads(self.bot.db.execute('SELECT data FROM tasks WHERE id=1').fetchone()[0])
-        with self.bot.db:
-            self.bot.put('ui_version',1)
-            self.bot.db.execute("UPDATE outbox SET text='старое МСК' WHERE tag='task:1'")
-        self.bot.migrate_ui()
-        after=json.loads(self.bot.db.execute('SELECT data FROM tasks WHERE id=1').fetchone()[0])
-        self.assertEqual(before,after)
-        body=self.bot.db.execute("SELECT text FROM outbox WHERE tag='task:1'").fetchone()[0]
-        self.assertIn('сервер',body)
-        self.assertNotIn('МСК',body)
 
-    def test_close_cancels_pending_delivery(self):
-        self.publish()
-        self.bot.callback(OWNER, 'close:1')
-        self.bot.message(OWNER, 'ЗАВЕРШИТЬ 1')
-        self.assertEqual(self.bot.plan(1)['phase'], 'closed')
-        self.assertEqual(self.bot.db.execute("SELECT delivered FROM outbox WHERE tag='task:1'").fetchone()[0], -2)
-        with self.assertRaises(ValueError):
-            self.bot.status(1, 1, 'confirmed')
 
 
 if __name__ == '__main__':
@@ -588,3 +522,37 @@ class ManualOffenceTests(unittest.TestCase):
         ps.append(point(3,kind='cata'))
         result=solve(ps,[target()],dict(cats=55,gap=2),NOW,seconds=.1)
         self.assertTrue(result['choices']);self.assertEqual(result['choices'][0]['waves'][0]['role'],'clean')
+
+class RecommendationTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    fixture=BotTests.fixture
+    def test_recommendations_have_no_assignments_and_can_recalculate(self):
+        self.fixture();self.bot.calculate(OWNER)
+        payload=self.calls[-1][1];self.assertIn('Рекомендация',payload['text'])
+        self.assertIn('Alpha',payload['text']);self.assertIn('Отправка',payload['text'])
+        self.assertNotIn('publish:',str(payload));self.assertNotIn('status:',str(payload))
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM tasks').fetchone()[0],0)
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM outbox').fetchone()[0],0)
+        self.bot.mutable();self.bot.calculate(OWNER)
+        self.assertEqual(self.bot.plan(2)['phase'],'draft')
+    def test_old_buttons_cannot_create_or_update_tasks(self):
+        self.fixture();self.bot.calculate(OWNER)
+        for action in ('publish:1','status:1:sent','close:1','mine'):
+            self.bot.callback(OWNER,action)
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM tasks').fetchone()[0],0)
+        self.assertEqual(self.bot.plan(1)['phase'],'draft')
+        for row in self.calls[-1][1]['reply_markup']['inline_keyboard']:
+            for b in row:self.assertFalse(b.get('callback_data','').startswith(('art:mine','art:publish','art:status','art:close')))
+    def test_migration_archives_tasks_and_disables_old_queue(self):
+        self.fixture();self.bot.calculate(OWNER)
+        with self.bot.db:
+            self.bot.db.execute("UPDATE plans SET phase='published'")
+            self.bot.db.execute("INSERT INTO tasks(plan,owner,target,data) VALUES(1,1,1,'{}')")
+            self.bot.db.execute("INSERT INTO outbox(tag,chat,text,rows,due) VALUES('task:1',1,'old','[]',0)")
+            self.bot.put('ui_version',3)
+        self.bot.migrate_ui();self.assertEqual(self.bot.plan(1)['phase'],'archived')
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM tasks').fetchone()[0],1)
+        self.assertEqual(self.bot.db.execute('SELECT delivered FROM outbox').fetchone()[0],-2)
+        self.calls.clear();self.bot.tick()
+        self.assertFalse(any(kw.get('text')=='old' for m,kw in self.calls))
+        self.bot.mutable();self.bot.calculate(OWNER)
