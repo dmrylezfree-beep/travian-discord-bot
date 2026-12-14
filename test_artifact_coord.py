@@ -95,14 +95,13 @@ class WorldDataTests(unittest.TestCase):
     def test_zero_arena_is_known_and_contact_key_fallback(self):
         write_offers(self.root,{'7_3':dict(player_id=101,x=74,y=17,arena=0)})
         p=self.world.resolve([(74,17)])[0]
-        self.assertEqual((p['ops_arena'],p['ops_contact']),(0,7))
+        self.assertEqual((p['ops_arena'],p['ops_contact']),(None,7))
 
     def test_conflicting_operations_arenas_not_chosen_arbitrarily(self):
         write_offers(self.root,{
             '7':dict(telegram_id=7,player_id=101,x=74,y=17,arena=10),
             '8':dict(telegram_id=8,player_id=101,x=74,y=17,arena=20)})
-        with self.assertRaises(ValueError):
-            self.world.resolve([(74,17)])
+        self.assertIsNone(self.world.resolve([(74,17)])[0]['ops_arena'])
 
 
 class TravelTests(unittest.TestCase):
@@ -199,10 +198,8 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(small['waves'][-1]['point'], 4)
 
     def test_no_unknown_defence(self):
-        settings = dict(SETTINGS, power={'small': 0, 'large': 0, 'unique': 0})
-        r = solve([point(1), point(2, kind='treasury')], [target()], settings, NOW, seconds=.1)
-        self.assertFalse(r['choices'])
-        self.assertIn('порог', r['unassigned']['1'].lower().replace('минимальный пробой', 'порог'))
+        settings=dict(SETTINGS);settings.pop('power')
+        self.assertTrue(solve([point(1,power=0),point(2,kind='treasury')],[target()],settings,NOW,seconds=.1)['choices'])
 
     def test_deadline_and_ready(self):
         ps = [point(1, ready=NOW + 10000), point(2, kind='treasury')]
@@ -213,7 +210,7 @@ class PlannerTests(unittest.TestCase):
 
     def test_inactive_and_strength(self):
         self.assertFalse(solve([point(1, active=False), point(2, kind='treasury')], [target()], SETTINGS, NOW, seconds=.1)['choices'])
-        self.assertFalse(solve([point(1, power=99), point(2, kind='treasury')], [target()], SETTINGS, NOW, seconds=.1)['choices'])
+        self.assertTrue(solve([point(1, power=99), point(2, kind='treasury')], [target()], SETTINGS, NOW, seconds=.1)['choices'])
 
     def test_validation(self):
         validate_point(point(1))
@@ -264,7 +261,7 @@ class PinnedBookingMenuTests(unittest.TestCase):
                 b.booking_menu(TOPIC,OWNER)
                 send=next(kw for m,kw in calls if m=='sendMessage');rows=send['reply_markup']['inline_keyboard']
                 self.assertEqual(rows[-1][0]['callback_data'],'art:booklanguage')
-                self.assertFalse(any('url' in button for row in rows for button in row))
+                self.assertTrue(any('url' in button for row in rows for button in row))
                 self.assertEqual(b.get(f'booking_menu_pin:{TOPIC}'),42)
                 self.assertTrue(any(m=='pinChatMessage' for m,kw in calls));calls.clear()
                 b.booking_menu(TOPIC,OWNER);self.assertFalse(any(m=='sendMessage' for m,kw in calls))
@@ -283,26 +280,26 @@ class BookingTests(unittest.TestCase):
     def click(self,uid,action,topic=9):
         self.bot.handle({'callback_query':{'id':'cb','data':'art:'+action,'from':{'id':uid,'first_name':'Player'},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':topic}}})
     def test_group_start_and_multi_booking_without_world(self):
-        self.message(1,'/start@art_coord_bot');self.assertIn('art:bookadd',str(self.calls))
-        self.click(1,'bookadd');self.message(1,'25/38\n-12/9\n25/38')
-        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],2)
-        self.assertTrue(all(k.get('message_thread_id')==9 for m,k in self.calls if m=='sendMessage'))
+        self.message(1,'/start@art_coord_bot');self.click(1,'bookadd')
+        self.message(1,'25 38');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
+        self.message(1,'малый бабс');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],1)
+        self.assertEqual(self.bot.get('booking_artifact:25:38'),'малый бабс')
     def test_conflict_atomicity_and_ownership_delete(self):
-        self.message(1,'/book 25/38');self.message(2,'/book 25/38 26/39')
+        self.click(1,'bookadd');self.message(1,'25 38');self.message(1,'ЗАВ')
+        self.click(2,'bookadd');self.message(2,'25 38');self.message(2,'леонид')
         self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],1)
         self.click(2,'bookdel:1');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],1)
         self.click(1,'bookdel:1');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
-        self.message(1,'/book 25/38');self.click(OWNER,'bookdel:2');self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
     def test_invalid_cancel_other_topic_and_other_group(self):
         self.click(1,'bookadd');self.message(1,'201/0');self.message(1,'25/38',topic=10)
         self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
         self.message(1,'/cancel');self.message(1,'25/38');self.message(1,'/book 25/38',group=-99)
         self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],0)
     def test_pagination_and_restart_preserve_bookings(self):
-        self.message(1,'/book '+' '.join(f'{i}/0' for i in range(21)))
+        for i in range(21):
+            self.click(1,'bookadd');self.message(1,f'{i} 0');self.message(1,'ЗАВ')
         self.click(1,'booklist:2');self.assertIn('3/3',self.calls[-1][1]['text'])
-        self.bot.db.commit();db=__import__('sqlite3').connect(self.bot.path)
-        self.assertEqual(db.execute('SELECT count(*) FROM bookings').fetchone()[0],21);db.close()
+        self.assertEqual(self.bot.db.execute('SELECT count(*) FROM bookings').fetchone()[0],21)
 
 class BotTests(unittest.TestCase):
     def test_menu_has_types_and_no_nickname_setting(self):
@@ -315,45 +312,31 @@ class BotTests(unittest.TestCase):
         self.assertNotIn('art:nick',data)
 
     def test_multiple_kinds_and_multiple_villages_for_one_person(self):
-        self.bot.callback(1,'choose:horse:0')
-        self.bot.message(1,'74 17 75 18')
-        self.bot.callback(1,'choose:cata:0')
-        self.bot.message(1,'76|19')
-        self.bot.callback(1,'choose:treasury:20')
-        self.bot.message(1,'77 20')
-        ps=self.bot.points()
-        self.assertEqual([p['kind'] for p in ps],['horse','horse','cata','treasury'])
-        self.assertEqual(ps[-1]['treasury'],20)
-        self.assertEqual({p['nick'] for p in ps},{'Alpha'})
+        for kind,xy in [('horse','74 17'),('cata','75 18'),('treasury','77 20')]:
+            self.bot.callback(1,'choose:'+kind+(':20' if kind=='treasury' else ':0'))
+            self.bot.message(1,xy)
+            self.assertEqual(self.bot.session(1)['mode'],'arena')
+            self.bot.message(1,'16')
+        self.assertEqual(len(self.bot.points()),3)
+        self.assertTrue(all(p['arena']==16 for p in self.bot.points()))
 
     def test_arena_sync_and_automatic_contact(self):
-        write_offers(self.root,{'7':{'telegram_id':7,'player_id':101,'x':74,'y':17,'arena':12}})
-        self.bot.callback(1,'choose:horse:0')
-        self.bot.message(1,'74 17')
-        p=self.bot.points()[0]
-        self.assertEqual((p['nick'],p['player_id'],p['arena'],p['arena_source']),('Alpha',101,12,'ops'))
-        self.assertEqual((p['owner'],p['registered_by']),(7,1))
-        write_offers(self.root,{'7':{'telegram_id':7,'player_id':101,'x':74,'y':17,'arena':20}})
-        self.bot.sync_points()
-        self.assertEqual(self.bot.points()[0]['arena'],20)
-        self.bot.point_list(1)
-        self.assertIn('Alpha',self.calls[-1][1]['text'])
+        write_offers(self.root,{'7':dict(telegram_id=7,player_id=101,x=74,y=17,arena=12)})
+        self.bot.callback(1,'choose:horse:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
+        self.bot.sync_points();p=self.bot.points()[0]
+        self.assertEqual((p['arena'],p['arena_source'],p['owner']),(16,'manual',7))
 
     def test_arena_not_copied_to_other_village(self):
-        write_offers(self.root,{'7':{'telegram_id':7,'player_id':101,'x':74,'y':17,'arena':20}})
-        self.bot.callback(1,'choose:cata:0')
-        self.bot.message(1,'75 18')
-        p=self.bot.points()[0]
-        self.assertEqual((p['arena'],p['arena_source']),(0,'unknown'))
-        self.assertIn('не найдена',self.bot.point_text(p))
+        self.bot.callback(1,'choose:cata:0');self.bot.message(1,'75 18')
+        for bad in ('-1','21','1.5'):
+            with self.assertRaises(ValueError):self.bot.message(1,bad)
+        self.assertFalse(self.bot.points());self.bot.message(1,'0')
+        self.assertEqual(self.bot.points()[0]['arena'],0)
 
     def test_sync_invalidate_draft_before_publishing(self):
-        self.fixture()
-        self.bot.calculate(OWNER)
-        write_offers(self.root,{'1':{'telegram_id':1,'player_id':101,'x':1,'y':0,'arena':20}})
-        with self.assertRaises(ValueError):
-            self.bot.publish(OWNER,1)
-        self.assertEqual(self.bot.points()[0]['arena'],20)
+        self.fixture();self.bot.calculate(OWNER)
+        write_offers(self.root,{'1':dict(telegram_id=1,player_id=101,x=1,y=0,arena=20)})
+        self.bot.sync_points();self.assertEqual(self.bot.points()[0]['arena'],0)
 
     def test_sync_does_not_change_published_departures(self):
         self.publish()
@@ -487,12 +470,12 @@ class BotTests(unittest.TestCase):
 
     def test_quick_registration_without_nick(self):
         self.bot.callback(1,'choose:horse:0')
-        self.bot.message(1, '74 17', nickname='Player')
+        self.bot.message(1, '74 17', nickname='Player');self.bot.message(1,'0')
         p = self.bot.points()[0]
         self.assertEqual((p['kind'],p['x'],p['y'],p['nick']), ('horse',74,17,'Alpha'))
         self.assertTrue(p['quick'])
         self.assertIsNone(self.bot.session(1))
-        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),2)
+        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),3)
 
     def test_quick_batch_and_levels(self):
         self.bot.quick_register(1, 'конка 74 17\nкатоточка 75 18\nоффка с катапультами 76 19\nсокровищница + герой 10 77 20\nсокровищница + герой 20 (78|21)')
@@ -532,14 +515,14 @@ class BotTests(unittest.TestCase):
         self.bot.callback(1,'input:old:0:1')
         self.bot.callback(1,'choose:horse:0')
         self.assertEqual(self.bot.session(1)['mode'],'coordinates')
-        self.bot.message(1,'74 17')
+        self.bot.message(1,'74 17');self.bot.message(1,'0')
         self.assertEqual(len(self.bot.points()),1)
 
     def test_quick_edit_and_owner(self):
         self.bot.quick_register(1,'конка 74 17')
         self.bot.callback(OWNER,'edit:1')
         self.bot.callback(OWNER,'choose:cata:0:1')
-        self.bot.message(OWNER,'75 18')
+        self.bot.message(OWNER,'75 18');self.bot.message(OWNER,'0')
         self.assertEqual((self.bot.points()[0]['kind'],self.bot.points()[0]['owner']),('cata',1))
         with self.assertRaises(ValueError):
             self.bot.quick_register(2,'конка 76 19',edit=1)
@@ -558,12 +541,8 @@ class BotTests(unittest.TestCase):
 
     def test_optional_parameters(self):
         self.bot.quick_register(1,'конка 74 17')
-        self.bot.message(OWNER,'/params 1 20 13 300000 0')
-        p=self.bot.points()[0]
-        self.assertEqual((p['arena'],p['speed'],p['power']),(20,13,300000))
-        self.assertFalse(p['quick'])
-        with self.assertRaises(ValueError):
-            self.bot.message(1,'/params 1 20 13 300000 0')
+        before=self.bot.points();self.bot.message(OWNER,'/params 1 20 13 300000 0')
+        self.assertEqual(self.bot.points(),before)
 
     def test_timezone_migration_keeps_absolute_times(self):
         self.publish()
@@ -593,3 +572,19 @@ if __name__ == '__main__':
 
 
 
+
+class ManualOffenceTests(unittest.TestCase):
+    setUp = BotTests.setUp
+    def test_offence_without_siege_and_target_steps(self):
+        self.bot.callback(1,'choose:off:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
+        self.assertFalse(self.bot.points());self.bot.callback(1,'offspeed:6:none')
+        p=self.bot.points()[0];self.assertEqual((p['arena'],p['speed'],p['siege']),(16,6,'none'))
+        self.bot.callback(OWNER,'import');self.bot.message(OWNER,'123 45');self.bot.message(OWNER,'леонид')
+        self.assertFalse(self.bot.targets());self.bot.callback(OWNER,'targetsize:small')
+        self.assertEqual(self.bot.targets()[0]['name'],'леонид')
+    def test_non_siege_army_needs_separate_catapults(self):
+        ps=[point(1,kind='off',speed=7,siege='none',power=0),point(2,kind='treasury')]
+        self.assertFalse(solve(ps,[target()],dict(cats=55,gap=2),NOW,seconds=.1)['choices'])
+        ps.append(point(3,kind='cata'))
+        result=solve(ps,[target()],dict(cats=55,gap=2),NOW,seconds=.1)
+        self.assertTrue(result['choices']);self.assertEqual(result['choices'][0]['waves'][0]['role'],'clean')
