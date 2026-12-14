@@ -141,76 +141,88 @@ class TravelTests(unittest.TestCase):
         self.assertEqual(parse_date('01.07.2026 12:00:00'), int(datetime(2026,7,1,11,tzinfo=timezone.utc).timestamp()))
 
 
+def train_points(ps):
+    result=[]
+    for p in ps:
+        if p['kind'] in ('off','horse') and not p.get('treasury'):
+            p=dict(p,siege='none',cats=0,speed=7)
+        result.append(p)
+    if not any(p['kind']=='cata' for p in result):
+        for i,p in enumerate(list(result)):
+            if p['kind'] in ('off','horse') and not p.get('treasury'):
+                result.append(point(100+i,owner=900+i,kind='cata',x=100+i))
+    return result
+
 class PlannerTests(unittest.TestCase):
     def test_one_game_hero_across_two_telegram_profiles(self):
         ps=[point(1),point(2),point(3,kind='treasury',player_id=101),point(4,kind='treasury',player_id=101)]
-        r=solve(ps,[target(),target(2)],SETTINGS,NOW,seconds=.1)
+        r=solve(train_points(ps),[target(),target(2)],SETTINGS,NOW,seconds=.1)
         self.assertEqual(len(r['choices']),1)
 
     def test_two_game_accounts_one_contact_can_use_two_heroes(self):
         ps=[point(1),point(2),point(3,owner=9,kind='treasury',player_id=101),point(4,owner=9,kind='treasury',player_id=102)]
-        r=solve(ps,[target(),target(2)],SETTINGS,NOW,seconds=.1)
+        r=solve(train_points(ps),[target(),target(2)],SETTINGS,NOW,seconds=.1)
         self.assertEqual(len(r['choices']),2)
     def test_combined_and_capture(self):
         ps = [point(1), point(2, kind='treasury')]
-        r = solve(ps, [target()], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)
         self.assertTrue(r['optimal'])
         waves = r['choices'][0]['waves']
-        self.assertEqual([w['role'] for w in waves], ['combined', 'capture'])
+        self.assertEqual([w['role'] for w in waves], ['clean', 'cata', 'capture'])
         self.assertEqual(waves[1]['arrive'] - waves[0]['arrive'], 2)
         self.assertTrue(all(w['depart'] >= NOW for w in waves))
 
     def test_three_waves(self):
         ps = [point(1, kind='horse'), point(2, kind='cata'), point(3, kind='treasury')]
-        waves = solve(ps, [target()], SETTINGS, NOW, seconds=.1)['choices'][0]['waves']
+        waves = solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)['choices'][0]['waves']
         self.assertEqual([w['role'] for w in waves], ['clean', 'cata', 'capture'])
         self.assertEqual([waves[i+1]['arrive'] - waves[i]['arrive'] for i in range(2)], [2, 2])
 
     def test_all_in_one(self):
         ps = [point(1, hero=True, treasury=20)]
-        r = solve(ps, [target()], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)
         self.assertEqual(r['choices'][0]['waves'][0]['role'], 'all')
 
     def test_same_hero_in_two_villages(self):
         ps = [point(1, owner=7), point(2, owner=8), point(3, owner=9, kind='treasury'), point(4, owner=9, kind='treasury')]
-        r = solve(ps, [target(), target(2, x=11)], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target(), target(2, x=11)], SETTINGS, NOW, seconds=.1)
         self.assertEqual(len(r['choices']), 1)
 
     def test_hero_in_cleaner_cannot_capture_elsewhere(self):
         ps = [point(1, owner=7, hero=True), point(2, owner=7, kind='treasury')]
-        self.assertFalse(solve(ps, [target()], SETTINGS, NOW, seconds=.1)['choices'])
+        self.assertFalse(solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)['choices'])
 
     def test_duplicate_roles_same_village(self):
         ps = [point(1), point(2, x=1, owner=1), point(3, kind='treasury'), point(4, kind='treasury')]
-        r = solve(ps, [target(), target(2)], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target(), target(2)], SETTINGS, NOW, seconds=.1)
         self.assertEqual(len(r['choices']), 1)
 
     def test_priority_beats_proximity(self):
         ps = [point(1), point(2, kind='treasury')]
-        r = solve(ps, [target(1, x=2, priority=3), target(2, x=100, priority=1)], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target(1, x=2, priority=3), target(2, x=100, priority=1)], SETTINGS, NOW, seconds=.1)
         self.assertEqual(r['choices'][0]['target'], 2)
 
     def test_global_assignment_preserves_large_holder(self):
         ps = [point(1), point(2), point(3, kind='treasury', treasury=20), point(4, kind='treasury', treasury=10, x=-100)]
-        r = solve(ps, [target(), target(2, size='large')], SETTINGS, NOW, seconds=.5)
+        r = solve(train_points(ps), [target(), target(2, size='large')], SETTINGS, NOW, seconds=.5)
         self.assertEqual(len(r['choices']), 2)
         small = next(c for c in r['choices'] if c['target'] == 1)
         self.assertEqual(small['waves'][-1]['point'], 4)
 
     def test_no_unknown_defence(self):
         settings=dict(SETTINGS);settings.pop('power')
-        self.assertTrue(solve([point(1,power=0),point(2,kind='treasury')],[target()],settings,NOW,seconds=.1)['choices'])
+        self.assertTrue(solve(train_points([point(1,power=0),point(2,kind='treasury')]),[target()],settings,NOW,seconds=.1)['choices'])
 
     def test_deadline_and_ready(self):
         ps = [point(1, ready=NOW + 10000), point(2, kind='treasury')]
-        r = solve(ps, [target(deadline=NOW + 1000)], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target(deadline=NOW + 1000)], SETTINGS, NOW, seconds=.1)
         self.assertFalse(r['choices'])
-        r = solve(ps, [target()], SETTINGS, NOW, seconds=.1)
+        r = solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)
         self.assertGreaterEqual(r['choices'][0]['waves'][0]['depart'], NOW+10000)
 
     def test_inactive_and_strength(self):
-        self.assertFalse(solve([point(1, active=False), point(2, kind='treasury')], [target()], SETTINGS, NOW, seconds=.1)['choices'])
-        self.assertTrue(solve([point(1, power=99), point(2, kind='treasury')], [target()], SETTINGS, NOW, seconds=.1)['choices'])
+        self.assertFalse(solve(train_points([point(1, active=False), point(2, kind='treasury')]), [target()], SETTINGS, NOW, seconds=.1)['choices'])
+        self.assertTrue(solve(train_points([point(1, power=99), point(2, kind='treasury')]), [target()], SETTINGS, NOW, seconds=.1)['choices'])
 
     def test_validation(self):
         validate_point(point(1))
@@ -391,7 +403,7 @@ class BotTests(unittest.TestCase):
 
     def fixture(self):
         with self.bot.db:
-            for p in [point(1), point(2, kind='treasury')]:
+            for p in [point(1,hero=True,treasury=20), point(2, kind='treasury')]:
                 self.bot.db.execute('INSERT INTO points(owner,data) VALUES(?,?)', (p['owner'], json.dumps(p)))
             self.bot.db.execute('INSERT INTO targets(data) VALUES(?)', (json.dumps(target()),))
 
@@ -483,7 +495,7 @@ class BotTests(unittest.TestCase):
 
     def test_quick_points_can_be_planned_as_provisional(self):
         self.bot.quick_register(1,'оффка с катапультами 1 0')
-        self.bot.quick_register(2,'сокровищница + герой 20 2 0')
+        self.bot.quick_register(1,'сокровищница + герой 20 1 0')
         with self.bot.db:
             self.bot.db.execute('INSERT INTO targets(data) VALUES(?)',(json.dumps(target()),))
             self.bot.put('settings',dict(SETTINGS,power={'small':0,'large':0,'unique':0}))
@@ -517,7 +529,7 @@ class ManualOffenceTests(unittest.TestCase):
         self.assertFalse(self.bot.targets());self.bot.callback(OWNER,'targetsize:small')
         self.assertEqual(self.bot.targets()[0]['name'],'леонид')
     def test_non_siege_army_needs_separate_catapults(self):
-        ps=[point(1,kind='off',speed=7,siege='none',power=0),point(2,kind='treasury')]
+        ps=[point(1,kind='off',speed=7,siege='none',power=0,cats=0),point(2,kind='treasury')]
         self.assertFalse(solve(ps,[target()],dict(cats=55,gap=2),NOW,seconds=.1)['choices'])
         ps.append(point(3,kind='cata'))
         result=solve(ps,[target()],dict(cats=55,gap=2),NOW,seconds=.1)
@@ -593,23 +605,47 @@ class UniqueAndClearingHeroTests(unittest.TestCase):
     def test_unique_beats_nearer_priority_one_target(self):
         ps=[point(1),point(2,kind='treasury')]
         ts=[target(1,x=3,priority=1),target(2,x=100,size='unique',priority=3)]
-        result=solve(ps,ts,SETTINGS,NOW,seconds=.1)
+        result=solve(train_points(ps),ts,SETTINGS,NOW,seconds=.1)
         self.assertEqual([c['target'] for c in result['choices']],[2])
     def test_clearing_hero_cannot_capture_from_another_village(self):
         ps=[point(1,player_id=101,hero=False),point(2,kind='treasury',player_id=101)]
-        result=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        result=solve(train_points(ps),[target()],SETTINGS,NOW,seconds=.1)
         self.assertFalse(result['choices'])
         ps.append(point(3,kind='treasury',player_id=202))
-        result=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        result=solve(train_points(ps),[target()],SETTINGS,NOW,seconds=.1)
         waves=result['choices'][0]['waves']
         self.assertTrue(waves[0]['hero']);self.assertEqual(waves[-1]['point'],3)
         self.assertIn('h:game:101',result['choices'][0]['resources'])
     def test_same_account_cannot_clear_two_targets(self):
         ps=[point(1,player_id=101),point(2,player_id=101),point(3,kind='treasury',player_id=202),point(4,kind='treasury',player_id=303)]
-        result=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
+        result=solve(train_points(ps),[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
         self.assertEqual(len(result['choices']),1)
     def test_combined_clear_and_capture_uses_one_hero(self):
         ps=[point(1,hero=False,treasury=20,player_id=101)]
-        result=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        result=solve(train_points(ps),[target()],SETTINGS,NOW,seconds=.1)
         waves=result['choices'][0]['waves'];self.assertEqual(len(waves),1)
         self.assertEqual(waves[0]['role'],'all');self.assertTrue(waves[0]['hero'])
+
+class CaptureScenarioTests(unittest.TestCase):
+    def test_solo_requires_catapults_hero_and_treasury_20_for_unique(self):
+        for level,expected in ((0,False),(10,False),(20,True)):
+            ps=[point(1,hero=False,treasury=level)]
+            r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
+            self.assertEqual(bool(r['choices']),expected)
+            if expected:
+                w=r['choices'][0]['waves'];self.assertEqual(len(w),1);self.assertEqual(w[0]['role'],'all');self.assertTrue(w[0]['hero'])
+    def test_only_fast_clear_catapult_point_and_separate_hero_train(self):
+        for siege,speed,cats,expected in [('none',7,0,True),('ram',4,0,False),('cata',3,60,False)]:
+            ps=[point(1,siege=siege,speed=speed,cats=cats),point(2,kind='cata'),point(3,kind='treasury')]
+            r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
+            self.assertEqual(bool(r['choices']),expected)
+            if expected:
+                w=r['choices'][0]['waves'];self.assertEqual([x['role'] for x in w],['clean','cata','capture'])
+                self.assertEqual([x['hero'] for x in w],[True,False,True]);self.assertEqual(w[0]['cats'],0)
+                self.assertLess(w[0]['arrive'],w[1]['arrive']);self.assertLess(w[1]['arrive'],w[2]['arrive'])
+        ps=[point(1,siege='none',speed=7,cats=0),point(2,kind='cata'),point(3,kind='treasury',treasury=10)]
+        self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_treasury_registered_in_same_off_village_enables_solo(self):
+        ps=[point(1,player_id=101),point(2,kind='treasury',x=1,owner=1,player_id=101)]
+        r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
+        self.assertEqual([w['role'] for w in r['choices'][0]['waves']],['all'])

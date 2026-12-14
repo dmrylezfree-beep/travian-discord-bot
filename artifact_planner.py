@@ -61,7 +61,10 @@ def candidates(points, target, settings, start, cap=160):
     gap = settings['gap']
     cats_needed = settings['cats']
     level = 10 if target['size'] == 'small' else 20
-    eligible = [dict(p, hero=True) if p['kind'] in ('off','horse') else dict(p) for p in points if p.get('active', True)]
+    eligible = [dict(p, hero=True) if p['kind'] in ('off','horse') else dict(p,hero=False) if p['kind']=='cata' else dict(p) for p in points if p.get('active', True)]
+    for p in eligible:
+        if p['kind'] in ('off','horse'):
+            p['treasury']=max([p.get('treasury',0)]+[h.get('treasury',0) for h in eligible if h['kind']=='treasury' and (h['x'],h['y'])==(p['x'],p['y']) and resources(h,hero=True) & resources(p,hero=True) == resources(p,hero=True)])
     cleaners = [p for p in eligible if p['kind'] in ('off', 'horse')]
     siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p.get('siege','cata')=='cata' and (p.get('quick') or p['cats'] >= cats_needed)]
     holders = [p for p in eligible if p.get('hero') and p.get('treasury', 0) >= level]
@@ -102,23 +105,21 @@ def candidates(points, target, settings, start, cap=160):
         if p in siege and p in holders:
             a = earliest(p)
             add(resources(p), [wave(p, 'all', a)], a, 0)
+        # A train starts with a fast clear, without catapults or rams.
+        if p.get('siege', 'none' if p['kind']=='horse' else 'cata') != 'none' or p.get('cats',0) or p['speed'] < 6:
+            continue
         for s in siege:
-            combined = p['id'] == s['id']
-            rp, rs = resources(p), resources(s)
-            if not combined and rp & rs:
-                continue
-            used = rp | rs
+            if s['kind']!='cata':continue
+            rp,rs=resources(p),resources(s)
+            if rp & rs:continue
+            used=rp|rs
             for h in holders:
-                rh = resources(h)
-                if used & rh:
-                    continue
-                if combined:
-                    a = max(earliest(p) + gap, earliest(h))
-                    waves = [wave(p, 'combined', a - gap), wave(h, 'capture', a)]
-                else:
-                    a = max(earliest(p) + 2 * gap, earliest(s) + gap, earliest(h))
-                    waves = [wave(p, 'clean', a - 2 * gap), wave(s, 'cata', a - gap), wave(h, 'capture', a)]
-                add(used | rh, waves, a, 0)
+                if h['kind']!='treasury':continue
+                rh=resources(h)
+                if used & rh:continue
+                a=max(earliest(p)+2*gap,earliest(s)+gap,earliest(h))
+                waves=[wave(p,'clean',a-2*gap),wave(s,'cata',a-gap),wave(h,'capture',a)]
+                add(used|rh,waves,a,0)
     if not result:
         return [], 'Конфликт героя/деревни либо невозможно уложиться в срок.', trimmed
     # One best route per exact resource set; a slower route has no benefit here.
