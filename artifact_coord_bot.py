@@ -43,6 +43,7 @@ TRANSLATIONS.update({'Приоритет: быстрейший захват ун
 TRANSLATIONS.update({'Есть ли в этой оффке пустая сокровищница? Выберите уровень.': {'en': 'Does this offence village have an empty Treasury? Select its level.', 'ja': 'この攻撃村に空の宝物庫はありますか？レベルを選択してください。'}, 'Нет сокровищницы': {'en': 'No Treasury', 'ja': '宝物庫なし'}, 'Сокровищница 10': {'en': 'Treasury 10', 'ja': '宝物庫10'}, 'Сокровищница 20': {'en': 'Treasury 20', 'ja': '宝物庫20'}, 'не указана — измените точку': {'en': 'not specified — edit the village', 'ja': '未設定 — 村を編集してください'}, 'Приоритет: быстрейший захват уникальных → целей вне +/+ → целей внутри +/+.': {'en': 'Priority: fastest capture of uniques, then targets outside +/+, then targets inside +/+.', 'ja': '優先順：ユニークの最速占領、+/+外の目標、+/+内の目標。'}, 'Сначала укажите координаты, арену и состав выхода.': {'en': 'Enter coordinates, Tournament Square level and troops first.', 'ja': '先に座標、競技場、部隊を入力してください。'}})
 TRANSLATIONS.update({' без катапульт и таранов': {'en': ' without catapults or rams', 'ja': '（投石機・破城槌なし）'}})
 TRANSLATIONS.update({'Введите базовую скорость в клетках/час, без бонуса арены и сапог. Допустимо число от 1 до 100, например 14 или 7.5.': {'en': 'Enter base speed in fields/hour, excluding Tournament Square and boots bonuses. Enter 1–100, e.g. 14 or 7.5.', 'ja': '競技場と靴のボーナスを除く基本速度（マス/時）を1〜100で入力してください。例：14、7.5。'}, 'Скорость: число от 1 до 100.': {'en': 'Speed: a number from 1 to 100.', 'ja': '速度：1〜100の数値。'}, ' ⚡ Скорость': {'en': ' ⚡ Speed', 'ja': ' ⚡ 速度'}, '⚡ Скорость: ': {'en': '⚡ Speed: ', 'ja': '⚡ 速度：'}, ' кл/ч': {'en': ' fields/h', 'ja': ' マス/時'}})
+TRANSLATIONS.update({'🏺 План отправок #': {'en': '🏺 Departure plan #', 'ja': '🏺 出発計画 #'}, 'Рекомендация · время сервера': {'en': 'Recommendation · server time', 'ja': '提案・サーバー時間'}, 'Целей: ': {'en': 'Targets: ', 'ja': '目標：'}, '🚀 Отправка → 🏁 Приход': {'en': '🚀 Departure → 🏁 Arrival', 'ja': '🚀 出発 → 🏁 到着'}, '⚔️ Пробой без осадных + герой': {'en': '⚔️ Clear without siege + hero', 'ja': '⚔️ 掃討（攻城兵器なし）＋英雄'}, '⚔️ Пробой и снос + герой': {'en': '⚔️ Clear and demolish + hero', 'ja': '⚔️ 掃討・破壊＋英雄'}, '⚔️ Пробой, снос и захват + герой': {'en': '⚔️ Clear, demolish and capture + hero', 'ja': '⚔️ 掃討・破壊・占領＋英雄'}, '💥 Снос сокровищницы': {'en': '💥 Demolish Treasury', 'ja': '💥 宝物庫を破壊'}, '🏺 Захват героем': {'en': '🏺 Capture with hero', 'ja': '🏺 英雄で占領'}})
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
 def translate(text, language):
@@ -697,28 +698,41 @@ class Bot:
         return dict(row, data=json.loads(row['data']))
 
     def preview(self, uid, ident):
-        p = self.plan(ident)
-        result = p['data']
-        text = f'<b>Рекомендация #{ident}</b>\nЦелей подобрано: {len(result["choices"])}/{len(result["targets"])}\n'
-        text += ('Оптимум доказан для заданной модели.' if result['optimal'] else 'Лучший найденный план; глобальный оптимум не доказан.')
-        if result['candidate_limit']:
-            text += '\nДля скорости ограничен набор вариантов на цель.'
-        text += '\nПриоритет: быстрейший захват уникальных → целей вне +/+ → целей внутри +/+.\n'
-        if any(w.get('provisional') for c in result['choices'] for w in c['waves']):
-            text += ('\n⚠️ Предварительный план: арены указаны игроками вручную. '
-                     'скорость конки 9, катапульт 3, героя 14. Сила пробоя и число катапульт не подтверждены. '
-                     'Координатор проверяет достаточность войск, игроки сверяют время пути в игре.\n')
-        for c in result['choices']:
-            t = result['targets'][str(c['target'])]
-            text += f'\n<b>({t["x"]}|{t["y"]}) {esc(t["name"])} · П{t["priority"]} · захват {date(c["arrival"])}</b>\n'
-            for w in c['waves']:
-                text += f'{ROLE[w["role"]]}{' без катапульт и таранов' if w["role"]=="clean" else ""}{' + герой' if w['hero'] else ''} — {esc(w["nick"])} ({w["x"]}|{w["y"]})\nОтправка {date(w["depart"])} → приход {date(w["arrive"])}\n'
-        for key, why in result['unassigned'].items():
-            t = result['targets'][key]
-            text += f'\n⚠️ ({t["x"]}|{t["y"]}) {esc(t["name"])}: {esc(why)}\n'
-        text += '\nЭто рекомендация. Согласуйте выходы с участниками и проверьте время пути в игре.'
-        rows = [[button('🔄 Пересчитать', 'plan')]]
-        self.send(uid, text, rows)
+        result=self.plan(ident)['data']
+        def stamp(value):
+            return datetime.fromtimestamp(value,SERVER_TZ).strftime('%d.%m %H:%M:%S')
+        roles={'clean':'⚔️ Пробой без осадных + герой',
+               'combined':'⚔️ Пробой и снос + герой',
+               'all':'⚔️ Пробой, снос и захват + герой',
+               'cata':'💥 Снос сокровищницы', 'capture':'🏺 Захват героем'}
+        blocks=[]
+        for choice in result['choices']:
+            target=result['targets'][str(choice['target'])]
+            lines=[f'🎯 <b>{esc(target["name"])}</b> · {SIZES[target["size"]]}',
+                   f'<code>{target["x"]}/{target["y"]}</code> · 🏁 {stamp(choice["arrival"])}']
+            for number,wave in enumerate(sorted(choice['waves'],key=lambda w:w['arrive']),1):
+                lines += ['',f'{number}. <b>{esc(wave["nick"])}</b> · <code>{wave["x"]}/{wave["y"]}</code>',
+                          roles[wave['role']],
+                          f'🚀 {stamp(wave["depart"])} → 🏁 {stamp(wave["arrive"])}']
+            blocks.append('\n'.join(lines))
+        for key,reason in result['unassigned'].items():
+            target=result['targets'][key]
+            blocks.append(f'⚪ <b>{esc(target["name"])}</b> · <code>{target["x"]}/{target["y"]}</code>\n'+esc(reason))
+        header=(f'<b>🏺 План отправок #{ident}</b>\n'
+                f'Рекомендация · время сервера\n'
+                f'Целей: {len(result["choices"])}/{len(result["targets"])}\n'
+                '🚀 Отправка → 🏁 Приход')
+        # Keep an entire target and its waves together on each message.
+        pages=[];current=[];length=len(header)
+        for block in blocks:
+            if current and length+len(block)>3000:
+                pages.append(current);current=[];length=len(header)
+            current.append(block);length+=len(block)+20
+        if current or not pages:pages.append(current)
+        for index,page in enumerate(pages,1):
+            suffix=f' · {index}/{len(pages)}' if len(pages)>1 else ''
+            text=header.replace('</b>',suffix+'</b>',1)+'\n\n'+'\n\n━━━━━━━━━━━━\n\n'.join(page)
+            self.send(uid,text,[[button('🔄 Пересчитать','plan')]] if index==len(pages) else None)
 
     def operation(self, uid):
         self.require_admin(uid)

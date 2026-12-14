@@ -504,7 +504,7 @@ class BotTests(unittest.TestCase):
         r=self.bot.plan(1)['data']
         self.assertEqual(len(r['choices']),1)
         self.assertTrue(all(w['provisional'] for w in r['choices'][0]['waves']))
-        self.assertTrue(any('Предварительный' in c[1].get('text','') for c in self.calls))
+        self.assertTrue(any('План отправок' in c[1].get('text','') for c in self.calls))
 
     def test_optional_parameters(self):
         self.bot.quick_register(1,'конка 74 17')
@@ -765,3 +765,28 @@ class HeroAndHorseSpeedTests(unittest.TestCase):
         t=target(x=100,y=100)
         self.assertLess(travel(p,t),travel(dict(p,speed=9),t))
         self.bot.sync_points();self.assertEqual(self.bot.points()[0]['speed'],12.5)
+
+class RecommendationLayoutTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    fixture=BotTests.fixture
+    def test_plan_is_compact_and_contains_essential_departure_details(self):
+        self.fixture();self.bot.calculate(OWNER)
+        text=self.calls[-1][1]['text']
+        for label in ('План отправок','Рекомендация','время сервера','Отправка','Приход','Alpha','1/0'):
+            self.assertIn(label,text)
+        for extra in ('Оптимум','глобальный','модели','Приоритет:','Сила пробоя','Показаны','П2'):
+            self.assertNotIn(extra,text)
+    def test_target_blocks_are_not_split_and_names_are_escaped(self):
+        self.fixture();self.bot.calculate(OWNER);p=self.bot.plan(1)['data'];choice=p['choices'][0]
+        p['choices']=[];p['targets']={};p['unassigned']={}
+        for i in range(20):
+            c=dict(choice,target=i);p['choices'].append(c)
+            p['targets'][str(i)]=dict(target(),id=i,name='Чаша <test> '+str(i))
+        with self.bot.db:self.bot.db.execute('UPDATE plans SET data=? WHERE id=1',(json.dumps(p),))
+        self.calls.clear();self.bot.preview(OWNER,1)
+        texts=[kw['text'] for m,kw in self.calls if m=='sendMessage']
+        self.assertGreater(len(texts),1)
+        self.assertTrue(all(len(text)<3500 for text in texts))
+        self.assertEqual(sum(text.count('🎯 <b>') for text in texts),20)
+        self.assertTrue(all('<test>' not in text for text in texts))
+        self.assertTrue(all('Отправка' in text for text in texts))
