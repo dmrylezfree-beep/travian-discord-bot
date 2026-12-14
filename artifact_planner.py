@@ -25,7 +25,7 @@ def travel(point, target):
 
 
 def resources(point, hero=None):
-    r = {f"v:{point['x']}:{point['y']}"}
+    r = {f"v:{point['x']}:{point['y']}", f"u:telegram:{point['owner']}"}
     if point.get('hero') if hero is None else hero:
         account = f"game:{point['player_id']}" if point.get('player_id') else f"telegram:{point['owner']}"
         r.add('h:' + account)
@@ -57,13 +57,19 @@ def validate_point(p):
         raise ValueError('Неверное время готовности.')
 
 
+def target_priority(target):
+    if target['size']=='unique':return 0
+    if target['x']<=0 or target['y']<=0:return 1
+    return target['priority']+1
+
+
 def candidates(points, target, settings, start, cap=160):
     gap = settings['gap']
     cats_needed = settings['cats']
     level = 10 if target['size'] == 'small' else 20
     eligible = [dict(p, hero=True) if p['kind'] in ('off','horse') else dict(p,hero=False) if p['kind']=='cata' else dict(p) for p in points if p.get('active', True)]
     for p in eligible:
-        if p['kind'] in ('off','horse'):
+        if p['kind'] in ('off','horse') and not p.get('treasury_configured'):
             p['treasury']=max([p.get('treasury',0)]+[h.get('treasury',0) for h in eligible if h['kind']=='treasury' and (h['x'],h['y'])==(p['x'],p['y']) and resources(h,hero=True) & resources(p,hero=True) == resources(p,hero=True)])
     cleaners = [p for p in eligible if p['kind'] in ('off', 'horse')]
     siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p.get('siege','cata')=='cata' and (p.get('quick') or p['cats'] >= cats_needed)]
@@ -97,7 +103,7 @@ def candidates(points, target, settings, start, cap=160):
     def add(used, waves, arrival, power):
         if target.get('deadline') and arrival > target['deadline']:
             return
-        result.append({'target': target['id'], 'priority': 0 if target['size']=='unique' else target['priority'],
+        result.append({'target': target['id'], 'priority': target_priority(target),
                        'resources': sorted(used), 'waves': waves,
                        'arrival': int(arrival), 'power': power})
 
@@ -155,12 +161,12 @@ def candidates(points, target, settings, start, cap=160):
 
 
 def score(choices, start):
-    counts, durations = [0, 0, 0, 0], [0, 0, 0, 0]
+    counts, durations = [0]*5, [0]*5
     for c in choices:
         i = c['priority']
         counts[i] += 1
         durations[i] += c['arrival'] - start
-    return tuple(-n for n in counts) + tuple(durations) + (sum(c['power'] for c in choices),)
+    return tuple(value for n,duration in zip(counts,durations) for value in (-n,duration))
 
 
 def solve(points, targets, settings, start, seconds=4, width=64):
@@ -178,7 +184,7 @@ def solve(points, targets, settings, start, seconds=4, width=64):
         clipped |= cut
         if why:
             reasons[str(t['id'])] = why
-    ordered = sorted(targets, key=lambda t: (0 if t['size']=='unique' else t['priority'], len(options[t['id']]), t['id']))
+    ordered = sorted(targets, key=lambda t: (target_priority(t), len(options[t['id']]), t['id']))
     # State: occupied resources and chosen candidates. Merge identical footprints.
     states = [(frozenset(), [])]
     for t in ordered:
@@ -205,15 +211,6 @@ def solve(points, targets, settings, start, seconds=4, width=64):
             nonlocal incumbent, complete
             if time.monotonic() >= deadline:
                 complete = False
-                return
-            # Optimistic bound on capture counts, ignoring every conflict.
-            counts = [0, 0, 0, 0]
-            for c in chosen:
-                counts[c['priority']] += 1
-            for t in ordered[i:]:
-                if options[t['id']]:
-                    counts[0 if t['size']=='unique' else t['priority']] += 1
-            if tuple(-n for n in counts) > score(incumbent, start)[:4]:
                 return
             if i == len(ordered):
                 if score(chosen, start) < score(incumbent, start):

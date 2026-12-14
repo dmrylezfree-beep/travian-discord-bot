@@ -162,7 +162,7 @@ class PlannerTests(unittest.TestCase):
     def test_two_game_accounts_one_contact_can_use_two_heroes(self):
         ps=[point(1),point(2),point(3,owner=9,kind='treasury',player_id=101),point(4,owner=9,kind='treasury',player_id=102)]
         r=solve(train_points(ps),[target(),target(2)],SETTINGS,NOW,seconds=.1)
-        self.assertEqual(len(r['choices']),2)
+        self.assertEqual(len(r['choices']),1)
     def test_combined_and_capture(self):
         ps = [point(1), point(2, kind='treasury')]
         r = solve(train_points(ps), [target()], SETTINGS, NOW, seconds=.1)
@@ -523,7 +523,7 @@ class ManualOffenceTests(unittest.TestCase):
     setUp = BotTests.setUp
     def test_offence_without_siege_and_target_steps(self):
         self.bot.callback(1,'choose:off:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
-        self.assertFalse(self.bot.points());self.bot.callback(1,'offspeed:6:none')
+        self.assertFalse(self.bot.points());self.bot.callback(1,'offspeed:6:none');self.bot.callback(1,'offtreasury:0')
         p=self.bot.points()[0];self.assertEqual((p['arena'],p['speed'],p['siege']),(16,6,'none'))
         self.bot.callback(OWNER,'import');self.bot.message(OWNER,'123 45');self.bot.message(OWNER,'леонид')
         self.assertFalse(self.bot.targets());self.bot.callback(OWNER,'targetsize:small')
@@ -672,3 +672,45 @@ class CombinedCaptureScenarioTests(unittest.TestCase):
         options,_,_=candidates(ps,target(size='unique'),SETTINGS,NOW)
         self.assertTrue(options)
         self.assertTrue(all([w['role'] for w in c['waves']]==['all'] for c in options))
+
+class TreasuryAndSectorTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    def test_off_treasury_explicit_choice_and_edit(self):
+        for level in (0,10,20):
+            self.bot.callback(1,'choose:off:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
+            self.bot.callback(1,'offspeed:3:cata')
+            self.assertEqual(self.bot.session(1)['mode'],'off_treasury')
+            self.bot.callback(1,f'offtreasury:{level}')
+            p=self.bot.points()[0];self.assertEqual(p['treasury'],level);self.assertTrue(p['treasury_configured'])
+    def test_explicit_no_treasury_overrides_other_registration(self):
+        ps=[point(1,player_id=101,treasury_configured=True,treasury=0),point(2,kind='treasury',x=1,owner=1,player_id=101)]
+        self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_outside_sector_beats_nearer_inside_priority_one(self):
+        ps=[point(1,treasury=20)]
+        result=solve(ps,[target(1,x=2,y=1,priority=1),target(2,x=-100,y=10,priority=3)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual([c['target'] for c in result['choices']],[2])
+    def test_unique_stays_above_outside_sector(self):
+        ps=[point(1,treasury=20)]
+        result=solve(ps,[target(1,x=-2,y=1),target(2,x=100,y=100,size='unique')],SETTINGS,NOW,seconds=.1)
+        self.assertEqual([c['target'] for c in result['choices']],[2])
+    def test_earliest_unique_beats_more_low_priority_captures(self):
+        from artifact_planner import score
+        fast=dict(priority=0,arrival=NOW+100)
+        slow=dict(priority=0,arrival=NOW+200)
+        extra=dict(priority=1,arrival=NOW+300)
+        self.assertLess(score([fast],NOW),score([slow,extra],NOW))
+
+class OneParticipantPerDepartureTests(unittest.TestCase):
+    def test_two_accounts_same_contact_can_only_capture_one_target(self):
+        ps=[point(1,owner=7,player_id=101,treasury=20),point(2,owner=7,player_id=202,treasury=20)]
+        r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),1)
+    def test_participant_cannot_fill_two_train_roles(self):
+        ps=[point(1,owner=7,player_id=101,siege='none',speed=7,cats=0),point(2,owner=7,player_id=202,kind='cata'),point(3,owner=8,kind='treasury')]
+        self.assertFalse(solve(ps,[target()],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_distinct_participants_can_capture_distinct_targets(self):
+        ps=[point(1,owner=7,player_id=101,treasury=20),point(2,owner=8,player_id=202,treasury=20)]
+        r=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(r['choices']),2)
+        owners=[w['owner'] for c in r['choices'] for w in c['waves']]
+        self.assertEqual(len(owners),len(set(owners)))
