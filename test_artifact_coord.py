@@ -878,3 +878,53 @@ class CropInputTests(unittest.TestCase):
         self.bot.message(1,'70000');self.bot.sync_points()
         self.assertEqual(self.bot.points()[0]['crop'],70000)
         self.assertIn('70000',self.bot.point_text(self.bot.points()[0]))
+
+class CoordinatorAvailabilityTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    fixture=BotTests.fixture
+    def test_pause_all_roles_and_resume_without_changing_player_data(self):
+        self.fixture()
+        with self.bot.db:
+            for p in [point(3,kind='cata',x=1,cats=120),point(4,kind='treasury',x=1)]:
+                self.bot.db.execute('INSERT INTO points(owner,data) VALUES(?,?)',(p['owner'],json.dumps(p)))
+        before=self.bot.points();self.bot.set_availability(OWNER,[(1,0)],True)
+        affected=[p for p in self.bot.planning_points() if (p['x'],p['y'])==(1,0)]
+        self.assertEqual(len(affected),3);self.assertTrue(all(not p['active'] for p in affected))
+        self.assertEqual(self.bot.points(),before)
+        self.bot.set_availability(OWNER,[(1,0)],False)
+        self.assertTrue(all(p['active'] for p in self.bot.planning_points()))
+    def test_exclusion_blocks_actual_calculation_and_invalidates_previous(self):
+        self.fixture();self.bot.calculate(OWNER)
+        self.assertTrue(self.bot.plan(1)['data']['choices'])
+        self.bot.callback(OWNER,'pause_coord:1:0:1:0')
+        self.assertEqual(self.bot.plan(1)['phase'],'superseded')
+        self.bot.calculate(OWNER);self.assertFalse(self.bot.plan(2)['data']['choices'])
+        self.bot.callback(OWNER,'pause_coord:1:0:0:0')
+        self.bot.calculate(OWNER);self.assertTrue(self.bot.plan(3)['data']['choices'])
+    def test_restart_sync_and_reregistration_do_not_restore_excluded_coordinates(self):
+        self.fixture();self.bot.set_availability(OWNER,[(1,0)],True)
+        self.bot.quick_register(1,'оффка с катапультами 1 0');self.bot.sync_points()
+        self.assertFalse(next(p for p in self.bot.planning_points() if p['id']==1)['active'])
+        reopened=Bot(self.bot.path,self.bot.call,clock=lambda:NOW,world=self.world)
+        try:
+            self.assertIn('1:0',reopened.excluded_coordinates())
+            self.assertFalse(next(p for p in reopened.planning_points() if p['id']==1)['active'])
+        finally:reopened.db.close()
+    def test_permissions_atomic_input_and_idempotent_buttons(self):
+        self.fixture()
+        for action in ('availability','availability_input:1','pause_coord:1:0:1:0'):
+            with self.assertRaises(ValueError):self.bot.callback(1,action)
+        with self.assertRaises(ValueError):self.bot.set_availability(1,[(1,0)],True)
+        with self.assertRaises(ValueError):self.bot.set_availability(OWNER,[(1,0),(199,199)],True)
+        self.assertFalse(self.bot.excluded_coordinates())
+        self.bot.callback(OWNER,'availability_input:1');self.bot.message(OWNER,'1 0\n2 0')
+        self.assertEqual(set(self.bot.excluded_coordinates()),{'1:0','2:0'})
+        revision=self.bot.get('revision');self.bot.set_availability(OWNER,[(1,0)],True)
+        self.assertEqual(self.bot.get('revision'),revision)
+        self.bot.callback(OWNER,'availability_input:0');self.bot.message(OWNER,'1 0\n2 0')
+        self.assertFalse(self.bot.excluded_coordinates())
+    def test_restore_keeps_players_own_disabled_status(self):
+        self.fixture();p=self.bot.points()[0];p['active']=False
+        with self.bot.db:self.bot.db.execute('UPDATE points SET data=? WHERE id=1',(json.dumps(p),))
+        self.bot.set_availability(OWNER,[(1,0)],True);self.bot.set_availability(OWNER,[(1,0)],False)
+        self.assertFalse(next(p for p in self.bot.planning_points() if p['id']==1)['active'])

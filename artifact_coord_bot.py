@@ -46,6 +46,7 @@ TRANSLATIONS.update({'Введите базовую скорость в клет
 TRANSLATIONS.update({'🏺 План отправок #': {'en': '🏺 Departure plan #', 'ja': '🏺 出発計画 #'}, 'Рекомендация · время сервера': {'en': 'Recommendation · server time', 'ja': '提案・サーバー時間'}, 'Целей: ': {'en': 'Targets: ', 'ja': '目標：'}, '🚀 Отправка → 🏁 Приход': {'en': '🚀 Departure → 🏁 Arrival', 'ja': '🚀 出発 → 🏁 到着'}, '⚔️ Пробой без осадных + герой': {'en': '⚔️ Clear without siege + hero', 'ja': '⚔️ 掃討（攻城兵器なし）＋英雄'}, '⚔️ Пробой и снос + герой': {'en': '⚔️ Clear and demolish + hero', 'ja': '⚔️ 掃討・破壊＋英雄'}, '⚔️ Пробой, снос и захват + герой': {'en': '⚔️ Clear, demolish and capture + hero', 'ja': '⚔️ 掃討・破壊・占領＋英雄'}, '💥 Снос сокровищницы': {'en': '💥 Demolish Treasury', 'ja': '💥 宝物庫を破壊'}, '🏺 Захват героем': {'en': '🏺 Capture with hero', 'ja': '🏺 英雄で占領'}})
 TRANSLATIONS.update({'Введите количество доступных катапульт. Каждые 60 — одна цель: 59 → 0, 60–119 → 1, 120–179 → 2.': {'en': 'Enter available catapults. Every 60 covers one target: 59 → 0, 60–119 → 1, 120–179 → 2.', 'ja': '利用可能な投石機数を入力。60台ごとに目標1件：59→0、60〜119→1、120〜179→2。'}, 'Количество катапульт: целое число от 0 до 1000000.': {'en': 'Catapults: an integer from 0 to 1000000.', 'ja': '投石機数：0〜1000000の整数。'}, '💥 Катапульт: ': {'en': '💥 Catapults: ', 'ja': '💥 投石機：'}, ' · целей: ': {'en': ' · targets: ', 'ja': ' ・目標数：'}, ' 💥 Катапульты': {'en': ' 💥 Catapults', 'ja': ' 💥 投石機'}, ' катапульт': {'en': ' catapults', 'ja': ' 台の投石機'}, '✏️ Интервал приходов': {'en': '✏️ Arrival interval', 'ja': '✏️ 到着間隔'}, 'Введите интервал между приходами: целое число от 1 до 60 секунд.': {'en': 'Enter arrival interval: an integer from 1 to 60 seconds.', 'ja': '到着間隔を1〜60秒の整数で入力してください。'}, 'Введите одно целое число.': {'en': 'Enter one integer.', 'ja': '整数を一つ入力してください。'}, 'Интервал приходов: 1–60 секунд.': {'en': 'Arrival interval: 1–60 seconds.', 'ja': '到着間隔：1〜60秒。'}})
 TRANSLATIONS.update({'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.': {'en': 'Enter offence crop upkeep as an integer, e.g. 60000. For a unique: one army of at least 70000 or two totalling at least 100000.', 'ja': '攻撃軍の穀物消費量を整数で入力（例：60000）。ユニークは1軍70000以上、または2軍合計100000以上。'}, 'Кроп оффа: целое число от 0 до 1000000000.': {'en': 'Army crop upkeep: an integer from 0 to 1000000000.', 'ja': '攻撃軍の穀物消費量：0〜1000000000の整数。'}, '🌾 Офф по кропу: ': {'en': '🌾 Army crop upkeep: ', 'ja': '🌾 攻撃軍の穀物消費量：'}, 'не указан': {'en': 'not specified', 'ja': '未設定'}, ' 🌾 Кроп оффа': {'en': ' 🌾 Army crop upkeep', 'ja': ' 🌾 攻撃軍の穀物消費量'}, ' кропа': {'en': ' crop upkeep', 'ja': ' 穀物消費量'}, 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.': {'en': 'A unique requires one army of at least 70000 crop upkeep or two totalling at least 100000.', 'ja': 'ユニークは1軍70000以上、または2軍合計100000以上が必要です。'}})
+TRANSLATIONS.update({'⏸ Доступность деревень': {'en': '⏸ Village availability', 'ja': '⏸ 村の利用可否'}, 'Выключение действует на все роли координат до ручного включения.': {'en': 'Pausing excludes all roles at these coordinates until manually enabled.', 'ja': '手動で再開するまで、この座標のすべての役割を除外します。'}, '▶️ Включить ': {'en': '▶️ Enable ', 'ja': '▶️ 有効化 '}, '⏸ Выключить ': {'en': '⏸ Pause ', 'ja': '⏸ 停止 '}, '⏸ По координатам': {'en': '⏸ Pause coordinates', 'ja': '⏸ 座標を停止'}, '▶️ По координатам': {'en': '▶️ Enable coordinates', 'ja': '▶️ 座標を再開'}, 'Введите координаты через пробел: 74 17. Несколько деревень — с новой строки. Выключаются или включаются все роли этих координат.': {'en': 'Enter coordinates separated by a space: 74 17. One village per line. All roles at those coordinates are paused or enabled.', 'ja': '座標をスペース区切りで入力：74 17。複数は1行1村。この座標の全役割を停止・再開します。'}, 'Указаны незарегистрированные координаты. Ничего не изменено.': {'en': 'Unregistered coordinates entered. Nothing changed.', 'ja': '未登録の座標です。変更されていません。'}, 'выключена координатором': {'en': 'paused by coordinator', 'ja': '担当者が停止'}, 'Выберите действие кнопкой.': {'en': 'Select an action using a button.', 'ja': 'ボタンで操作を選択してください。'}})
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
 def translate(text, language):
@@ -474,6 +475,49 @@ class Bot:
     def points(self):
         return [dict(json.loads(r['data']), id=r['id'], owner=r['owner']) for r in self.db.execute('SELECT * FROM points ORDER BY id')]
 
+    def excluded_coordinates(self):
+        return self.get('excluded_coordinates',{})
+
+    def planning_points(self):
+        excluded=self.excluded_coordinates()
+        return [dict(p,active=False,coordinator_excluded=True) if f"{p['x']}:{p['y']}" in excluded else p for p in self.points()]
+
+    def set_availability(self, uid, pairs, pause):
+        self.require_admin(uid)
+        known={(p['x'],p['y']) for p in self.points()}
+        if any(pair not in known for pair in pairs):raise ValueError('Указаны незарегистрированные координаты. Ничего не изменено.')
+        with self.db:
+            excluded=self.excluded_coordinates();changed=False
+            for x,y in pairs:
+                key=f'{x}:{y}'
+                if pause and key not in excluded:
+                    excluded[key]=dict(by=uid,at=self.clock());changed=True
+                elif not pause and key in excluded:
+                    del excluded[key];changed=True
+            if changed:
+                self.put('excluded_coordinates',excluded);self.changed()
+                self.record(uid,('exclude coordinates ' if pause else 'restore coordinates ')+str(pairs))
+
+    def availability_menu(self, uid, page=0):
+        self.require_admin(uid)
+        grouped={}
+        for point in self.points():grouped.setdefault((point['x'],point['y']),[]).append(point)
+        items=sorted(grouped.items(),key=lambda item:(item[1][0]['nick'].casefold(),item[0]))
+        excluded=self.excluded_coordinates();pages=max(1,(len(items)+7)//8);page=max(0,min(page,pages-1))
+        lines=['<b>⏸ Доступность деревень</b>','Выключение действует на все роли координат до ручного включения.',f'{page+1}/{pages}'];rows=[]
+        for (x,y),points in items[page*8:(page+1)*8]:
+            paused=f'{x}:{y}' in excluded;icon='⏸' if paused else '🟢' if any(p.get('active',True) for p in points) else '⚪'
+            lines.append(f'{icon} <code>{x}/{y}</code> · {esc(points[0]["nick"])}')
+            label=('▶️ Включить ' if paused else '⏸ Выключить ')+f'{x}/{y}'
+            rows.append([button(label,f'pause_coord:{x}:{y}:{0 if paused else 1}:{page}')])
+        nav=[]
+        if page:nav.append(button('⬅️',f'availability:{page-1}'))
+        if page+1<pages:nav.append(button('➡️',f'availability:{page+1}'))
+        if nav:rows.append(nav)
+        rows += [[button('⏸ По координатам','availability_input:1'),button('▶️ По координатам','availability_input:0')],
+                 [button('🔄 Пересчитать','plan'),button('⬅️ Меню','menu')]]
+        self.send(uid,'\n'.join(lines),rows)
+
     def targets(self):
         return [dict(json.loads(r['data']), id=r['id']) for r in self.db.execute('SELECT * FROM targets ORDER BY id')]
 
@@ -505,7 +549,8 @@ class Bot:
         if self.admin(uid):
             rows += [[button('👥 Все точки', 'allpoints'), button('🎯 Артефакты', 'targets')],
                      [button('⚙️ Настройки', 'settings'), button('🧮 Рекомендовать выходы', 'plan')],
-                     [button('📊 Рекомендация', 'operation'), button('📣 Меню в тему', 'group')]]
+                     [button('📊 Рекомендация', 'operation'), button('📣 Меню в тему', 'group')],
+                     [button('⏸ Доступность деревень','availability')]]
         rows.append([button('🌐 Язык / Language / 言語','language')])
         self.send(uid, '<b>🏺 Координатор артефактов</b>\n'
                   'Выберите тип, затем введите координаты. Игрок и деревня определяются по снимку мира, '
@@ -546,8 +591,10 @@ class Bot:
 
     def point_text(self, p):
         arena = str(p['arena'])
+        excluded=f"{p['x']}:{p['y']}" in self.excluded_coordinates()
+        status='выключена координатором' if excluded else 'активна' if p.get('active',True) else 'выключена'
         text = (f'<b>#{p["id"]} {esc(p["nick"])} · {KINDS[p["kind"]]}</b>\n'
-                f'{esc(p.get("village", ""))} ({p["x"]}|{p["y"]}) · {"активна" if p.get("active", True) else "выключена"}\n'
+                f'{esc(p.get("village", ""))} ({p["x"]}|{p["y"]}) · {status}\n'
                 f'🏟 Арена: {arena}')
         if p['kind'] in ('horse','treasury'):
             text += f'\n⚡ Скорость: {p["speed"]} кл/ч'
@@ -699,7 +746,7 @@ class Bot:
             raise ValueError('Сначала внесите артефакты.')
         self.send(uid, 'Считаю рекомендации выхода по всем целям.')
         start = int(max(self.clock() + 300, s['release']))
-        result = solve(self.points(), targets, s, start)
+        result = solve(self.planning_points(), targets, s, start)
         result['targets'] = {str(t['id']): t for t in targets}
         result['settings'] = s
         with self.db:
@@ -961,6 +1008,18 @@ class Bot:
             self.language_menu(uid);return
         if action=='lang':
             self.set_language(uid,parts[1]);self.menu(uid);return
+        if action=='availability':
+            self.require_admin(uid);self.clear_session(uid);self.availability_menu(uid,int(parts[1]) if len(parts)>1 else 0);return
+        if action=='pause_coord':
+            self.require_admin(uid)
+            if parts[3] not in ('0','1'):raise ValueError('Выберите действие кнопкой.')
+            self.set_availability(uid,[(int(parts[1]),int(parts[2]))],parts[3]=='1')
+            self.clear_session(uid);self.availability_menu(uid,int(parts[4]));return
+        if action=='availability_input':
+            self.require_admin(uid)
+            if parts[1] not in ('0','1'):raise ValueError('Выберите действие кнопкой.')
+            self.session(uid,dict(mode='availability_input',pause=parts[1]=='1'))
+            self.send(uid,'Введите координаты через пробел: 74 17. Несколько деревень — с новой строки. Выключаются или включаются все роли этих координат.');return
         if action in ('menu', 'help', 'points', 'allpoints', 'targets', 'settings', 'plan', 'operation'):
             self.clear_session(uid)
             {'menu': self.menu, 'help': self.help, 'points': lambda u: self.point_list(u, page=int(parts[1]) if len(parts)>1 else 0), 
@@ -1102,6 +1161,10 @@ class Bot:
             self.type_menu(uid)
             return
         mode = s['mode']
+        if mode=='availability_input':
+            self.require_admin(uid)
+            self.set_availability(uid,coordinate_list(text),s['pause'])
+            self.clear_session(uid);self.availability_menu(uid);return
         if mode == 'coordinates':
             pairs = coordinate_list(text)
             if len(pairs) != 1: raise ValueError('Введите одну пару координат через пробел: 74 17.')
