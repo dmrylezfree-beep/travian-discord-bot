@@ -1,7 +1,7 @@
 """Pure, deterministic scheduling primitives; no Telegram or game requests.
 
 One sortie per registered village and one hero per game account per operation.
-Attack thresholds are supplied by the coordinator, not a combat simulation.
+Unique artefacts have first priority; clearing armies always carry their hero.
 Small cases use exhaustive search; large cases return a bounded beam incumbent.
 """
 import math
@@ -61,7 +61,7 @@ def candidates(points, target, settings, start, cap=160):
     gap = settings['gap']
     cats_needed = settings['cats']
     level = 10 if target['size'] == 'small' else 20
-    eligible = [p for p in points if p.get('active', True)]
+    eligible = [dict(p, hero=True) if p['kind'] in ('off','horse') else dict(p) for p in points if p.get('active', True)]
     cleaners = [p for p in eligible if p['kind'] in ('off', 'horse')]
     siege = [p for p in eligible if p['kind'] in ('off', 'cata') and p.get('siege','cata')=='cata' and (p.get('quick') or p['cats'] >= cats_needed)]
     holders = [p for p in eligible if p.get('hero') and p.get('treasury', 0) >= level]
@@ -94,7 +94,7 @@ def candidates(points, target, settings, start, cap=160):
     def add(used, waves, arrival, power):
         if target.get('deadline') and arrival > target['deadline']:
             return
-        result.append({'target': target['id'], 'priority': target['priority'],
+        result.append({'target': target['id'], 'priority': 0 if target['size']=='unique' else target['priority'],
                        'resources': sorted(used), 'waves': waves,
                        'arrival': int(arrival), 'power': power})
 
@@ -147,9 +147,9 @@ def candidates(points, target, settings, start, cap=160):
 
 
 def score(choices, start):
-    counts, durations = [0, 0, 0], [0, 0, 0]
+    counts, durations = [0, 0, 0, 0], [0, 0, 0, 0]
     for c in choices:
-        i = c['priority'] - 1
+        i = c['priority']
         counts[i] += 1
         durations[i] += c['arrival'] - start
     return tuple(-n for n in counts) + tuple(durations) + (sum(c['power'] for c in choices),)
@@ -170,7 +170,7 @@ def solve(points, targets, settings, start, seconds=4, width=64):
         clipped |= cut
         if why:
             reasons[str(t['id'])] = why
-    ordered = sorted(targets, key=lambda t: (t['priority'], len(options[t['id']]), t['id']))
+    ordered = sorted(targets, key=lambda t: (0 if t['size']=='unique' else t['priority'], len(options[t['id']]), t['id']))
     # State: occupied resources and chosen candidates. Merge identical footprints.
     states = [(frozenset(), [])]
     for t in ordered:
@@ -199,13 +199,13 @@ def solve(points, targets, settings, start, seconds=4, width=64):
                 complete = False
                 return
             # Optimistic bound on capture counts, ignoring every conflict.
-            counts = [0, 0, 0]
+            counts = [0, 0, 0, 0]
             for c in chosen:
-                counts[c['priority'] - 1] += 1
+                counts[c['priority']] += 1
             for t in ordered[i:]:
                 if options[t['id']]:
-                    counts[t['priority'] - 1] += 1
-            if tuple(-n for n in counts) > score(incumbent, start)[:3]:
+                    counts[0 if t['size']=='unique' else t['priority']] += 1
+            if tuple(-n for n in counts) > score(incumbent, start)[:4]:
                 return
             if i == len(ordered):
                 if score(chosen, start) < score(incumbent, start):

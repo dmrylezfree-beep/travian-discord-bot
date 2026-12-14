@@ -588,3 +588,28 @@ class ArtifactTopicTests(unittest.TestCase):
             from unittest.mock import patch
             with patch.object(b,'booking_menu') as menu:b.tick();menu.assert_called_once_with(TOPIC,OWNER)
             b.db.close()
+
+class UniqueAndClearingHeroTests(unittest.TestCase):
+    def test_unique_beats_nearer_priority_one_target(self):
+        ps=[point(1),point(2,kind='treasury')]
+        ts=[target(1,x=3,priority=1),target(2,x=100,size='unique',priority=3)]
+        result=solve(ps,ts,SETTINGS,NOW,seconds=.1)
+        self.assertEqual([c['target'] for c in result['choices']],[2])
+    def test_clearing_hero_cannot_capture_from_another_village(self):
+        ps=[point(1,player_id=101,hero=False),point(2,kind='treasury',player_id=101)]
+        result=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        self.assertFalse(result['choices'])
+        ps.append(point(3,kind='treasury',player_id=202))
+        result=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        waves=result['choices'][0]['waves']
+        self.assertTrue(waves[0]['hero']);self.assertEqual(waves[-1]['point'],3)
+        self.assertIn('h:game:101',result['choices'][0]['resources'])
+    def test_same_account_cannot_clear_two_targets(self):
+        ps=[point(1,player_id=101),point(2,player_id=101),point(3,kind='treasury',player_id=202),point(4,kind='treasury',player_id=303)]
+        result=solve(ps,[target(1),target(2,x=12)],SETTINGS,NOW,seconds=.1)
+        self.assertEqual(len(result['choices']),1)
+    def test_combined_clear_and_capture_uses_one_hero(self):
+        ps=[point(1,hero=False,treasury=20,player_id=101)]
+        result=solve(ps,[target()],SETTINGS,NOW,seconds=.1)
+        waves=result['choices'][0]['waves'];self.assertEqual(len(waves),1)
+        self.assertEqual(waves[0]['role'],'all');self.assertTrue(waves[0]['hero'])
