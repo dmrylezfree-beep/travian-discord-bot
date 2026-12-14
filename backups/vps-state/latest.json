@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-14T16:18:40.573796+00:00",
+  "created_at": "2026-12-14T17:18:51.057668+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -9711,6 +9711,7 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-14T16:20:00+00:00",
             "reminder_sent_for": "2026-12-14T16:20:00+00:00",
             "speed": 3,
             "target_key": "22|146",
@@ -9734,6 +9735,8 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-14T17:18:00+00:00",
+            "reminder_sent_for": "2026-12-14T17:18:00+00:00",
             "speed": 3,
             "target_key": "26|143",
             "wave_plan": [
