@@ -105,6 +105,13 @@ def candidates(points, target, settings, start, cap=160):
         if p in siege and p in holders:
             a = earliest(p)
             add(resources(p), [wave(p, 'all', a)], a, 0)
+        if p in siege and p.get('treasury',0) < level:
+            for h in holders:
+                if h['kind']!='treasury':continue
+                rp,rh=resources(p),resources(h)
+                if rp & rh:continue
+                a=max(earliest(p)+gap,earliest(h))
+                add(rp|rh,[wave(p,'combined',a-gap),wave(h,'capture',a)],a,0)
         # A train starts with a fast clear, without catapults or rams.
         if p.get('siege', 'none' if p['kind']=='horse' else 'cata') != 'none' or p.get('cats',0) or p['speed'] < 6:
             continue

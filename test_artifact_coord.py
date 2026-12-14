@@ -635,12 +635,15 @@ class CaptureScenarioTests(unittest.TestCase):
             if expected:
                 w=r['choices'][0]['waves'];self.assertEqual(len(w),1);self.assertEqual(w[0]['role'],'all');self.assertTrue(w[0]['hero'])
     def test_only_fast_clear_catapult_point_and_separate_hero_train(self):
-        for siege,speed,cats,expected in [('none',7,0,True),('ram',4,0,False),('cata',3,60,False)]:
+        for siege,speed,cats,expected in [('none',7,0,True),('ram',4,0,False),('cata',3,60,True)]:
             ps=[point(1,siege=siege,speed=speed,cats=cats),point(2,kind='cata'),point(3,kind='treasury')]
             r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
             self.assertEqual(bool(r['choices']),expected)
             if expected:
-                w=r['choices'][0]['waves'];self.assertEqual([x['role'] for x in w],['clean','cata','capture'])
+                w=r['choices'][0]['waves']
+                if siege=='cata':
+                    self.assertEqual([x['role'] for x in w],['combined','capture']);continue
+                self.assertEqual([x['role'] for x in w],['clean','cata','capture'])
                 self.assertEqual([x['hero'] for x in w],[True,False,True]);self.assertEqual(w[0]['cats'],0)
                 self.assertLess(w[0]['arrive'],w[1]['arrive']);self.assertLess(w[1]['arrive'],w[2]['arrive'])
         ps=[point(1,siege='none',speed=7,cats=0),point(2,kind='cata'),point(3,kind='treasury',treasury=10)]
@@ -649,3 +652,23 @@ class CaptureScenarioTests(unittest.TestCase):
         ps=[point(1,player_id=101),point(2,kind='treasury',x=1,owner=1,player_id=101)]
         r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
         self.assertEqual([w['role'] for w in r['choices'][0]['waves']],['all'])
+
+class CombinedCaptureScenarioTests(unittest.TestCase):
+    def test_combined_clear_demolition_then_other_players_hero(self):
+        ps=[point(1,player_id=101,treasury=10),point(2,kind='treasury',player_id=202)]
+        r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
+        waves=r['choices'][0]['waves']
+        self.assertEqual([w['role'] for w in waves],['combined','capture'])
+        self.assertTrue(all(w['hero'] for w in waves));self.assertGreater(waves[0]['cats'],0)
+        self.assertLess(waves[0]['arrive'],waves[1]['arrive'])
+        ps[1]['player_id']=101
+        self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_combined_capture_still_requires_20_for_unique(self):
+        ps=[point(1),point(2,kind='treasury',treasury=10)]
+        self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+        self.assertTrue(solve(ps,[target(size='small')],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_matching_treasury_in_off_village_uses_solo(self):
+        ps=[point(1,treasury=20),point(2,kind='treasury')]
+        options,_,_=candidates(ps,target(size='unique'),SETTINGS,NOW)
+        self.assertTrue(options)
+        self.assertTrue(all([w['role'] for w in c['waves']]==['all'] for c in options))
