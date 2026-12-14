@@ -234,9 +234,9 @@ class LanguageTests(unittest.TestCase):
             self.assertFalse(re.search('[А-Яа-яЁё]',self.calls[-1][1]['text']))
     def test_group_language_choice_persists_and_does_not_change_others(self):
         for uid,lang in ((1,'en'),(2,'ja')):
-            self.bot.handle({'callback_query':{'id':'cb','data':'art:booklang:'+lang,'from':{'id':uid},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':9}}})
+            self.bot.handle({'callback_query':{'id':'cb','data':'art:booklang:'+lang,'from':{'id':uid},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':TOPIC}}})
             self.assertEqual(self.bot.get(f'language:{uid}'),lang)
-            self.assertEqual(next(kw for m,kw in reversed(self.calls) if m=='sendMessage')['message_thread_id'],9)
+            self.assertEqual(next(kw for m,kw in reversed(self.calls) if m=='sendMessage')['message_thread_id'],TOPIC)
         self.assertEqual(self.bot.get('language:1'),'en')
         self.bot.send(1,'Броней пока нет.');self.assertEqual(self.calls[-1][1]['text'],'No bookings yet.')
         self.bot.send(2,'Броней пока нет.');self.assertEqual(self.calls[-1][1]['text'],'予約はまだありません。')
@@ -275,9 +275,9 @@ class BookingTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.calls=[]
         self.bot=Bot(Path(self.tmp.name)/'test.sqlite',lambda m,**kw:self.calls.append((m,kw)),clock=lambda:NOW,world=object())
         self.addCleanup(self.bot.db.close)
-    def message(self,uid,text,topic=9,group=GROUP):
+    def message(self,uid,text,topic=TOPIC,group=GROUP):
         self.bot.handle({'message':{'chat':{'id':group,'type':'supergroup'},'message_thread_id':topic,'text':text,'from':{'id':uid,'first_name':'Player'}}})
-    def click(self,uid,action,topic=9):
+    def click(self,uid,action,topic=TOPIC):
         self.bot.handle({'callback_query':{'id':'cb','data':'art:'+action,'from':{'id':uid,'first_name':'Player'},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':topic}}})
     def test_group_start_and_multi_booking_without_world(self):
         self.message(1,'/start@art_coord_bot');self.click(1,'bookadd')
@@ -419,8 +419,8 @@ class BotTests(unittest.TestCase):
         self.assertEqual((kw['chat_id'], kw['message_thread_id']), (GROUP, TOPIC))
         before = len(self.calls)
         self.bot.handle({'message': {'chat': {'id': GROUP, 'type': 'supergroup'}, 'message_thread_id': 9, 'text': '/art', 'from': {'id': 123}}})
-        self.assertGreater(len(self.calls), before)
-        self.assertEqual(next(kw for m,kw in reversed(self.calls) if m=='sendMessage')['message_thread_id'],9)
+        self.assertEqual(len(self.calls), before)
+        self.assertEqual(next(kw for m,kw in reversed(self.calls) if m=='sendMessage')['message_thread_id'],TOPIC)
 
     def test_quick_registration_without_nick(self):
         self.bot.callback(1,'choose:horse:0')
@@ -556,3 +556,35 @@ class RecommendationTests(unittest.TestCase):
         self.calls.clear();self.bot.tick()
         self.assertFalse(any(kw.get('text')=='old' for m,kw in self.calls))
         self.bot.mutable();self.bot.calculate(OWNER)
+
+class ArtifactTopicTests(unittest.TestCase):
+    def test_only_artifact_topic_accepts_commands_and_old_buttons(self):
+        with tempfile.TemporaryDirectory() as root:
+            calls=[];b=Bot(Path(root)/'test.sqlite',lambda m,**kw:calls.append((m,kw)),clock=lambda:NOW,world=object())
+            for topic in (0,1,99):
+                for command in ('/start','/start@art_coord_bot','/book 25 38'):
+                    b.handle({'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':topic,'from':{'id':1},'text':command}})
+                b.booking_menu(topic,1);b.booking_send(topic,'ignored')
+                b.handle({'callback_query':{'id':'old','data':'art:bookadd','from':{'id':1},'message':{'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':topic}}})
+            self.assertFalse(calls);self.assertEqual(b.db.execute('SELECT count(*) FROM booking_sessions').fetchone()[0],0);b.db.close()
+    def test_start_sends_new_menu_pins_it_and_unpins_previous(self):
+        with tempfile.TemporaryDirectory() as root:
+            calls=[]
+            def api(method,**kw):
+                calls.append((method,kw))
+                if method=='sendMessage':return {'message_id':sum(m=='sendMessage' for m,k in calls)+100}
+            b=Bot(Path(root)/'test.sqlite',api,clock=lambda:NOW,world=object())
+            msg={'chat':{'id':GROUP,'type':'supergroup'},'message_thread_id':TOPIC,'from':{'id':1},'text':'/start'}
+            b.handle({'message':msg});first=b.get(f'booking_menu_pin:{TOPIC}')
+            b.handle({'message':msg});second=b.get(f'booking_menu_pin:{TOPIC}')
+            self.assertNotEqual(first,second)
+            self.assertTrue(any(m=='unpinChatMessage' and k['message_id']==first for m,k in calls))
+            self.assertTrue(any(m=='pinChatMessage' and k['message_id']==second for m,k in calls));b.db.close()
+    def test_background_does_not_refresh_flood_menu(self):
+        with tempfile.TemporaryDirectory() as root:
+            b=Bot(Path(root)/'test.sqlite',lambda *a,**kw:None,clock=lambda:NOW,world=object())
+            with b.db:
+                b.put('booking_menu_pin:0',113690);b.put(f'booking_menu_pin:{TOPIC}',42);b.put('backup_at',NOW)
+            from unittest.mock import patch
+            with patch.object(b,'booking_menu') as menu:b.tick();menu.assert_called_once_with(TOPIC,OWNER)
+            b.db.close()

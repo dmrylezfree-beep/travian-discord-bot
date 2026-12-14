@@ -714,6 +714,7 @@ class Bot:
         else:self.preview(uid,row['id'])
 
     def booking_send(self, topic, text, rows=None, force=False):
+        if topic != TOPIC:return
         language=self.ui_language
         text=translate(text,language)
         if rows:rows=translated_rows(rows,language)
@@ -723,7 +724,8 @@ class Bot:
         elif rows:payload['reply_markup']={'inline_keyboard':rows}
         return self.call('sendMessage',**payload)
 
-    def booking_menu(self, topic, uid, page=0, deleting=False):
+    def booking_menu(self, topic, uid, page=0, deleting=False, reopen=False):
+        if topic != TOPIC:return
         records=list(self.db.execute('SELECT * FROM bookings ORDER BY id'))
         if deleting:records=[r for r in records if r['owner']==uid or self.admin(uid)]
         pages=max(1,(len(records)+9)//10);page=max(0,min(page,pages-1));rows=[]
@@ -742,12 +744,13 @@ class Bot:
                      [button('📋 Все брони','booklist:0'),button('🗑 Удалить бронь','bookremove:0')],
                      [{'text':'⚙️ Мои настройки','url':f'https://t.me/{USERNAME}?start=settings'}],
                      [button('🌐 Язык / Language / 言語','booklanguage')]])
-        if not deleting and page==0:self.booking_pinned_menu(topic,'\n'.join(lines),rows)
+        if not deleting and page==0:self.booking_pinned_menu(topic,'\n'.join(lines),rows,reopen=reopen)
         else:self.booking_send(topic,'\n'.join(lines),rows)
 
-    def booking_pinned_menu(self, topic, text, rows):
+    def booking_pinned_menu(self, topic, text, rows, reopen=False):
+        if topic != TOPIC:return
         key=f'booking_menu_pin:{topic}'
-        message_id=self.get(key)
+        message_id=None if reopen else self.get(key)
         content={'text':translate(text,self.ui_language),'rows':translated_rows(rows,self.ui_language)}
         if message_id and self.get(key+':content')==content:
             try:self.call('pinChatMessage',chat_id=GROUP,message_id=message_id,disable_notification=True)
@@ -782,6 +785,7 @@ class Bot:
 
     def booking_handle(self, uid, sender, msg, cb=None):
         topic=msg.get('message_thread_id',0)
+        if topic != TOPIC:return
         text=msg.get('text','').strip()
         parts=text.split(maxsplit=1);command=parts[0].split('@') if text.startswith('/') else []
         action=(cb or {}).get('data','')
@@ -827,7 +831,7 @@ class Bot:
             if command and command[0] in ('/start','/art','/cancel'):
                 with self.db:self.put(f'booking_pending:{uid}:{topic}',None)
                 with self.db:self.db.execute('DELETE FROM booking_sessions WHERE uid=?',(uid,))
-                self.booking_menu(topic,uid);return
+                self.booking_menu(topic,uid,reopen=command[0] in ('/start','/art'));return
             if command and command[0]=='/book':
                 if len(parts)<2:raise ValueError('Пример: /book 25 38 -12 9')
                 text=parts[1]
@@ -1110,7 +1114,7 @@ class Bot:
             if self.get('bookings_sync_signature')!=signature:
                 for row in list(self.db.execute("SELECT k FROM meta WHERE k LIKE 'booking_menu_pin:%'")):
                     suffix=row['k'].split(':',1)[1]
-                    if suffix.isdigit():self.booking_menu(int(suffix),OWNER)
+                    if suffix==str(TOPIC):self.booking_menu(TOPIC,OWNER)
                 with self.db:self.put('bookings_sync_signature',signature)
         if now - self.get('backup_at', 0) > 86400:
             backup = self.path.parent / 'backups'
