@@ -5,6 +5,7 @@ Unique artefacts have first priority; clearing armies always carry their hero.
 Small cases use exhaustive search; large cases return a bounded beam incumbent.
 """
 import math
+from itertools import combinations
 import time
 
 KINDS = {'cata': 'Катоточка', 'off': 'Оффка с катапультами',
@@ -103,12 +104,19 @@ def candidates(points, target, settings, start, cap=160):
                 'x': p['x'], 'y': p['y'], 'role': role,
                 'hero': p.get('hero', False) if hero is None else hero,
                 'cats': cats_needed if role in ('combined', 'cata', 'all') else 0,
-                'power': 0,
+                'power': 0, 'crop':int(p.get('crop',0) or 0),
                 'provisional': bool(p.get('quick') or p.get('arena_source') == 'unknown'),
                 'depart': int(arrival - times[p['id']]), 'arrive': int(arrival),
                 'travel': times[p['id']]}
 
     def add(used, waves, arrival, power):
+        if target['size']=='unique':
+            clears=[w for w in waves if w['role'] in ('clean','combined','all')]
+            if len(clears)==1:
+                if clears[0]['crop']<70000:return
+            elif len(clears)==2:
+                if len({w['point'] for w in clears})!=2 or sum(w['crop'] for w in clears)<100000:return
+            else:return
         if target.get('deadline') and arrival > target['deadline']:
             return
         result.append({'target': target['id'], 'priority': target_priority(target),
@@ -141,6 +149,45 @@ def candidates(points, target, settings, start, cap=160):
                 a=max(earliest(p)+2*gap,earliest(s)+gap,earliest(h))
                 waves=[wave(p,'clean',a-2*gap),wave(s,'cata',a-gap),wave(h,'capture',a)]
                 add(used|rh,waves,a,0)
+    if target['size']=='unique':
+        pairs=[]
+        for first,second in combinations(cleaners,2):
+            if resources(first)&resources(second):continue
+            if min(int(first.get('crop',0) or 0),int(second.get('crop',0) or 0))<=0:continue
+            if int(first.get('crop',0) or 0)+int(second.get('crop',0) or 0)<100000:continue
+            pairs.append((first,second))
+        pairs.sort(key=lambda group:max(earliest(p) for p in group))
+        if len(pairs)>48:trimmed=True
+        def fast_clear(p):
+            return p.get('siege','none' if p['kind']=='horse' else 'cata')=='none' and not p.get('cats',0) and p['speed']>=6
+        def schedule(sequence):
+            arrival=max(earliest(p)+(len(sequence)-1-i)*gap for i,(p,role) in enumerate(sequence))
+            waves=[wave(p,role,arrival-(len(sequence)-1-i)*gap) for i,(p,role) in enumerate(sequence)]
+            used=set()
+            for p,role in sequence:
+                r=resources(p)
+                if used&r:return
+                used|=r
+            add(used,waves,arrival,0)
+        for group in pairs[:48]:
+            # One army can clear and demolish after the other army's clear.
+            for last in group:
+                first=group[1] if last is group[0] else group[0]
+                if last not in siege or not fast_clear(first):continue
+                if last in holders:
+                    schedule([(first,'clean'),(last,'all')])
+                elif last.get('treasury',0)<level:
+                    for holder in holders:
+                        if holder['kind']=='treasury':schedule([(first,'clean'),(last,'combined'),(holder,'capture')])
+            # Two fast clears, followed by a catapult point and capture hero.
+            if not all(fast_clear(p) for p in group):continue
+            ordered=sorted(group,key=earliest)
+            for cat in siege:
+                if cat['kind']!='cata':continue
+                for holder in holders:
+                    if holder['kind']=='treasury':schedule([(ordered[0],'clean'),(ordered[1],'clean'),(cat,'cata'),(holder,'capture')])
+    if not result and target['size']=='unique' and not any(int(p.get('crop',0) or 0)>=70000 for p in cleaners) and not pairs:
+        return [], 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.', trimmed
     if not result:
         return [], 'Конфликт героя/деревни либо невозможно уложиться в срок.', trimmed
     # One best route per exact resource set; a slower route has no benefit here.

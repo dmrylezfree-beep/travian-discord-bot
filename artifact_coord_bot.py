@@ -45,6 +45,7 @@ TRANSLATIONS.update({' без катапульт и таранов': {'en': ' wi
 TRANSLATIONS.update({'Введите базовую скорость в клетках/час, без бонуса арены и сапог. Допустимо число от 1 до 100, например 14 или 7.5.': {'en': 'Enter base speed in fields/hour, excluding Tournament Square and boots bonuses. Enter 1–100, e.g. 14 or 7.5.', 'ja': '競技場と靴のボーナスを除く基本速度（マス/時）を1〜100で入力してください。例：14、7.5。'}, 'Скорость: число от 1 до 100.': {'en': 'Speed: a number from 1 to 100.', 'ja': '速度：1〜100の数値。'}, ' ⚡ Скорость': {'en': ' ⚡ Speed', 'ja': ' ⚡ 速度'}, '⚡ Скорость: ': {'en': '⚡ Speed: ', 'ja': '⚡ 速度：'}, ' кл/ч': {'en': ' fields/h', 'ja': ' マス/時'}})
 TRANSLATIONS.update({'🏺 План отправок #': {'en': '🏺 Departure plan #', 'ja': '🏺 出発計画 #'}, 'Рекомендация · время сервера': {'en': 'Recommendation · server time', 'ja': '提案・サーバー時間'}, 'Целей: ': {'en': 'Targets: ', 'ja': '目標：'}, '🚀 Отправка → 🏁 Приход': {'en': '🚀 Departure → 🏁 Arrival', 'ja': '🚀 出発 → 🏁 到着'}, '⚔️ Пробой без осадных + герой': {'en': '⚔️ Clear without siege + hero', 'ja': '⚔️ 掃討（攻城兵器なし）＋英雄'}, '⚔️ Пробой и снос + герой': {'en': '⚔️ Clear and demolish + hero', 'ja': '⚔️ 掃討・破壊＋英雄'}, '⚔️ Пробой, снос и захват + герой': {'en': '⚔️ Clear, demolish and capture + hero', 'ja': '⚔️ 掃討・破壊・占領＋英雄'}, '💥 Снос сокровищницы': {'en': '💥 Demolish Treasury', 'ja': '💥 宝物庫を破壊'}, '🏺 Захват героем': {'en': '🏺 Capture with hero', 'ja': '🏺 英雄で占領'}})
 TRANSLATIONS.update({'Введите количество доступных катапульт. Каждые 60 — одна цель: 59 → 0, 60–119 → 1, 120–179 → 2.': {'en': 'Enter available catapults. Every 60 covers one target: 59 → 0, 60–119 → 1, 120–179 → 2.', 'ja': '利用可能な投石機数を入力。60台ごとに目標1件：59→0、60〜119→1、120〜179→2。'}, 'Количество катапульт: целое число от 0 до 1000000.': {'en': 'Catapults: an integer from 0 to 1000000.', 'ja': '投石機数：0〜1000000の整数。'}, '💥 Катапульт: ': {'en': '💥 Catapults: ', 'ja': '💥 投石機：'}, ' · целей: ': {'en': ' · targets: ', 'ja': ' ・目標数：'}, ' 💥 Катапульты': {'en': ' 💥 Catapults', 'ja': ' 💥 投石機'}, ' катапульт': {'en': ' catapults', 'ja': ' 台の投石機'}, '✏️ Интервал приходов': {'en': '✏️ Arrival interval', 'ja': '✏️ 到着間隔'}, 'Введите интервал между приходами: целое число от 1 до 60 секунд.': {'en': 'Enter arrival interval: an integer from 1 to 60 seconds.', 'ja': '到着間隔を1〜60秒の整数で入力してください。'}, 'Введите одно целое число.': {'en': 'Enter one integer.', 'ja': '整数を一つ入力してください。'}, 'Интервал приходов: 1–60 секунд.': {'en': 'Arrival interval: 1–60 seconds.', 'ja': '到着間隔：1〜60秒。'}})
+TRANSLATIONS.update({'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.': {'en': 'Enter offence crop upkeep as an integer, e.g. 60000. For a unique: one army of at least 70000 or two totalling at least 100000.', 'ja': '攻撃軍の穀物消費量を整数で入力（例：60000）。ユニークは1軍70000以上、または2軍合計100000以上。'}, 'Кроп оффа: целое число от 0 до 1000000000.': {'en': 'Army crop upkeep: an integer from 0 to 1000000000.', 'ja': '攻撃軍の穀物消費量：0〜1000000000の整数。'}, '🌾 Офф по кропу: ': {'en': '🌾 Army crop upkeep: ', 'ja': '🌾 攻撃軍の穀物消費量：'}, 'не указан': {'en': 'not specified', 'ja': '未設定'}, ' 🌾 Кроп оффа': {'en': ' 🌾 Army crop upkeep', 'ja': ' 🌾 攻撃軍の穀物消費量'}, ' кропа': {'en': ' crop upkeep', 'ja': ' 穀物消費量'}, 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.': {'en': 'A unique requires one army of at least 70000 crop upkeep or two totalling at least 100000.', 'ja': 'ユニークは1軍70000以上、または2軍合計100000以上が必要です。'}})
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
 def translate(text, language):
@@ -383,6 +384,10 @@ class Bot:
         self.members = {}
         self.ui_language = "ru"
         self.migrate_ui()
+        if not self.get('crop_rules_version',0):
+            with self.db:
+                self.db.execute("UPDATE plans SET phase='superseded' WHERE phase='draft'")
+                self.put('crop_rules_version',1)
 
     def migrate_ui(self):
         if self.get('ui_version', 1) >= 4:return
@@ -528,6 +533,7 @@ class Bot:
             if p['kind'] in ('horse','treasury'):
                 rows.append([button(f'#{p["id"]} ⚡ Скорость',f'point_speed:{p["id"]}')])
             if p['kind']=='cata':rows.append([button(f'#{p["id"]} 💥 Катапульты',f'cat_count:{p["id"]}')])
+            if p['kind'] in ('off','horse'):rows.append([button(f'#{p["id"]} 🌾 Кроп оффа',f'crop_edit:{p["id"]}')])
         prefix = 'allpoints' if all_points else 'points'
         nav = []
         if page:
@@ -545,6 +551,8 @@ class Bot:
                 f'🏟 Арена: {arena}')
         if p['kind'] in ('horse','treasury'):
             text += f'\n⚡ Скорость: {p["speed"]} кл/ч'
+        if p['kind'] in ('off','horse'):
+            text += '\n🌾 Офф по кропу: '+(str(p['crop']) if 'crop' in p else 'не указан')
         if p['kind']=='cata':
             text += f'\n💥 Катапульт: {p.get("cats",0)} · целей: {int(p.get("cats",0))//60}'
         if p['kind']=='off':
@@ -635,7 +643,7 @@ class Bot:
                                  speed={'horse': 9, 'cata': 3, 'off': 3, 'treasury': 14}[entry['kind']],
                                  power=0, cats=0, hero=entry['kind'] in ('treasury','off','horse'), boots=0,
                                  multiplier=1, ready=0, active=True, quick=True)
-                point.update({k: entry[k] for k in ('arena', 'speed', 'siege', 'cats', 'cats_configured') if k in entry})
+                point.update({k: entry[k] for k in ('arena', 'speed', 'siege', 'cats', 'cats_configured', 'crop') if k in entry})
                 if 'arena' in entry: point['arena_source'] = 'manual'
                 point.setdefault('registered_by', uid)
                 point = self.enrich_point(point, source)
@@ -652,6 +660,10 @@ class Bot:
             self.record(uid, 'registration ' + ','.join(str(p['id']) for p in saved))
         self.send(uid, '✅ Сохранено:\n' + '\n\n'.join(self.point_text(p) for p in saved),
                   [[button('➕ Добавить другой тип', 'add'), button('📍 Мои точки', 'points')]])
+
+    def request_crop(self, uid, entry, edit=None):
+        self.session(uid,dict(mode='crop_new',entry=entry,edit=edit))
+        self.send(uid,'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.')
 
     def can_edit(self, uid, point):
         return self.admin(uid) or uid in (point['owner'], point.get('registered_by'))
@@ -717,7 +729,7 @@ class Bot:
                    f'<code>{target["x"]}/{target["y"]}</code> · 🏁 {stamp(choice["arrival"])}']
             for number,wave in enumerate(sorted(choice['waves'],key=lambda w:w['arrive']),1):
                 lines += ['',f'{number}. <b>{esc(wave["nick"])}</b> · <code>{wave["x"]}/{wave["y"]}</code>',
-                          roles[wave['role']]+(f' · {wave["cats"]} катапульт' if wave.get('cats') else ''),
+                          roles[wave['role']]+(f' · {wave["cats"]} катапульт' if wave.get('cats') else '')+(f' · {wave["crop"]} кропа' if wave.get('crop') and wave['role'] in ('clean','combined','all') else ''),
                           f'🚀 {stamp(wave["depart"])} → 🏁 {stamp(wave["arrive"])}']
             blocks.append('\n'.join(lines))
         for key,reason in result['unassigned'].items():
@@ -982,6 +994,12 @@ class Bot:
                     self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(p), p['id']))
                     self.changed()
                 self.send(uid, self.point_text(p))
+        elif action=='crop_edit':
+            self.mutable()
+            point=next((p for p in self.points() if p['id']==int(parts[1])),None)
+            if not point or point['kind'] not in ('off','horse') or not self.can_edit(uid,point):raise ValueError('Точка недоступна.')
+            self.session(uid,dict(mode='crop_edit',point=point['id']))
+            self.send(uid,'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.')
         elif action=='cat_count':
             self.mutable()
             point=next((p for p in self.points() if p['id']==int(parts[1])),None)
@@ -1016,7 +1034,7 @@ class Bot:
         elif action=='offtreasury':
             session=self.session(uid)
             if not session or session.get('mode')!='off_treasury' or parts[1] not in ('0','10','20'):raise ValueError('Сначала укажите координаты, арену и состав выхода.')
-            self.register_entries(uid,[dict(kind='off',treasury=int(parts[1]),treasury_configured=True,x=session['x'],y=session['y'],arena=session['arena'],speed=session['speed'],siege=session['siege'])],session.get('edit'))
+            self.request_crop(uid,dict(kind='off',treasury=int(parts[1]),treasury_configured=True,x=session['x'],y=session['y'],arena=session['arena'],speed=session['speed'],siege=session['siege']),session.get('edit'))
         elif action == 'import':
             self.require_admin(uid);self.mutable();self.session(uid,{'mode':'target_coords'})
             self.send(uid,'Введите координаты одного артефакта через пробел: 25 38. На следующем шаге укажите название.')
@@ -1108,6 +1126,19 @@ class Bot:
                 return
             self.register_entries(uid,[dict(kind=s['kind'],treasury=s['treasury'],x=s['x'],y=s['y'],arena=s['arena'])],s.get('edit'))
             return
+        if mode in ('crop_new','crop_edit'):
+            if not text.isdigit() or not 0<=int(text)<=1000000000:raise ValueError('Кроп оффа: целое число от 0 до 1000000000.')
+            self.mutable();crop=int(text)
+            if mode=='crop_new':
+                entry=dict(s['entry'],crop=crop);self.register_entries(uid,[entry],s.get('edit'))
+            else:
+                point=next((p for p in self.points() if p['id']==s['point']),None)
+                if not point or point['kind'] not in ('off','horse') or not self.can_edit(uid,point):raise ValueError('Точка недоступна.')
+                point['crop']=crop
+                with self.db:
+                    self.db.execute('UPDATE points SET data=? WHERE id=?',(json.dumps(point),point['id']));self.changed()
+                self.clear_session(uid);self.send(uid,self.point_text(point))
+            return
         if mode in ('cat_count','cats_edit'):
             if not text.isdigit() or not 0<=int(text)<=1000000:raise ValueError('Количество катапульт: целое число от 0 до 1000000.')
             self.mutable();cats=int(text)
@@ -1127,7 +1158,9 @@ class Bot:
             if not math.isfinite(speed) or not 1<=speed<=100:raise ValueError('Скорость: число от 1 до 100.')
             self.mutable()
             if mode=='point_speed':
-                self.register_entries(uid,[dict(kind=s['kind'],treasury=s['treasury'],x=s['x'],y=s['y'],arena=s['arena'],speed=speed)],s.get('edit'))
+                entry=dict(kind=s['kind'],treasury=s['treasury'],x=s['x'],y=s['y'],arena=s['arena'],speed=speed)
+                if s['kind']=='horse':self.request_crop(uid,entry,s.get('edit'))
+                else:self.register_entries(uid,[entry],s.get('edit'))
             else:
                 point=next((p for p in self.points() if p['id']==s['point']),None)
                 if not point or point['kind'] not in ('horse','treasury') or not self.can_edit(uid,point):raise ValueError('Точка недоступна.')

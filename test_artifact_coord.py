@@ -13,7 +13,7 @@ SETTINGS = {'power': {'small': 100000, 'large': 200000, 'unique': 300000}, 'cats
 def point(i, owner=None, kind='off', **kw):
     return dict({'id': i, 'owner': owner or i, 'nick': f'Player {i}', 'kind': kind,
                  'x': i, 'y': 0, 'arena': 0, 'speed': 3 if kind in ('off', 'cata') else 14,
-                 'power': 500000 if kind in ('off', 'horse') else 0,
+                 'power': 500000 if kind in ('off', 'horse') else 0, 'crop':70000 if kind in ('off','horse') else 0,
                  'cats': 60 if kind in ('off', 'cata') else 0, 'hero': kind == 'treasury',
                  'treasury': 20 if kind == 'treasury' else 0, 'boots': 0,
                  'multiplier': 1, 'ready': 0, 'active': True}, **kw)
@@ -330,13 +330,14 @@ class BotTests(unittest.TestCase):
             self.assertEqual(self.bot.session(1)['mode'],'arena')
             self.bot.message(1,'16')
             if kind in ('horse','treasury'):self.bot.message(1,'14' if kind=='treasury' else '9')
+            if kind=='horse':self.bot.message(1,'70000')
             if kind=='cata':self.bot.message(1,'60')
         self.assertEqual(len(self.bot.points()),3)
         self.assertTrue(all(p['arena']==16 for p in self.bot.points()))
 
     def test_arena_sync_and_automatic_contact(self):
         write_offers(self.root,{'7':dict(telegram_id=7,player_id=101,x=74,y=17,arena=12)})
-        self.bot.callback(1,'choose:horse:0');self.bot.message(1,'74 17');self.bot.message(1,'16');self.bot.message(1,'9')
+        self.bot.callback(1,'choose:horse:0');self.bot.message(1,'74 17');self.bot.message(1,'16');self.bot.message(1,'9');self.bot.message(1,'70000')
         self.bot.sync_points();p=self.bot.points()[0]
         self.assertEqual((p['arena'],p['arena_source'],p['owner']),(16,'manual',7))
 
@@ -438,12 +439,12 @@ class BotTests(unittest.TestCase):
 
     def test_quick_registration_without_nick(self):
         self.bot.callback(1,'choose:horse:0')
-        self.bot.message(1, '74 17', nickname='Player');self.bot.message(1,'0');self.bot.message(1,'9')
+        self.bot.message(1, '74 17', nickname='Player');self.bot.message(1,'0');self.bot.message(1,'9');self.bot.message(1,'70000')
         p = self.bot.points()[0]
         self.assertEqual((p['kind'],p['x'],p['y'],p['nick']), ('horse',74,17,'Alpha'))
         self.assertTrue(p['quick'])
         self.assertIsNone(self.bot.session(1))
-        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),4)
+        self.assertEqual(len([c for c in self.calls if c[0]=='sendMessage']),5)
 
     def test_quick_batch_and_levels(self):
         self.bot.quick_register(1, 'конка 74 17\nкатоточка 75 18\nоффка с катапультами 76 19\nсокровищница + герой 10 77 20\nсокровищница + герой 20 (78|21)')
@@ -483,7 +484,7 @@ class BotTests(unittest.TestCase):
         self.bot.callback(1,'input:old:0:1')
         self.bot.callback(1,'choose:horse:0')
         self.assertEqual(self.bot.session(1)['mode'],'coordinates')
-        self.bot.message(1,'74 17');self.bot.message(1,'0');self.bot.message(1,'9')
+        self.bot.message(1,'74 17');self.bot.message(1,'0');self.bot.message(1,'9');self.bot.message(1,'70000')
         self.assertEqual(len(self.bot.points()),1)
 
     def test_quick_edit_and_owner(self):
@@ -525,7 +526,7 @@ class ManualOffenceTests(unittest.TestCase):
     setUp = BotTests.setUp
     def test_offence_without_siege_and_target_steps(self):
         self.bot.callback(1,'choose:off:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
-        self.assertFalse(self.bot.points());self.bot.callback(1,'offspeed:6:none');self.bot.callback(1,'offtreasury:0')
+        self.assertFalse(self.bot.points());self.bot.callback(1,'offspeed:6:none');self.bot.callback(1,'offtreasury:0');self.bot.message(1,'70000')
         p=self.bot.points()[0];self.assertEqual((p['arena'],p['speed'],p['siege']),(16,6,'none'))
         self.bot.callback(OWNER,'import');self.bot.message(OWNER,'123 45');self.bot.message(OWNER,'леонид')
         self.assertFalse(self.bot.targets());self.bot.callback(OWNER,'targetsize:small')
@@ -682,7 +683,7 @@ class TreasuryAndSectorTests(unittest.TestCase):
             self.bot.callback(1,'choose:off:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
             self.bot.callback(1,'offspeed:3:cata')
             self.assertEqual(self.bot.session(1)['mode'],'off_treasury')
-            self.bot.callback(1,f'offtreasury:{level}')
+            self.bot.callback(1,f'offtreasury:{level}');self.bot.message(1,'70000')
             p=self.bot.points()[0];self.assertEqual(p['treasury'],level);self.assertTrue(p['treasury_configured'])
     def test_explicit_no_treasury_overrides_other_registration(self):
         ps=[point(1,player_id=101,treasury_configured=True,treasury=0),point(2,kind='treasury',x=1,owner=1,player_id=101)]
@@ -753,6 +754,7 @@ class HeroAndHorseSpeedTests(unittest.TestCase):
             self.bot.message(1,xy);self.bot.message(1,'16')
             self.assertEqual(self.bot.session(1)['mode'],'point_speed')
             self.bot.message(1,speed)
+            if kind=='horse':self.bot.message(1,'70000')
             self.assertEqual(self.bot.points()[-1]['speed'],float(speed))
             self.assertIn('Скорость',self.bot.point_text(self.bot.points()[-1]))
     def test_edit_speed_validation_and_authorization(self):
@@ -829,3 +831,50 @@ class CatapultQuantityInputTests(unittest.TestCase):
         self.bot.message(1,'59');self.assertEqual(self.bot.points()[0]['cats'],59)
         self.assertIn('целей: 0',self.bot.point_text(self.bot.points()[0]))
         self.bot.sync_points();self.assertEqual(self.bot.points()[0]['cats'],59)
+
+class UniqueCropThresholdTests(unittest.TestCase):
+    def test_single_crop_boundary_and_missing_crop(self):
+        for crop,expected in ((0,False),(60000,False),(69999,False),(70000,True),(80000,True)):
+            with self.subTest(crop=crop):
+                r=solve([point(1,treasury=20,crop=crop)],[target(size='unique')],SETTINGS,NOW,seconds=.1)
+                self.assertEqual(bool(r['choices']),expected)
+        p=point(1,treasury=20);p.pop('crop')
+        self.assertFalse(solve([p],[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_two_fast_armies_crop_boundary_and_four_wave_train(self):
+        for crop2,expected in ((39999,False),(40000,True),(50000,True)):
+            ps=[point(1,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=crop2,siege='none',cats=0,speed=6,player_id=202),point(3,kind='cata'),point(4,kind='treasury')]
+            r=solve(ps,[target(size='unique')],dict(SETTINGS,gap=1),NOW,seconds=.1)
+            self.assertEqual(bool(r['choices']),expected)
+            if expected:
+                waves=r['choices'][0]['waves']
+                self.assertEqual([w['role'] for w in waves],['clean','clean','cata','capture'])
+                self.assertGreaterEqual(sum(w['crop'] for w in waves if w['role']=='clean'),100000)
+                self.assertEqual([waves[i+1]['arrive']-waves[i]['arrive'] for i in range(3)],[1,1,1])
+    def test_second_army_can_demolish_and_capture_or_use_separate_hero(self):
+        for treasury,roles in ((20,['clean','all']),(0,['clean','combined','capture'])):
+            ps=[point(1,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=40000,treasury=treasury,player_id=202),point(3,kind='treasury',player_id=303)]
+            r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
+            self.assertEqual([w['role'] for w in r['choices'][0]['waves']],roles)
+    def test_same_hero_or_two_variants_cannot_make_a_pair(self):
+        ps=[point(1,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(3,kind='cata'),point(4,kind='treasury')]
+        self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+        ps=[point(1,crop=60000,tribe_id=1,player_id=101),point(3,kind='cata'),point(4,kind='treasury')]
+        self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
+    def test_non_unique_does_not_require_unique_crop_threshold(self):
+        for size in ('small','large'):
+            self.assertTrue(solve([point(1,treasury=20,crop=10000)],[target(size=size)],SETTINGS,NOW,seconds=.1)['choices'])
+
+class CropInputTests(unittest.TestCase):
+    setUp=BotTests.setUp
+    def test_crop_registration_edit_and_permissions(self):
+        self.bot.callback(1,'choose:off:0');self.bot.message(1,'74 17');self.bot.message(1,'16')
+        self.bot.callback(1,'offspeed:3:cata');self.bot.callback(1,'offtreasury:20')
+        self.assertEqual(self.bot.session(1)['mode'],'crop_new');self.assertFalse(self.bot.points())
+        self.bot.message(1,'60000');self.assertEqual(self.bot.points()[0]['crop'],60000)
+        with self.assertRaises(ValueError):self.bot.callback(2,'crop_edit:1')
+        self.bot.callback(1,'crop_edit:1')
+        for text in ('-1','60000.5','text','1000000001'):
+            with self.assertRaises(ValueError):self.bot.message(1,text)
+        self.bot.message(1,'70000');self.bot.sync_points()
+        self.assertEqual(self.bot.points()[0]['crop'],70000)
+        self.assertIn('70000',self.bot.point_text(self.bot.points()[0]))
