@@ -1190,7 +1190,7 @@ class DefenceLanguageTests(unittest.TestCase):
   def mocked(obj,name,**kw):return self.stack.enter_context(patch.object(obj,name,**kw))
   self.mocked=mocked;mocked(self.bot,'players',side_effect=lambda:self.data)
   mocked(self.bot,'get_player',side_effect=lambda user:(self.data,self.data[str(user['id'])]))
-  self.save=mocked(self.bot,'save_players');self.send=mocked(self.bot,'send_private');self.edit=mocked(self.bot,'edit');self.answer=mocked(self.bot,'answer_callback')
+  self.save=mocked(self.bot,'save_players');self.send=mocked(self.bot,'send_private');self.group_send=mocked(self.bot,'send');self.edit=mocked(self.bot,'edit');self.answer=mocked(self.bot,'answer_callback')
  def click(self,action,uid=1,group=False):
   message={'chat':{'id':-100 if group else uid,'type':'supergroup' if group else 'private'},'message_id':99,'message_thread_id':self.bot.THREAD_ID}
   defence.handle_update(callback={'id':'fixture','from':{'id':uid},'message':message,'data':action})
@@ -1201,8 +1201,18 @@ class DefenceLanguageTests(unittest.TestCase):
   self.click('def_language:ru');self.assertIn('Запросить деф',str(self.edit.call_args.args[3]))
   self.assertEqual(self.bot._language.get(),'ru')
  def test_language_menu_in_group_never_edits_shared_centre(self):
-  self.click('def_language:menu',group=True);self.edit.assert_not_called();self.send.assert_called_once();self.assertEqual(self.send.call_args.args[0],1)
+  self.click('def_language:menu',group=True);self.edit.assert_not_called();self.send.assert_not_called();self.group_send.assert_called_once()
+  self.assertEqual(self.group_send.call_args.args[0],-100)
+  self.assertIn('def_language:pick:1:en',str(self.group_send.call_args.args[2]))
   self.click('def_language:en',group=True);self.edit.assert_not_called();self.assertEqual(self.data['1']['telegram_language'],'en')
+ def test_group_picker_changes_only_its_owner_and_edits_only_personal_picker(self):
+  self.click('def_language:menu',group=True)
+  self.click('def_language:pick:1:en',uid=2,group=True)
+  self.assertNotIn('telegram_language',self.data['1']);self.assertNotIn('telegram_language',self.data['2']);self.save.assert_not_called();self.edit.assert_not_called()
+  self.click('def_language:pick:1:en',group=True)
+  self.assertEqual(self.data['1']['telegram_language'],'en');self.assertNotIn('telegram_language',self.data['2'])
+  self.edit.assert_called_once();self.assertIn('English selected',self.edit.call_args.args[2]);self.assertIn('Request defence',str(self.edit.call_args.args[3]));self.send.assert_not_called()
+  self.click('def_language:pick:1:ru',group=True);self.assertEqual(self.data['1']['telegram_language'],'ru')
  def test_language_command_in_private_and_other_threads(self):
   defence.handle_update(message={'chat':{'id':1,'type':'private'},'from':{'id':1},'text':'/language'})
   self.assertIn('Choose your language',self.send.call_args.args[1])
@@ -1764,3 +1774,25 @@ class DefenceCommandIsolationTests(unittest.TestCase):
    for text in ['/start','/start@def_bot','hello','user@example.com']:
     defence.process_text(self.message(text))
    send.assert_not_called();refresh.assert_not_called()
+
+class GroupLanguagePickerFlowTests(unittest.TestCase):
+ def test_picker_works_through_polling_without_private_chat_and_keeps_draft(self):
+  import defence_poll, tempfile,os
+  from unittest.mock import Mock
+  from contextlib import ExitStack
+  with tempfile.TemporaryDirectory() as directory,ExitStack() as stack:
+   stack.enter_context(patch.dict(os.environ,{'DEFENCE_DATA_DIR':directory}))
+   stack.enter_context(patch.object(defence.bot,'send_private',side_effect=AssertionError('Must not require DM permission')))
+   send=stack.enter_context(patch.object(defence.bot,'send',return_value={'message_id':1234}))
+   edit=stack.enter_context(patch.object(defence.bot,'edit'))
+   stack.enter_context(patch.object(defence.bot,'answer_callback'))
+   from defence_store import save,load
+   state={'type':'request_target_coords'}
+   data=load('players.json',{});data['17']={'telegram_id':17,'first_name':'Fixture','state':state,'villages':[]}
+   save('players.json',data)
+   def click(action):
+    defence_poll.process_update({'callback_query':{'id':'fixture','from':{'id':17},'data':action,'message':{'chat':{'id':-100,'type':'supergroup'},'message_id':1234,'message_thread_id':defence.bot.THREAD_ID}}})
+   click('def_language:menu');self.assertIn('def_language:pick:17:en',str(send.call_args))
+   click('def_language:pick:17:en')
+   saved=load('players.json',{})['17'];self.assertEqual(saved['telegram_language'],'en');self.assertEqual(saved['state'],state)
+   self.assertIn('English selected',edit.call_args.args[2])

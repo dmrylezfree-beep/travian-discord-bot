@@ -13,6 +13,7 @@ from contextvars import ContextVar
 from functools import wraps, lru_cache
 _language = ContextVar('defence_telegram_language', default='ru')
 TRANSLATIONS = {
+    'Это меню другого игрока. Нажмите «Язык / Language» в Центре дефа.': 'This menu belongs to another player. Press Язык / Language in the Defence Centre.',
     'Галл': 'Gaul',
     'Германец': 'Teuton',
     'Римлянин': 'Roman',
@@ -374,11 +375,20 @@ def handle_language(message=None, callback=None):
     command=text[0].split('@')[0] if text else ''
     if not action.startswith('def_language:') and command!='/language':return False
     chat=message.get('chat') or {}
-    if chat.get('type')!='private' and not in_def_thread(message):return False
+    private=chat.get('type')=='private'
+    if not private and not in_def_thread(message):return False
     user=query.get('from') or message.get('from') or {}
     if not user.get('id'):return True
+    parts=action.split(':');bound=len(parts)==4 and parts[1]=='pick'
+    if bound and parts[2]!=str(user['id']):
+        answer_callback(query.get('id'),tr('Это меню другого игрока. Нажмите «Язык / Language» в Центре дефа.'))
+        return True
+    choice=parts[3] if bound else action.partition(':')[2]
+    if choice not in ('ru','en','menu',''):
+        answer_callback(query.get('id'));return True
+    # Acknowledge before sending or editing; a group picker needs no private chat.
+    if callback:answer_callback(query.get('id'))
     data,player=get_player(user)
-    choice=action.partition(':')[2]
     if choice in ('ru','en'):
         player['telegram_language']=choice
         save_players(data)
@@ -388,17 +398,15 @@ def handle_language(message=None, callback=None):
             markup=main_menu()
         else:
             reply='🌐 Выберите язык / Choose your language'
-            markup=kb([[{'text':'🇷🇺 Русский','callback_data':'def_language:ru'}, {'text':'🇬🇧 English','callback_data':'def_language:en'}]])
-        if chat.get('type')=='private':
+            prefix='def_language:' if private else f'def_language:pick:{user["id"]}:'
+            markup=kb([[{'text':'🇷🇺 Русский','callback_data':prefix+'ru'}, {'text':'🇬🇧 English','callback_data':prefix+'en'}]])
+        if private:
             if callback:edit(chat['id'],message['message_id'],reply,markup)
             else:send_private(chat['id'],reply,markup)
+        elif bound:
+            edit(chat['id'],message['message_id'],reply,markup)
         else:
-            try:
-                send_private(user['id'],reply,markup)
-                answer_callback(query.get('id'),tr('Настройки отправлены вам в личные сообщения'))
-            except Exception:
-                answer_callback(query.get('id'),tr('Сначала откройте личный чат с ботом и нажмите /start'))
-        if chat.get('type')=='private' and callback:answer_callback(query.get('id'))
+            send(chat['id'],reply,markup,thread_id=message['message_thread_id'])
     return True
 
 
