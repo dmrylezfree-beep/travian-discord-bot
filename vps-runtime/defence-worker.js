@@ -180,14 +180,15 @@ async function discordApi(env,path,method="GET",body=null){if(!env.DISCORD_BOT_T
 async function findDiscordCentre(env){
  let pins=[];
  try{pins=await discordApi(env,"/channels/"+DISCORD_DEFENCE_CHANNEL_ID+"/pins");}catch(e){console.error("Discord pins read failed",e);}
- let centre=(pins||[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **WORLD Defence**"));
+ const pinnedMessages=Array.isArray(pins)?pins:(Array.isArray(pins?.items)?pins.items.map(item=>item.message).filter(Boolean):[]);
+ let centre=pinnedMessages.find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **WORLD Defence**"));
  if(centre)return centre;
  // Discord's pins response can be stale/changed across API versions. Fall back
  // to recent channel messages so /def edits the existing centre instead of
  // silently creating or missing it.
  try{
   const recent=await discordApi(env,"/channels/"+DISCORD_DEFENCE_CHANNEL_ID+"/messages?limit=50");
-  centre=(recent||[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **WORLD Defence**"));
+  centre=(Array.isArray(recent)?recent:[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **WORLD Defence**"));
  }catch(e){console.error("Discord centre history read failed",e);}
  return centre||null;
 }
@@ -305,9 +306,12 @@ function sendSourceText(p,q,l){
  else for(const o of opts.slice(0,8))a.push((o.speed_mode==="hero"?"🦸":"🏘")+" **"+String(o.village.coordinates).replace(" ","|")+"** · "+o.gear_label+" · 🚨 "+timeOnly(o.deadline)+" · 🛡 ≤"+o.maxDef);
  a.push("",l==="ja"?"方法を選ぶか、村を選ばずに登録してください。":"Choose a departure option, or record help without selecting one.");return a.join("\n");
 }
-export async function saveDiscordPledge(env,p,id,rid,l,n,sourceIdx=null,routeIdx=0){
+export async function saveDiscordPledge(env,p,id,rid,l,n,sourceIdx=null,routeIdx=0,options={}){
  for(let attempt=1;attempt<=3;attempt++){
   const rq=await ghJson(env,"data/defence/requests.json"),list=Array.isArray(rq.data)?rq.data:[],q=list.find(x=>Number(x.id)===rid);
+  const submissionKey=options.interactionId?'discord:'+id+':'+options.interactionId:null;
+  const existing=submissionKey&&q?.contributions?.find(c=>c.submission_key===submissionKey);
+  if(existing)return {q,amount:existing.def_points,plan:existing.plan||[],afterCommit:async()=>{}};
   if(!q||q.status!=="active")return {error:l==="ja"?"❌ この防衛要請は終了しています。":"❌ This defence request is no longer active."};
   const remaining=Math.max(0,Number(q.required_def||0)-Number(q.collected_def||0));
   if(remaining<=0)return {error:l==="ja"?"✅ この防衛要請は既に完了しています。":"✅ This defence request is already covered."};
@@ -319,22 +323,41 @@ export async function saveDiscordPledge(env,p,id,rid,l,n,sourceIdx=null,routeIdx
    plan.push({village_idx:o.idx,village:o.village.coordinates,def_points:amount,speed_mode:o.speed_mode,gear_label:o.gear_label,standard:o.standard||0,boots:o.boots||0,map:o.map||0,deadline_at:o.deadline,deadline:timeOnly(o.deadline),deadline_at_ms:o.deadline_ms,reminder_at_ms:o.deadline_ms-300000,reminder_at:reminder,reminder_time:timeOnly(reminder),reminder_sent:false});
   }
   q.contributions=Array.isArray(q.contributions)?q.contributions:[];
-  q.contributions.push({platform:"discord",user_id:id,player_name:p.player_name,def_points:amount,plan,created_at:serverNowText()});
+  q.contributions.push({...(submissionKey?{submission_key:submissionKey}:{}),platform:"discord",user_id:id,player_name:p.player_name,def_points:amount,plan,created_at:serverNowText()});
   q.collected_def=q.contributions.reduce((sum,z)=>sum+Number(z.def_points||0),0);
   if(q.collected_def>=Number(q.required_def||0)){q.status="closed";q.closed_at=serverNowText();}
   let committed=false;
   try{
    await ghSave(env,"data/defence/requests.json",list,rq.sha,"Add WORLD Discord defence contribution");
    committed=true;
-   if(plan.length)await queueReminder(env,{platform:"discord",discord_id:id,language:l,request_id:q.id,target_x:q.target_x,target_y:q.target_y,attack_time:q.attack_time,attack_time_display:q.attack_time_display,village:plan[0].village,def_points:amount,speed_mode:plan[0].speed_mode,gear_label:plan[0].gear_label,deadline:plan[0].deadline,deadline_at:plan[0].deadline_at,reminder_at:plan[0].reminder_at,reminder_at_ms:plan[0].reminder_at_ms,deadline_at_ms:plan[0].deadline_at_ms});
-   await dispatchDiscordSync(env);await refreshDiscordCentre(env);
-   return {q,amount,plan};
+   const afterCommit=async()=>{
+     const attempt=async(stage,run)=>{try{await run();}catch{console.log('Discord pledge auxiliary step deferred: '+stage);}};
+     if(plan.length)await attempt('reminder',()=>queueReminder(env,{platform:"discord",discord_id:id,language:l,request_id:q.id,target_x:q.target_x,target_y:q.target_y,attack_time:q.attack_time,attack_time_display:q.attack_time_display,village:plan[0].village,def_points:amount,speed_mode:plan[0].speed_mode,gear_label:plan[0].gear_label,deadline:plan[0].deadline,deadline_at:plan[0].deadline_at,reminder_at:plan[0].reminder_at,reminder_at_ms:plan[0].reminder_at_ms,deadline_at_ms:plan[0].deadline_at_ms}));
+     await attempt('telegram_sync',()=>dispatchDiscordSync(env));
+     await attempt('centre_refresh',()=>refreshDiscordCentre(env));
+   };
+   if(!options.deferSync)await afterCommit();
+   return {q,amount,plan,afterCommit:options.deferSync?afterCommit:async()=>{}};
   }catch(error){
    if(committed||attempt===3)throw error;
    await new Promise(resolve=>setTimeout(resolve,250*attempt));
   }
  }
 }
+async function finishDefenceReply(appId,token,body){
+ let payload={...body,allowed_mentions:{parse:[]}};
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const response=await fetch('https://discord.com/api/v10/webhooks/'+appId+'/'+token+'/messages/@original',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(8000)});
+   if(response.ok)return;
+   console.log('Discord defence reply HTTP status: '+Number(response.status));
+   if(response.status===400)payload={content:String(body.content||'Unable to display result. Check the defence request.').slice(0,1900),components:[],allowed_mentions:{parse:[]}};
+  }catch{console.log('Discord defence reply network retry');}
+  if(attempt<2)await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+ }
+ throw Error('Discord defence reply could not be completed');
+}
+
 function canCreateDefence(i){try{return (BigInt(String(i.member?.permissions||"0"))&8192n)!==0n;}catch{return false;}}
 function createRequestButton(l){return [{type:1,components:[{type:2,style:3,custom_id:"def_create_"+l,label:l==="ja"?"➕ 防衛要請を作成":"➕ Create defence request"}]}];}
 function ownActiveRequests(requests,userId){return (requests||[]).filter(q=>q.status==="active"&&q.requester_platform==="discord"&&String(q.requester_id||"")===String(userId||""));}
@@ -495,7 +518,8 @@ export async function handleDiscordInteraction(i, env, ctx) {
  if(i.type===5&&/^def_sendamount_\d+_(en|ja)$/.test(cid)){
    const a=cid.split("_"),rid=Number(a[2]),l=a[3]==="ja"?"ja":"en",n=Number(i.data.components?.[0]?.components?.[0]?.value||""),token=i.token,appId=i.application_id;
    if(!Number.isInteger(n)||n<=0||n>99999999)return dReply(l==="ja"?"❌ 1以上の整数を入力してください。":"❌ Enter a whole number greater than 0.");
-   ctx.waitUntil((async()=>{try{
+   ctx.waitUntil((async()=>{let afterCommit;try{
+     if(ctx.acknowledged&&!(await ctx.acknowledged))return;
      const loaded=await ghJson(env,DISCORD_PLAYERS_PATH),p=(loaded.data||{})[id];
      let content,components=[];
      if(!p?.travian_uid) content=l==="ja"?"❌ まず **/def** で登録してください。":"❌ Please register first with **/def**.";
@@ -506,31 +530,38 @@ export async function handleDiscordInteraction(i, env, ctx) {
          const remaining=Math.max(0,Number(q.required_def||0)-Number(q.collected_def||0));
          if(remaining<=0) content=l==="ja"?"✅ この防衛要請は既に完了しています。":"✅ This defence request is already covered.";
          else if(!discordVillageOptions(p,q).length){
-           const res=await saveDiscordPledge(env,p,id,rid,l,n,null,0);
+           const res=await saveDiscordPledge(env,p,id,rid,l,n,null,0,{interactionId:i.id,deferSync:true});afterCommit=res.afterCommit;
            content=res.error||((l==="ja"?"✅ 防衛を登録しました":"✅ Defence added")+"\n🛡 **"+res.amount+"**\n"+(l==="ja"?"村を選択していないため、出発時刻とリマインダーは設定されません。":"No village configured: departure time and reminder were not set."));
          } else {const amount=n;content=sendSourceText(p,q,l)+"\n\n🛡 **"+amount+"**";components=sendSourceButtons(p,q,l).map(row=>({type:1,components:row.components.map(b=>({...b,custom_id:b.custom_id+"_a"+amount}))}));}
        }
      }
-     await fetch("https://discord.com/api/v10/webhooks/"+appId+"/"+token+"/messages/@original",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({content,components})});
-   }catch(e){console.error("Fast-path amount handling failed:",e);}})());
+     await finishDefenceReply(appId,token,{content,components});
+   }catch(e){
+     console.log('Discord defence pledge response failed');
+     try{await finishDefenceReply(appId,token,{content:l==='ja'?'❌ 処理を完了できませんでした。再試行前に要請の登録済み防衛を確認してください。':'❌ Could not finish. Check recorded defence in the request before retrying.',components:[]});}catch{console.log('Discord defence fallback reply unavailable');}
+   }finally{if(afterCommit)await afterCommit();}})());
    return Response.json({type:5,data:{flags:64}});
  }
  if(i.type===3&&(/^def_src_(\d+)_(\d+)_(\d+)_(en|ja)_a(\d+)$/.test(cid)||/^def_srcskip_(\d+)_(en|ja)_a(\d+)$/.test(cid))){
    const withVillage=cid.startsWith("def_src_")&&!cid.startsWith("def_srcskip_");
    const m=withVillage?cid.match(/^def_src_(\d+)_(\d+)_(\d+)_(en|ja)_a(\d+)$/):cid.match(/^def_srcskip_(\d+)_(en|ja)_a(\d+)$/);
    const rid=+m[1],idx=withVillage?+m[2]:null,routeIdx=withVillage?+m[3]:0,l=withVillage?m[4]:m[2],n=+(withVillage?m[5]:m[3]),token=i.token,appId=i.application_id;
-   ctx.waitUntil((async()=>{try{
+   ctx.waitUntil((async()=>{let afterCommit;try{
+     if(ctx.acknowledged&&!(await ctx.acknowledged))return;
      const loaded=await ghJson(env,DISCORD_PLAYERS_PATH),p=(loaded.data||{})[id];
      let content;
      if(!p?.travian_uid) content=l==="ja"?"❌ まず **/def** で登録してください。":"❌ Please register first with **/def**.";
      else {
-       const res=await saveDiscordPledge(env,p,id,rid,l,n,idx,routeIdx);
+       const res=await saveDiscordPledge(env,p,id,rid,l,n,idx,routeIdx,{interactionId:i.id,deferSync:true});afterCommit=res.afterCommit;
        if(res.error) content=res.error;
        else if(withVillage){const leg=res.plan[0];content=(l==="ja"?"✅ **防衛を登録しました**":"✅ **Defence added**")+"\n\n🛡 **"+res.amount+"**\n🏘 **"+String(leg.village).replace(" ","|")+"**\n🚨 "+(l==="ja"?"送信期限":"Send by")+": **"+leg.deadline+"**\n🎯 **"+targetLink(res.q)+"**\n📊 "+res.q.collected_def+" / "+res.q.required_def;}
        else content=(l==="ja"?"✅ **防衛を登録しました**":"✅ **Defence added**")+"\n\n🛡 **"+res.amount+"**\n⏱ "+(l==="ja"?"村を選択していないため、送信時刻は計算されません。":"No village selected — departure time was not calculated.")+"\n🎯 **"+targetLink(res.q)+"**\n📊 "+res.q.collected_def+" / "+res.q.required_def;
      }
-     await fetch("https://discord.com/api/v10/webhooks/"+appId+"/"+token+"/messages/@original",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({content,components:[]})});
-   }catch(e){console.error("Fast-path pledge failed:",e);}})());
+     await finishDefenceReply(appId,token,{content,components:[]});
+   }catch(e){
+     console.log('Discord defence pledge response failed');
+     try{await finishDefenceReply(appId,token,{content:l==='ja'?'❌ 処理を完了できませんでした。再試行前に要請の登録済み防衛を確認してください。':'❌ Could not finish. Check recorded defence in the request before retrying.',components:[]});}catch{console.log('Discord defence fallback reply unavailable');}
+   }finally{if(afterCommit)await afterCommit();}})());
    return Response.json({type:5,data:{flags:64}});
  }
 
@@ -600,7 +631,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
     if(i.type===3&&/^def_src_(\d+)_(\d+)_(en|ja)_a(\d+)$/.test(i.data?.custom_id||"")){
    const m=i.data.custom_id.match(/^def_src_(\d+)_(\d+)_(en|ja)_a(\d+)$/),rid=+m[1],idx=+m[2],l=m[3],n=+m[4],token=i.token,appId=i.application_id;
    ctx.waitUntil((async()=>{try{
-     const res=await saveDiscordPledge(env,p,id,rid,l,n,idx);
+     const res=await saveDiscordPledge(env,p,id,rid,l,n,idx,0,{interactionId:i.id});
      let content;
      if(res.error) content=res.error;
      else {const leg=res.plan[0];content=(l==="ja"?"✅ **防衛を登録しました**":"✅ **Defence added**")+"\n\n🛡 **"+res.amount+"**\n🏘 **"+String(leg.village).replace(" ","|")+"**\n🚨 "+(l==="ja"?"送信期限":"Send by")+": **"+leg.deadline+"**\n🎯 **"+targetLink(res.q)+"**\n📊 "+res.q.collected_def+" / "+res.q.required_def;}
@@ -612,7 +643,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
    // Acknowledge immediately; GitHub save + centre refresh continue in background.
    const m=i.data.custom_id.match(/^def_srcskip_(\d+)_(en|ja)_a(\d+)$/),rid=+m[1],l=m[2],n=+m[3],token=i.token,appId=i.application_id;
    ctx.waitUntil((async()=>{try{
-     const res=await saveDiscordPledge(env,p,id,rid,l,n,null);
+     const res=await saveDiscordPledge(env,p,id,rid,l,n,null,0,{interactionId:i.id});
      const content=res.error||((l==="ja"?"✅ **防衛を登録しました**":"✅ **Defence added**")+"\n\n🛡 **"+res.amount+"**\n⏱ "+(l==="ja"?"村を選択していないため、送信時刻は計算されません。":"No village selected — departure time was not calculated.")+"\n🎯 **"+targetLink(res.q)+"**\n📊 "+res.q.collected_def+" / "+res.q.required_def);
      await fetch("https://discord.com/api/v10/webhooks/"+appId+"/"+token+"/messages/@original",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({content,components:[]})});
    }catch(e){console.error("Deferred Discord pledge failed:",e);}})());

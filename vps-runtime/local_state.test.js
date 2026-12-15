@@ -240,7 +240,7 @@ test('Discord commits full overfill before refreshing displays and rejects close
  try{
   await saveState('data/defence/requests.json',[{id:78,status:'active',required_def:1000,collected_def:900,attack_time:'2030-01-02 22:00:00',contributions:[{def_points:900}]}],[]);
   // Simulated display outage after persistence must not change the saved amount.
-  await assert.rejects(()=>saveDiscordPledge({LOCAL_SYNC:async()=>{}},{player_name:'fixture'},'55',78,'en',250));
+  assert.equal((await saveDiscordPledge({LOCAL_SYNC:async()=>{}},{player_name:'fixture'},'55',78,'en',250)).amount,250);
   const saved=(await readState('data/defence/requests.json')).data[0];assert.equal(saved.collected_def,1150);assert.equal(saved.contributions[1].def_points,250);assert.equal(saved.status,'closed');
   assert.ok((await saveDiscordPledge({}, {},'55',78,'en',250)).error);
  }finally{globalThis.fetch=oldFetch;if(oldDir===undefined)delete process.env.DEFENCE_DATA_DIR;else process.env.DEFENCE_DATA_DIR=oldDir;await rm(dir,{recursive:true,force:true});}

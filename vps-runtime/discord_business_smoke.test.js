@@ -99,3 +99,57 @@ test('WORLD, Sokol and Fun can register, add own villages and pledge defence; ot
     await rm(dir,{recursive:true,force:true});
   }
 });
+
+test('deferred defence replies finish before auxiliary outages, retry HTTP errors and deduplicate interaction replays',async()=>{
+ const {readFile,writeFile}=await import('node:fs/promises');
+ const dir=await mkdtemp(join(tmpdir(),'travian-deferred-defence-')),oldDir=process.env.DEFENCE_DATA_DIR,oldFetch=globalThis.fetch,oldPython=process.env.DEFENCE_PYTHON;
+ process.env.DEFENCE_DATA_DIR=dir;
+ const events=[],replies=[],background=[];let throttle=false,patchAttempts=0;
+ const env={DISCORD_BOT_TOKEN:'fixture',LOCAL_SYNC:async()=>{events.push('sync');throw Error('fixture sync outage');},DEFENCE_REMINDERS:{send:async()=>{events.push('reminder');throw Error('fixture queue outage');}}};
+ globalThis.fetch=async(url,options={})=>{
+  if(String(url).includes('/webhooks/')){
+   patchAttempts++;
+   if(throttle){throttle=false;return Response.json({retry_after:0.01},{status:429});}
+   events.push('reply');replies.push(JSON.parse(options.body));return Response.json({});
+  }
+  assert.ok(events.includes('reply'),'public updates must happen after the private acknowledgement');
+  throw Error('fixture display outage');
+ };
+ const ctx={waitUntil(p){background.push(p);}};
+ const interaction=(id,custom,value)=>({id,token:'fixture-token',application_id:'1555623257724682402',guild_id:'1430982178074005507',channel_id:'1430982180401578153',member:{user:{id:'55'},permissions:'0'},type:custom.startsWith('def_src')?3:5,data:{custom_id:custom,components:[{components:[{value}]}]}});
+ const run=async(id,custom,value)=>{
+  const response=await handleDiscordInteraction(interaction(id,custom,value),env,ctx);
+  assert.equal((await response.json()).type,5);await Promise.all(background.splice(0));
+ };
+ try{
+  await writeFile(join(dir,'players.json'),'{}');
+  await writeFile(join(dir,'discord_players.json'),JSON.stringify({'55':{travian_uid:1,player_name:'fixture',race:'roman',language:'en',villages:[]}}));
+  await writeFile(join(dir,'requests.json'),JSON.stringify([{id:134,status:'active',required_def:50000,collected_def:0,target_x:10,target_y:10,attack_time:'2099-01-01 13:00:00',contributions:[]}]));
+  await run('amount-one','def_sendamount_134_en','3000');
+  assert.match(replies.at(-1).content,/Defence added/);
+  assert.ok(events.indexOf('reply')<events.indexOf('sync'));
+  await run('amount-one','def_sendamount_134_en','3000');
+  let saved=JSON.parse(await readFile(join(dir,'requests.json'),'utf8'))[0];
+  assert.equal(saved.collected_def,3000);assert.equal(saved.contributions.length,1);
+  assert.ok(saved.contributions[0].submission_key.includes('amount-one'));
+  throttle=true;const before=patchAttempts;
+  await run('amount-two','def_sendamount_134_en','100');
+  assert.equal(patchAttempts-before,2);assert.match(replies.at(-1).content,/Defence added/);
+  saved=JSON.parse(await readFile(join(dir,'requests.json'),'utf8'))[0];assert.equal(saved.collected_def,3100);
+  await writeFile(join(dir,'discord_players.json'),JSON.stringify({'55':{travian_uid:1,player_name:'fixture',race:'roman',language:'en',villages:[{coordinates:'1 1',arena:0,troops:{legionnaire:100},hero:{present:false}}]}}));
+  await run('amount-route','def_sendamount_134_en','200');
+  assert.ok(replies.at(-1).components.length);assert.match(replies.at(-1).content,/Departure option/);
+  await run('route-one','def_src_134_0_0_en_a200','');
+  assert.match(replies.at(-1).content,/Defence added/);assert.match(replies.at(-1).content,/Send by/);
+  saved=JSON.parse(await readFile(join(dir,'requests.json'),'utf8'))[0];assert.equal(saved.collected_def,3300);
+  assert.ok(saved.contributions.at(-1).plan.length);assert.ok(events.includes('reminder'));
+  process.env.DEFENCE_PYTHON='/nonexistent-fixture-python';
+  await run('storage-failure','def_sendamount_134_en','100');
+  assert.match(replies.at(-1).content,/Could not finish/);
+ }finally{
+  await Promise.allSettled(background);globalThis.fetch=oldFetch;
+  if(oldDir===undefined)delete process.env.DEFENCE_DATA_DIR;else process.env.DEFENCE_DATA_DIR=oldDir;
+  if(oldPython===undefined)delete process.env.DEFENCE_PYTHON;else process.env.DEFENCE_PYTHON=oldPython;
+  await rm(dir,{recursive:true,force:true});
+ }
+});

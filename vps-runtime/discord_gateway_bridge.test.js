@@ -39,3 +39,16 @@ test('callback failure is reported and does not mark delivery successful', async
   await receive(payload);
   assert.equal(attempts, 2);
 });
+
+test('deferred pledge work waits for Discord acknowledgement and is skipped if acknowledgement fails',async()=>{
+ for(const fails of [false,true]){
+  const events=[];
+  const bridge=makeGatewayBridge({env:{},handleInteraction:async(payload,env,ctx)=>{
+    ctx.waitUntil((async()=>{if(!(await ctx.acknowledged))return;events.push('pledge');})());
+    return Response.json({type:5,data:{flags:64}});
+  },callback:async()=>{events.push('ack');if(fails)throw Error('fixture acknowledgement failure');}});
+  const run=()=>bridge({id:'deferred-'+fails,token:'fixture-token'});
+  if(fails){await assert.rejects(run,/acknowledgement failure/);assert.deepEqual(events,['ack']);}
+  else{await run();assert.deepEqual(events,['ack','pledge']);}
+ }
+});

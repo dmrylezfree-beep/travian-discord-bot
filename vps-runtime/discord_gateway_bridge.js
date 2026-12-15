@@ -8,7 +8,9 @@ export function makeGatewayBridge({handleInteraction, env, callback}) {
     if (inFlight.has(payload.id)) return inFlight.get(payload.id);
     const task = (async () => {
       const background = [];
-      const ctx = {waitUntil(promise) {
+      let acknowledged=false,settleAcknowledgement;
+      const acknowledgement=new Promise(resolve=>{settleAcknowledgement=resolve;});
+      const ctx = {acknowledged:acknowledgement,waitUntil(promise) {
         // Observe rejections immediately, without logging interaction tokens.
         background.push(Promise.resolve(promise).then(() => true, () => false));
       }};
@@ -17,8 +19,10 @@ export function makeGatewayBridge({handleInteraction, env, callback}) {
         if (!response.ok) throw Error(`Handler status ${response.status}`);
         const body = await response.json();
         await callback(payload.id, payload.token, body);
+        acknowledged=true;settleAcknowledgement(true);
         seen.set(payload.id, Date.now());
       } finally {
+        if(!acknowledged)settleAcknowledgement(false);
         await Promise.all(background);
       }
     })();
