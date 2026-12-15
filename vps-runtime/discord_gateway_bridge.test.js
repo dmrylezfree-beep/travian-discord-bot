@@ -27,7 +27,7 @@ test('real Worker rejects an unrelated guild through Gateway without external ca
   const result = await handleDiscordInteraction({type: 2, guild_id: 'unrelated'}, {}, {waitUntil() { throw Error('Unexpected task'); }});
   const body = await result.json();
   assert.equal(body.type, 4);
-  assert.match(body.data.content, /WORLD/);
+  assert.match(body.data.content, /Alliance Defence/);
 });
 
 test('callback failure is reported and does not mark delivery successful', async () => {

@@ -5,12 +5,13 @@ const GITHUB_REPO = "travian-discord-bot";
 const GITHUB_WORKFLOW = "defence_bot.yml";
 const GITHUB_REF = "main";
 
-// Discord WORLD Defence interface.
+// Discord Alliance Defence interface.
 const DISCORD_APPLICATION_ID = "1555623257724682402";
 const DISCORD_PUBLIC_KEY = "d1aa28732f54e287d78d859a69f21699794ba52da41c3b8f7da931aede02ce21";
 const DISCORD_GUILD_ID = "1430982178074005507";
 const DISCORD_DEFENCE_CHANNEL_ID = "1430982180401578153";
-const WORLD_ALLIANCE_ID = 2;
+const DEFENCE_ALLIANCE_IDS = new Set([2, 8, 11]); // world, Сокол, Fun Е
+function isDefenceAlliance(village) { return Boolean(village) && DEFENCE_ALLIANCE_IDS.has(Number(village.aid)); }
 
 function hexToBytes(hex) {
   if (!/^[0-9a-f]+$/i.test(hex) || hex.length % 2) throw new Error("Invalid hex");
@@ -43,7 +44,7 @@ async function registerDiscordCommands(env) {
     body: JSON.stringify([
       {
         name: "def",
-        description: "Открыть центр дефа WORLD",
+        description: "Открыть центр дефа альянсов",
         type: 1
       }
     ])
@@ -58,12 +59,12 @@ const DISCORD_PLAYERS_PATH = "data/defence/discord_players.json";
 const TELEGRAM_PLAYERS_PATH = "data/defence/players.json";
 const TRAVIAN_MAP_URL = "https://ts8.x1.asia.travian.com/map.sql";
 const DTXT = {
- en:{choose:"Choose your language",reg:"Register",wait:"You are not registered yet.",title:"WORLD Defence registration",coord:"Village coordinates",hint:"Example: 22 63",bad:"❌ Enter coordinates as **22 63**.",miss:"❌ Village not found on the current Travian map.",world:"❌ This village does not belong to **WORLD**.",dup:"❌ This Travian account is already registered in Defence Bot.",done:"✅ **Registration complete**",account:"Travian account",village:"Village",tribe:"Tribe",active:"Active defence requests",none:"No active defence requests.",settings:"My settings",addVillage:"Add village",troops:"Troops",changeLang:"Language",arena:"Tournament Square",saved:"Saved",notYours:"❌ This village belongs to another Travian account.",err:"❌ Internal error. Please try again."},
- ja:{choose:"言語を選択してください",reg:"登録する",wait:"まだ登録されていません。",title:"WORLD Defence 登録",coord:"村の座標",hint:"例: 22 63",bad:"❌ 座標を **22 63** の形式で入力してください。",miss:"❌ 現在のTravianマップで村が見つかりません。",world:"❌ この村は **WORLD** 同盟に所属していません。",dup:"❌ このTravianアカウントは既にDefence Botに登録されています。",done:"✅ **登録が完了しました**",account:"Travianアカウント",village:"村",tribe:"種族",active:"防衛要請",none:"現在、防衛要請はありません。",settings:"設定",addVillage:"村を追加",troops:"兵士",changeLang:"言語",arena:"闘技場",saved:"保存しました",notYours:"❌ この村は別のTravianアカウントに所属しています。",err:"❌ 内部エラーが発生しました。"}
+ en:{choose:"Choose your language",reg:"Register",wait:"You are not registered yet.",title:"Alliance Defence registration",coord:"Village coordinates",hint:"Example: 22 63",bad:"❌ Enter coordinates as **22 63**.",miss:"❌ Village not found on the current Travian map.",world:"❌ Registration is available to **WORLD, Сокол and Fun Е** players.",dup:"❌ This Travian account is already registered in Defence Bot.",done:"✅ **Registration complete**",account:"Travian account",village:"Village",tribe:"Tribe",active:"Active defence requests",none:"No active defence requests.",settings:"My settings",addVillage:"Add village",troops:"Troops",changeLang:"Language",arena:"Tournament Square",saved:"Saved",notYours:"❌ This village belongs to another Travian account.",err:"❌ Internal error. Please try again."},
+ ja:{choose:"言語を選択してください",reg:"登録する",wait:"まだ登録されていません。",title:"Alliance Defence 登録",coord:"村の座標",hint:"例: 22 63",bad:"❌ 座標を **22 63** の形式で入力してください。",miss:"❌ 現在のTravianマップで村が見つかりません。",world:"❌ **WORLD・Сокол・Fun Е** 同盟のプレイヤーが登録できます。",dup:"❌ このTravianアカウントは既にDefence Botに登録されています。",done:"✅ **登録が完了しました**",account:"Travianアカウント",village:"村",tribe:"種族",active:"防衛要請",none:"現在、防衛要請はありません。",settings:"設定",addVillage:"村を追加",troops:"兵士",changeLang:"言語",arena:"闘技場",saved:"保存しました",notYours:"❌ この村は別のTravianアカウントに所属しています。",err:"❌ 内部エラーが発生しました。"}
 };
 function dReply(content,components=[]){return Response.json({type:4,data:{content,components,flags:64}});}
 function dUser(i){return String(i.member?.user?.id||i.user?.id||"");}
-const DEFENCE_GUIDE = {"en": [["Getting started", "The bot helps the alliance organise defence: it lists requests, records pledged defence points and calculates departure times.\n\nUse /def in the defence channel. Choose English and register your Travian account using the coordinates of your WORLD village. One Travian account cannot be registered twice, including across Telegram and Discord.\n\nYou must send troops yourself in Travian. Recording help in the bot does not send any troops.\n\nYou can pledge defence without setting up additional defence villages, troop counts or hero gear. These settings are optional for recording help; they enable automatic timing and a private reminder 5 minutes before departure."], ["Villages and troops", "This setup is optional for simply recording defence in a request. Configure it if you want automatic departure calculations and reminders.\n\nIn your /def menu use Add village to add your defence villages. Enter coordinates and the correct Tournament Square level.\n\nUse Troops, choose a village and enter the available units. Keep these numbers up to date: the bot does not read your current army from the game."], ["Hero and gear", "Use Hero & gear to set the hero’s village and the gear you have: standards, boots and maps.\n\nWhen choosing a departure option, select the setup you will actually use in the game. Hero bonuses only apply when you send the hero with the troops."], ["Reading defence requests", "The defence channel and each request thread show the target, attack time, required defence, pledged defence and the remaining need. Click the target coordinates to open the Travian map.\n\nPledged defence means help recorded in the bot; it does not confirm that reinforcements have arrived. The initial alert mentions Leader, Manager, Attacker and Defender."], ["Creating or deleting a request", "If you have the Manage Messages permission, your /def menu includes Create defence request. Enter the target coordinates, full attack date and time, and required defence points. Check the entries before submitting.\n\nUse Travian server time (Europe/London: UTC+1 in summer, UTC in winter), not your local clock. Delete my request lets you cancel your own active Discord requests after confirmation."], ["Offering defence", "You can offer help without configuring defence villages, troop counts or hero gear. Click Send Defence, enter your defence points. Without configured routes, your help is recorded immediately. If routes are offered, choose a route or Record without village; that choice records your help immediately.\n\nFor an automatic departure time and a private reminder 5 minutes before it, choose a configured village and a departure option instead. Hero gear is optional; select it only if you use it. Without a village, no departure time or timed reminder is created.\n\nRecord the same help only once."], ["Departure time and reminders", "The bot uses distance, troop speed, Tournament Square level and the selected hero setup to calculate when you must send. It can send a private reminder 5 minutes before that deadline. Allow direct messages from the bot.\n\nAll displayed attack and departure times use Travian server time (Europe/London: UTC+1 in summer, UTC in winter). Before sending reinforcements, check the actual arrival time and troop composition in the game. Do not wait for a reminder if departure is already close."], ["After the attack and daily checklist", "When enough defence points are pledged, the request closes. When the attack time passes, an active request expires, its Send Defence button is removed and its thread is archived. Cancel your own request earlier if it is no longer needed.\n\nBefore helping, check your village coordinates, Tournament Square level, available troops and hero setup. Use Change language to switch English/Japanese.\n\nYou can reopen this guide from the main menu at any time."]], "ja": [["はじめに", "このボットは同盟の防衛を整理します。要請の一覧、登録された防衛ポイント、出発時刻の計算を確認できます。\n\n防衛チャンネルで /def を使い、日本語を選び、自分の村の座標からTravianアカウントを登録してください。\n\n兵士は自分でTravianから送ります。ボットへの登録だけでは兵士は出発しません。\n\n援軍の登録だけなら、防衛用の村・兵士数・英雄の装備をあらかじめ設定する必要はありません。これらの設定は出発時刻の自動計算と、その5分前の個人リマインダーに使います。"], ["村と兵士の設定", "援軍を要請に登録するだけなら、この設定は必須ではありません。出発時刻の計算とリマインダーを使いたい場合に設定してください。\n\n/def のメニューで「村を追加」から防衛に使う村を登録し、座標と闘技場のレベルを正しく入力してください。\n\n兵士の設定で村を選び、利用できる各兵種の数を入力します。ボットはゲーム内の現在の兵士数を自動取得しないため、変更があれば更新してください。"], ["英雄と装備", "「英雄と装備」で英雄がいる村と、所持する旗・靴・地図を設定してください。\n\n出発方法を選ぶときは、実際にゲームで使う装備を選びます。英雄のボーナスは、英雄を兵士と一緒に送る場合に適用されます。"], ["防衛要請の見方", "防衛チャンネルと各要請スレッドには、対象の座標、攻撃時刻、必要な防衛ポイント、登録済みのポイント、不足分が表示されます。座標を押すとTravianの地図が開きます。\n\n登録済みのポイントは援軍の到着確認ではありません。最初の通知はLeader・Manager・Attacker・Defenderをメンションします。"], ["要請の作成と削除", "「メッセージの管理」権限がある場合、/def に要請作成ボタンが表示されます。対象座標、攻撃の日付と時刻、必要な防衛ポイントを入力し、送信前に確認してください。\n\n時刻は端末の現地時間ではなくTravianサーバー時刻（Europe/London：夏はUTC+1、冬はUTC）です。自分がDiscordで作成した有効な要請は、削除メニューから確認後に取り消せます。"], ["援軍を登録する", "村・兵士数・英雄の装備を設定していなくても援軍を登録できます。「防衛兵を送る」を押し、防衛ポイントを入力します。利用できる村がなければすぐに登録されます。移動方法が表示された場合は、方法を選ぶか「村を選ばずに登録」を押すとすぐに記録されます。\n\n出発時刻の自動計算とその5分前の個人リマインダーを使うには、設定済みの村と移動方法を選んでください。英雄の装備は使う場合だけ選びます。村を選ばない場合、出発時刻や出発リマインダーは作成されません。\n\n同じ援軍を二重に登録しないでください。"], ["出発時刻とリマインダー", "距離、兵士の速度、闘技場、選択した英雄の装備から出発期限を計算します。期限の5分前に個人メッセージで通知できるため、ボットからのDMを許可してください。\n\n攻撃・出発時刻はTravianサーバー時刻（Europe/London：夏はUTC+1、冬はUTC）です。ゲームで実際の兵士編成と到着時刻を確認し、援軍として送ってください。出発が近い場合は通知を待たないでください。"], ["攻撃後と確認事項", "必要な防衛ポイントが集まると要請は終了します。攻撃時刻を過ぎた有効な要請は期限切れになり、送信ボタンが消えてスレッドがアーカイブされます。不要になった自分の要請は、それより前でも削除できます。\n\n村の座標、闘技場、利用できる兵士、英雄の装備を確認しましょう。言語変更で英語・日本語を切り替えられます。\n\nこのガイドはメインメニューから何度でも開けます。"]]};
+const DEFENCE_GUIDE = {"en": [["Getting started", "The bot helps the alliance organise defence: it lists requests, records pledged defence points and calculates departure times.\n\nUse /def in the defence channel. Choose English and register your Travian account using the coordinates of your WORLD, Сокол or Fun Е village. One Travian account cannot be registered twice, including across Telegram and Discord.\n\nYou must send troops yourself in Travian. Recording help in the bot does not send any troops.\n\nYou can pledge defence without setting up additional defence villages, troop counts or hero gear. These settings are optional for recording help; they enable automatic timing and a private reminder 5 minutes before departure."], ["Villages and troops", "This setup is optional for simply recording defence in a request. Configure it if you want automatic departure calculations and reminders.\n\nIn your /def menu use Add village to add your defence villages. Enter coordinates and the correct Tournament Square level.\n\nUse Troops, choose a village and enter the available units. Keep these numbers up to date: the bot does not read your current army from the game."], ["Hero and gear", "Use Hero & gear to set the hero’s village and the gear you have: standards, boots and maps.\n\nWhen choosing a departure option, select the setup you will actually use in the game. Hero bonuses only apply when you send the hero with the troops."], ["Reading defence requests", "The defence channel and each request thread show the target, attack time, required defence, pledged defence and the remaining need. Click the target coordinates to open the Travian map.\n\nPledged defence means help recorded in the bot; it does not confirm that reinforcements have arrived. The initial alert mentions Leader, Manager, Attacker and Defender."], ["Creating or deleting a request", "If you have the Manage Messages permission, your /def menu includes Create defence request. Enter the target coordinates, full attack date and time, and required defence points. Check the entries before submitting.\n\nUse Travian server time (Europe/London: UTC+1 in summer, UTC in winter), not your local clock. Delete my request lets you cancel your own active Discord requests after confirmation."], ["Offering defence", "You can offer help without configuring defence villages, troop counts or hero gear. Click Send Defence, enter your defence points. Without configured routes, your help is recorded immediately. If routes are offered, choose a route or Record without village; that choice records your help immediately.\n\nFor an automatic departure time and a private reminder 5 minutes before it, choose a configured village and a departure option instead. Hero gear is optional; select it only if you use it. Without a village, no departure time or timed reminder is created.\n\nRecord the same help only once."], ["Departure time and reminders", "The bot uses distance, troop speed, Tournament Square level and the selected hero setup to calculate when you must send. It can send a private reminder 5 minutes before that deadline. Allow direct messages from the bot.\n\nAll displayed attack and departure times use Travian server time (Europe/London: UTC+1 in summer, UTC in winter). Before sending reinforcements, check the actual arrival time and troop composition in the game. Do not wait for a reminder if departure is already close."], ["After the attack and daily checklist", "When enough defence points are pledged, the request closes. When the attack time passes, an active request expires, its Send Defence button is removed and its thread is archived. Cancel your own request earlier if it is no longer needed.\n\nBefore helping, check your village coordinates, Tournament Square level, available troops and hero setup. Use Change language to switch English/Japanese.\n\nYou can reopen this guide from the main menu at any time."]], "ja": [["はじめに", "このボットは同盟の防衛を整理します。要請の一覧、登録された防衛ポイント、出発時刻の計算を確認できます。\n\n防衛チャンネルで /def を使い、日本語を選び、自分の村の座標からTravianアカウントを登録してください。\n\n兵士は自分でTravianから送ります。ボットへの登録だけでは兵士は出発しません。\n\n援軍の登録だけなら、防衛用の村・兵士数・英雄の装備をあらかじめ設定する必要はありません。これらの設定は出発時刻の自動計算と、その5分前の個人リマインダーに使います。"], ["村と兵士の設定", "援軍を要請に登録するだけなら、この設定は必須ではありません。出発時刻の計算とリマインダーを使いたい場合に設定してください。\n\n/def のメニューで「村を追加」から防衛に使う村を登録し、座標と闘技場のレベルを正しく入力してください。\n\n兵士の設定で村を選び、利用できる各兵種の数を入力します。ボットはゲーム内の現在の兵士数を自動取得しないため、変更があれば更新してください。"], ["英雄と装備", "「英雄と装備」で英雄がいる村と、所持する旗・靴・地図を設定してください。\n\n出発方法を選ぶときは、実際にゲームで使う装備を選びます。英雄のボーナスは、英雄を兵士と一緒に送る場合に適用されます。"], ["防衛要請の見方", "防衛チャンネルと各要請スレッドには、対象の座標、攻撃時刻、必要な防衛ポイント、登録済みのポイント、不足分が表示されます。座標を押すとTravianの地図が開きます。\n\n登録済みのポイントは援軍の到着確認ではありません。最初の通知はLeader・Manager・Attacker・Defenderをメンションします。"], ["要請の作成と削除", "「メッセージの管理」権限がある場合、/def に要請作成ボタンが表示されます。対象座標、攻撃の日付と時刻、必要な防衛ポイントを入力し、送信前に確認してください。\n\n時刻は端末の現地時間ではなくTravianサーバー時刻（Europe/London：夏はUTC+1、冬はUTC）です。自分がDiscordで作成した有効な要請は、削除メニューから確認後に取り消せます。"], ["援軍を登録する", "村・兵士数・英雄の装備を設定していなくても援軍を登録できます。「防衛兵を送る」を押し、防衛ポイントを入力します。利用できる村がなければすぐに登録されます。移動方法が表示された場合は、方法を選ぶか「村を選ばずに登録」を押すとすぐに記録されます。\n\n出発時刻の自動計算とその5分前の個人リマインダーを使うには、設定済みの村と移動方法を選んでください。英雄の装備は使う場合だけ選びます。村を選ばない場合、出発時刻や出発リマインダーは作成されません。\n\n同じ援軍を二重に登録しないでください。"], ["出発時刻とリマインダー", "距離、兵士の速度、闘技場、選択した英雄の装備から出発期限を計算します。期限の5分前に個人メッセージで通知できるため、ボットからのDMを許可してください。\n\n攻撃・出発時刻はTravianサーバー時刻（Europe/London：夏はUTC+1、冬はUTC）です。ゲームで実際の兵士編成と到着時刻を確認し、援軍として送ってください。出発が近い場合は通知を待たないでください。"], ["攻撃後と確認事項", "必要な防衛ポイントが集まると要請は終了します。攻撃時刻を過ぎた有効な要請は期限切れになり、送信ボタンが消えてスレッドがアーカイブされます。不要になった自分の要請は、それより前でも削除できます。\n\n村の座標、闘技場、利用できる兵士、英雄の装備を確認しましょう。言語変更で英語・日本語を切り替えられます。\n\nこのガイドはメインメニューから何度でも開けます。"]]};
 function guideButton(l){return {type:2,style:2,custom_id:"def_guide_open_"+l,label:l==="ja"?"📖 使い方":"📖 Instructions"};}
 export function discordGuidePage(page,l){
  l=l==="ja"?"ja":"en";const pages=DEFENCE_GUIDE[l];page=Number(page);
@@ -88,7 +89,7 @@ export function defenceMentionRoles(roles){
  const names=['leader','manager','attacker','defender'];
  return names.flatMap(name=>(roles||[]).filter(r=>String(r.name||'').trim().toLowerCase()===name));
 }
-function publicCentreText(requests){const a=["🛡 **WORLD Defence**",""];if(!(requests||[]).length)a.push("No active defence requests / 現在、防衛要請はありません。");for(const q of requests||[]){a.push("🟢 **#"+q.id+"**  **"+targetLink(q)+"**","⚔️ "+(q.attack_time_display||q.attack_time),"🛡 "+Number(q.collected_def||0).toLocaleString()+" / "+Number(q.required_def||0).toLocaleString(),"");}return a.join("\n");}
+function publicCentreText(requests){const a=["🛡 **Alliance Defence**",""];if(!(requests||[]).length)a.push("No active defence requests / 現在、防衛要請はありません。");for(const q of requests||[]){a.push("🟢 **#"+q.id+"**  **"+targetLink(q)+"**","⚔️ "+(q.attack_time_display||q.attack_time),"🛡 "+Number(q.collected_def||0).toLocaleString()+" / "+Number(q.required_def||0).toLocaleString(),"");}return a.join("\n");}
 function defenceThreadName(q){return ("🛡 DEF #"+q.id+" — "+q.target_x+"|"+q.target_y).slice(0,100);}
 function defenceThreadText(q){
  const required=Number(q.required_def||0),collected=Number(q.collected_def||0),missing=Math.max(0,required-collected);
@@ -179,14 +180,14 @@ async function discordApi(env,path,method="GET",body=null){if(!env.DISCORD_BOT_T
 async function findDiscordCentre(env){
  let pins=[];
  try{pins=await discordApi(env,"/channels/"+DISCORD_DEFENCE_CHANNEL_ID+"/pins");}catch(e){console.error("Discord pins read failed",e);}
- let centre=(pins||[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **WORLD Defence**"));
+ let centre=(pins||[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **Alliance Defence**"));
  if(centre)return centre;
  // Discord's pins response can be stale/changed across API versions. Fall back
  // to recent channel messages so /def edits the existing centre instead of
  // silently creating or missing it.
  try{
   const recent=await discordApi(env,"/channels/"+DISCORD_DEFENCE_CHANNEL_ID+"/messages?limit=50");
-  centre=(recent||[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **WORLD Defence**"));
+  centre=(recent||[]).find(m=>String(m.author?.id||"")===DISCORD_APPLICATION_ID&&String(m.content||"").startsWith("🛡 **Alliance Defence**"));
  }catch(e){console.error("Discord centre history read failed",e);}
  return centre||null;
 }
@@ -225,7 +226,7 @@ function mapVillage(text,x,y){const rows=text.match(/\([^;\n]*?\)(?=,|;|\s*$)/g)
 async function getMap(){const r=await fetch(TRAVIAN_MAP_URL,{headers:{"User-Agent":"travian-defence"}});if(!r.ok)throw new Error("map.sql "+r.status);return r.text();}
 function tribeName(n,l){const a=l==="ja"?{1:"ローマン",2:"チュートン",3:"ガウル",6:"エジプト",7:"フン",8:"スパルタ"}:{1:"Romans",2:"Teutons",3:"Gauls",6:"Egyptians",7:"Huns",8:"Spartans"};return a[n]||String(n);}
 async function uidUsed(env,uid,dp,myId,map){for(const [id,p] of Object.entries(dp))if(id!==myId&&Number(p?.travian_uid)===uid)return true;const tp=(await ghJson(env,TELEGRAM_PLAYERS_PATH)).data||{};for(const p of Object.values(tp)){if(Number(p?.travian_uid)===uid)return true;for(const v of p?.villages||[]){const m=String(v.coordinates||"").match(/^\s*(-?\d+)\s+(-?\d+)\s*$/);if(m&&mapVillage(map,+m[1],+m[2])?.uid===uid)return true;}}return false;}
-async function centreData(env,p){const l=p.language==="ja"?"ja":"en",t=DTXT[l];let rs=[];try{rs=await loadActiveRequests(env);}catch{}let a=["🛡 **WORLD Defence**","","👤 **"+t.account+":** "+p.player_name,"🏘 **"+t.village+":** "+(p.villages?.[0]?.coordinates||"—"),"⚔️ **"+t.tribe+":** "+tribeName(p.tribe,l),"","**"+t.active+":**"];if(!rs.length)a.push(t.none);for(const q of rs)a.push("🟢 **#"+q.id+"** — "+targetLink(q)+" — 🛡 "+Number(q.collected_def||0).toLocaleString()+"/"+Number(q.required_def||0).toLocaleString()+" — ⚔️ "+(q.attack_time_display||q.attack_time));return {text:a.join("\n"),requests:rs,lang:l};}
+async function centreData(env,p){const l=p.language==="ja"?"ja":"en",t=DTXT[l];let rs=[];try{rs=await loadActiveRequests(env);}catch{}let a=["🛡 **Alliance Defence**","","👤 **"+t.account+":** "+p.player_name,"🏘 **"+t.village+":** "+(p.villages?.[0]?.coordinates||"—"),"⚔️ **"+t.tribe+":** "+tribeName(p.tribe,l),"","**"+t.active+":**"];if(!rs.length)a.push(t.none);for(const q of rs)a.push("🟢 **#"+q.id+"** — "+targetLink(q)+" — 🛡 "+Number(q.collected_def||0).toLocaleString()+"/"+Number(q.required_def||0).toLocaleString()+" — ⚔️ "+(q.attack_time_display||q.attack_time));return {text:a.join("\n"),requests:rs,lang:l};}
 
 
 const DEF_UNITS={
@@ -364,7 +365,7 @@ async function handleDiscord(request, env, ctx) {
 // Trusted Gateway payloads only; HTTP continues to enforce Ed25519 above.
 export async function handleDiscordInteraction(i, env, ctx) {
  if(i.type===1)return Response.json({type:1});
- if(String(i.guild_id||"")!==DISCORD_GUILD_ID)return dReply("❌ WORLD Defence is available only in the WORLD server.\n❌ WORLD DefenceはWORLDサーバーでのみ利用できます。");
+ if(String(i.guild_id||"")!==DISCORD_GUILD_ID)return dReply("❌ Alliance Defence is available only in this Discord server.\n❌ Alliance DefenceはこのDiscordサーバーでのみ利用できます。");
  // Interactions are allowed both in the main defence channel and in threads
  // created under it. Discord reports the thread ID as channel_id, so rejecting
  // every ID except the parent channel broke Send Defence inside request threads.
@@ -379,7 +380,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
      parentId=String(interactionChannel?.parent_id||"");
    }
    if(parentId!==DISCORD_DEFENCE_CHANNEL_ID)
-     return dReply("❌ WORLD Defence is available only in the designated defence channel and its request threads.\n❌ WORLD Defenceは指定された防衛チャンネルとその防衛スレッドでのみ利用できます。");
+     return dReply("❌ Alliance Defence is available only in the designated defence channel and its request threads.\n❌ Alliance Defenceは指定された防衛チャンネルとその防衛スレッドでのみ利用できます。");
  }
  const id=dUser(i);
 
@@ -465,7 +466,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
    const token=i.token,appId=i.application_id,x=+cm[1],y=+cm[2],creator=id,uname=i.member?.user?.username||"",gname=i.member?.user?.global_name||"";
    ctx.waitUntil((async()=>{let content;try{
     const map=await getMap(),v=mapVillage(map,x,y);
-    if(!v||v.aid!==WORLD_ALLIANCE_ID)content=l==="ja"?"❌ 対象はWORLD同盟の村である必要があります。":"❌ Target must be a WORLD alliance village.";
+    if(!v||!isDefenceAlliance(v))content=l==="ja"?"❌ 対象はWORLD・Сокол・Fun Е同盟の村である必要があります。":"❌ Target must belong to WORLD, Сокол or Fun Е.";
     else{
      let q=null;
      for(let attempt=1;attempt<=3&&!q;attempt++){
@@ -536,7 +537,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
  try{
   const loaded=await ghJson(env,DISCORD_PLAYERS_PATH),players=loaded.data||{},p=players[id];
   if(i.type===3&&/^def_guide_home_(en|ja)$/.test(cid)){
-   if(!p?.travian_uid)return Response.json({type:7,data:{content:"🛡 **WORLD Defence**\n\nChoose your language / 言語を選択してください",components:langButtons()}});
+   if(!p?.travian_uid)return Response.json({type:7,data:{content:"🛡 **Alliance Defence**\n\nChoose your language / 言語を選択してください",components:langButtons()}});
    const cd=await centreData(env,p);
    return Response.json({type:7,data:{content:cd.text,components:personalCentreComponents(cd.requests,cd.lang,canCreateDefence(i),id)}});
   }
@@ -556,7 +557,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
      }catch(e){console.error("Deferred /def centre failed:",e);}})());
      return Response.json({type:5,data:{flags:64}});
    }
-   return dReply("🛡 **WORLD Defence**\n\n🇬🇧 "+DTXT.en.choose+"\n🇯🇵 "+DTXT.ja.choose,langButtons());
+   return dReply("🛡 **Alliance Defence**\n\n🇬🇧 "+DTXT.en.choose+"\n🇯🇵 "+DTXT.ja.choose,langButtons());
   }
   
   
@@ -631,7 +632,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
   if(i.type===5&&/^def_addcoords_(en|ja)$/.test(i.data?.custom_id||"")){
    const l=i.data.custom_id.endsWith("_ja")?"ja":"en",t=DTXT[l],rawc=i.data.components?.[0]?.components?.[0]?.value||"",m=String(rawc).trim().match(/^(-?\d{1,3})\s+(-?\d{1,3})$/);
    if(!m)return dReply(t.bad);const x=+m[1],y=+m[2];if(x< -200||x>200||y< -200||y>200)return dReply(t.bad);
-   const map=await getMap(),v=mapVillage(map,x,y);if(!v)return dReply(t.miss);if(v.aid!==WORLD_ALLIANCE_ID)return dReply(t.world);if(Number(v.uid)!==Number(p.travian_uid))return dReply(t.notYours);
+   const map=await getMap(),v=mapVillage(map,x,y);if(!v)return dReply(t.miss);if(!isDefenceAlliance(v))return dReply(t.world);if(Number(v.uid)!==Number(p.travian_uid))return dReply(t.notYours);
    if(!(p.villages||[]).some(z=>z.coordinates===x+" "+y))p.villages.push({coordinates:x+" "+y,name:v.name,arena:0,troops:{},hero:{present:false}});
    p.language=l;players[id]=p;await ghSave(env,DISCORD_PLAYERS_PATH,players,loaded.sha,"Add WORLD Discord village "+v.name);
    return dReply("✅ "+t.saved+"\n\n🏘 **"+v.name+"** ("+x+"|"+y+")",settingsButtons(l));
@@ -643,7 +644,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
   if(i.type===3&&/^def_arena_(\d+)_(en|ja)$/.test(i.data?.custom_id||"")){const a=i.data.custom_id.split("_"),idx=+a[2],l=a[3];return Response.json({type:9,data:{custom_id:"def_arenaval_"+idx+"_"+l,title:DTXT[l].arena,components:[{type:1,components:[{type:4,custom_id:"arena",style:1,label:l==="ja"?"闘技場レベル (0-20)":"Tournament Square level (0-20)",placeholder:"0",required:true,min_length:1,max_length:2}]}]}});}
   if(i.type===5&&/^def_arenaval_(\d+)_(en|ja)$/.test(i.data?.custom_id||"")){const a=i.data.custom_id.split("_"),idx=+a[2],l=a[3],n=Number(i.data.components?.[0]?.components?.[0]?.value||"");if(!Number.isInteger(n)||n<0||n>20)return dReply(l==="ja"?"❌ 0〜20を入力してください。":"❌ Enter a level from 0 to 20.");p.villages[idx].arena=n;p.language=l;players[id]=p;await ghSave(env,DISCORD_PLAYERS_PATH,players,loaded.sha,"Update WORLD Discord arena");return dReply("✅ "+DTXT[l].saved+"\n\n🏟 "+DTXT[l].arena+": "+n,unitButtons(p,idx,l));}
 
-  if(i.type===3&&/^def_lang_(en|ja)$/.test(i.data?.custom_id||"")){const l=i.data.custom_id.endsWith("_ja")?"ja":"en";if(p?.travian_uid){p.language=l;players[id]=p;await ghSave(env,DISCORD_PLAYERS_PATH,players,loaded.sha,"Update WORLD Discord language");const cd=await centreData(env,p);return dReply("✅ "+DTXT[l].saved+"\n\n"+cd.text,personalCentreComponents(cd.requests,l,canCreateDefence(i),id));}return dReply("🛡 **WORLD Defence**\n\n"+DTXT[l].wait,regButton(l));}
+  if(i.type===3&&/^def_lang_(en|ja)$/.test(i.data?.custom_id||"")){const l=i.data.custom_id.endsWith("_ja")?"ja":"en";if(p?.travian_uid){p.language=l;players[id]=p;await ghSave(env,DISCORD_PLAYERS_PATH,players,loaded.sha,"Update WORLD Discord language");const cd=await centreData(env,p);return dReply("✅ "+DTXT[l].saved+"\n\n"+cd.text,personalCentreComponents(cd.requests,l,canCreateDefence(i),id));}return dReply("🛡 **Alliance Defence**\n\n"+DTXT[l].wait,regButton(l));}
   if(i.type===3&&/^def_register_(en|ja)$/.test(i.data?.custom_id||"")){
    const l=i.data.custom_id.endsWith("_ja")?"ja":"en",t=DTXT[l];
    return Response.json({type:9,data:{custom_id:"def_coords_"+l,title:t.title,components:[{type:1,components:[{type:4,custom_id:"coords",style:1,label:t.coord,placeholder:t.hint,required:true,min_length:3,max_length:9}]}]}});
@@ -651,7 +652,7 @@ export async function handleDiscordInteraction(i, env, ctx) {
   if(i.type===5&&/^def_coords_(en|ja)$/.test(i.data?.custom_id||"")){
    const l=i.data.custom_id.endsWith("_ja")?"ja":"en",t=DTXT[l],rawc=i.data.components?.[0]?.components?.[0]?.value||"",m=String(rawc).trim().match(/^(-?\d{1,3})\s+(-?\d{1,3})$/);
    if(!m)return dReply(t.bad);const x=+m[1],y=+m[2];if(x< -200||x>200||y< -200||y>200)return dReply(t.bad);
-   const map=await getMap(),v=mapVillage(map,x,y);if(!v)return dReply(t.miss);if(v.aid!==WORLD_ALLIANCE_ID)return dReply(t.world);if(await uidUsed(env,v.uid,players,id,map))return dReply(t.dup);
+   const map=await getMap(),v=mapVillage(map,x,y);if(!v)return dReply(t.miss);if(!isDefenceAlliance(v))return dReply(t.world);if(await uidUsed(env,v.uid,players,id,map))return dReply(t.dup);
    players[id]={discord_id:id,discord_username:i.member?.user?.username||"",discord_global_name:i.member?.user?.global_name||"",language:l,travian_uid:v.uid,player_name:v.player,race:({1:"roman",2:"teuton",3:"gaul",6:"egyptian",7:"hun",8:"spartan"})[v.tribe]||null,tribe:v.tribe,villages:[{coordinates:x+" "+y,name:v.name,arena:0,troops:{},hero:{present:false}}],hero_inventory:{standards:[],boots:[],maps:[]},state:null};
    await ghSave(env,DISCORD_PLAYERS_PATH,players,loaded.sha,"Register WORLD Discord player "+v.player);
    return dReply(t.done+"\n\n👤 **"+t.account+":** "+v.player+"\n🏘 **"+t.village+":** "+v.name+" ("+x+"|"+y+")\n⚔️ **"+t.tribe+":** "+tribeName(v.tribe,l));
