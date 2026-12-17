@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-17T22:29:35.143894+00:00",
+  "created_at": "2026-12-17T23:29:40.321058+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -10877,6 +10877,160 @@
         "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
         "arena_base_speed": 3
+      },
+      "offer_15": {
+        "offer_id": "offer_15",
+        "x": -55,
+        "y": -127,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_16": {
+        "offer_id": "offer_16",
+        "x": -74,
+        "y": -68,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_17": {
+        "offer_id": "offer_17",
+        "x": -137,
+        "y": -94,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_18": {
+        "offer_id": "offer_18",
+        "x": -96,
+        "y": -48,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_19": {
+        "offer_id": "offer_19",
+        "x": -28,
+        "y": -16,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_20": {
+        "offer_id": "offer_20",
+        "x": -18,
+        "y": -53,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_21": {
+        "offer_id": "offer_21",
+        "x": -97,
+        "y": -58,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_22": {
+        "offer_id": "offer_22",
+        "x": -130,
+        "y": -44,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_23": {
+        "offer_id": "offer_23",
+        "x": -81,
+        "y": -197,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_24": {
+        "offer_id": "offer_24",
+        "x": -85,
+        "y": -31,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_25": {
+        "offer_id": "offer_25",
+        "x": -38,
+        "y": -6,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_26": {
+        "offer_id": "offer_26",
+        "x": -47,
+        "y": -99,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_27": {
+        "offer_id": "offer_27",
+        "x": -1,
+        "y": -91,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
+      },
+      "offer_28": {
+        "offer_id": "offer_28",
+        "x": -27,
+        "y": -20,
+        "arena": 0,
+        "arena_source": null,
+        "arena_updated_at": null,
+        "arena_status": "unknown",
+        "arena_reason": null,
+        "manually_added": true
       }
     },
     "data/attacks/scouts.json": [],
