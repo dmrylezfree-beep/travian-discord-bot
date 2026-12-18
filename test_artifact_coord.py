@@ -932,22 +932,21 @@ class CoordinatorAvailabilityTests(unittest.TestCase):
 class OffenceTreasuryCaptureTests(unittest.TestCase):
     setUp = BotTests.setUp
 
-    def test_external_catapults_can_make_capture_faster_than_solo(self):
+    def test_offence_treasury_only_captures_when_the_offence_clears(self):
         t = target(x=1, y=1, size='unique')
-        capturer = point(1, x=90, y=20, tribe_id=1, treasury=20, player_id=101)
+        offence = point(1, x=90, y=20, tribe_id=1, treasury=20, player_id=101)
         cleaner = point(2, x=4, y=1, siege='none', cats=0, speed=7, player_id=202)
         catapults = point(3, x=3, y=1, kind='cata', cats=60, player_id=303)
-        solo = solve([capturer], [t], SETTINGS, NOW)['choices'][0]
-        train = solve([capturer, cleaner, catapults], [t], SETTINGS, NOW)['choices'][0]
-        self.assertEqual([wave['role'] for wave in train['waves']], ['clean', 'cata', 'off_capture'])
+        solo = solve([offence], [t], SETTINGS, NOW)['choices'][0]
+        self.assertEqual([wave['role'] for wave in solo['waves']], ['all'])
+        self.assertEqual(solo['waves'][0]['point'], offence['id'])
+        without_hero = solve([offence, cleaner, catapults], [t], SETTINGS, NOW)['choices'][0]
+        self.assertEqual(without_hero['waves'][-1]['role'], 'all')
+        hero = point(4, x=5, y=1, kind='treasury', treasury=20, player_id=404)
+        train = solve([offence, cleaner, catapults, hero], [t], SETTINGS, NOW)['choices'][0]
+        self.assertEqual([wave['role'] for wave in train['waves']], ['clean', 'cata', 'capture'])
+        self.assertEqual(train['waves'][-1]['point'], hero['id'])
         self.assertLess(train['arrival'], solo['arrival'])
-        self.assertEqual(train['waves'][-1]['point'], capturer['id'])
-        self.assertEqual(train['waves'][-1]['cats'], 0)
-        self.assertTrue(train['waves'][-1]['hero'])
-        self.assertEqual(len({wave['arrive'] for wave in train['waves']}), 3)
-        cleaner['player_id'] = capturer['player_id']
-        result = solve([capturer, cleaner, catapults], [t], SETTINGS, NOW)
-        self.assertEqual([wave['role'] for wave in result['choices'][0]['waves']], ['all'])
 
     def test_edit_offence_treasury_from_point_card(self):
         self.bot.quick_register(1, 'оффка с катапультами 74 17')

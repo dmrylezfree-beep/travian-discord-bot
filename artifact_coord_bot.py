@@ -49,7 +49,6 @@ TRANSLATIONS.update({'Введите размер оффа по кропу це�
 TRANSLATIONS.update({'⏸ Доступность деревень': {'en': '⏸ Village availability', 'ja': '⏸ 村の利用可否'}, 'Выключение действует на все роли координат до ручного включения.': {'en': 'Pausing excludes all roles at these coordinates until manually enabled.', 'ja': '手動で再開するまで、この座標のすべての役割を除外します。'}, '▶️ Включить ': {'en': '▶️ Enable ', 'ja': '▶️ 有効化 '}, '⏸ Выключить ': {'en': '⏸ Pause ', 'ja': '⏸ 停止 '}, '⏸ По координатам': {'en': '⏸ Pause coordinates', 'ja': '⏸ 座標を停止'}, '▶️ По координатам': {'en': '▶️ Enable coordinates', 'ja': '▶️ 座標を再開'}, 'Введите координаты через пробел: 74 17. Несколько деревень — с новой строки. Выключаются или включаются все роли этих координат.': {'en': 'Enter coordinates separated by a space: 74 17. One village per line. All roles at those coordinates are paused or enabled.', 'ja': '座標をスペース区切りで入力：74 17。複数は1行1村。この座標の全役割を停止・再開します。'}, 'Указаны незарегистрированные координаты. Ничего не изменено.': {'en': 'Unregistered coordinates entered. Nothing changed.', 'ja': '未登録の座標です。変更されていません。'}, 'выключена координатором': {'en': 'paused by coordinator', 'ja': '担当者が停止'}, 'Выберите действие кнопкой.': {'en': 'Select an action using a button.', 'ja': 'ボタンで操作を選択してください。'}})
 TRANSLATIONS.update({
     ' 🏺 Сокровищница': {'en': ' 🏺 Treasury', 'ja': ' 🏺 宝物庫'},
-    '🏺 Захват оффом без осадных + герой': {'en': '🏺 Capture with army and hero, without siege', 'ja': '🏺 攻城兵器なしの攻撃軍と英雄で占領'},
 })
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
@@ -774,8 +773,7 @@ class Bot:
         roles={'clean':'⚔️ Пробой без осадных + герой',
                'combined':'⚔️ Пробой и снос + герой',
                'all':'⚔️ Пробой, снос и захват + герой',
-               'cata':'💥 Снос сокровищницы', 'capture':'🏺 Захват героем',
-               'off_capture':'🏺 Захват оффом без осадных + герой'}
+               'cata':'💥 Снос сокровищницы', 'capture':'🏺 Захват героем'}
         blocks=[]
         for choice in result['choices']:
             target=result['targets'][str(choice['target'])]
@@ -808,9 +806,12 @@ class Bot:
     def operation(self, uid):
         self.require_admin(uid)
         row=self.db.execute("SELECT id,revision FROM plans WHERE phase='draft' ORDER BY id DESC LIMIT 1").fetchone()
-        if not row or row['revision']!=self.get('revision',0):
-            self.calculate(uid)
-        else:self.preview(uid,row['id'])
+        if row and row['revision'] == self.get('revision', 0):
+            choices = self.plan(row['id'])['data']['choices']
+            if not any(wave['role'] == 'off_capture' for choice in choices for wave in choice['waves']):
+                self.preview(uid, row['id'])
+                return
+        self.calculate(uid)
 
     def booking_send(self, topic, text, rows=None, force=False):
         if topic != TOPIC:return
