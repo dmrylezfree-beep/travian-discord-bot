@@ -12,6 +12,10 @@ KINDS = {'cata': 'Катоточка', 'off': 'Оффка с катапульт�
          'horse': 'Конка', 'treasury': 'Сокровищница'}
 UNIQUE_SINGLE_CROP = 60_000
 UNIQUE_PAIR_CROP = 90_000
+UNIQUE_CAVALRY_CROP = 40_000
+UNIQUE_CROP_HINT = (
+    "Для уникального нужен офф от 60000 кропа, конка от 40000 или два пробоя суммарно от 90000."
+)
 
 SIZES = {'small': 'малый', 'large': 'большой', 'unique': 'уникальный'}
 
@@ -68,6 +72,11 @@ def target_priority(target):
 
 
 def candidates(points, target, settings, start, cap=160):
+    point_kinds = {point['id']: point['kind'] for point in points}
+
+    def single_crop_minimum(kind):
+        return UNIQUE_CAVALRY_CROP if kind == 'horse' else UNIQUE_SINGLE_CROP
+
     gap = settings['gap']
     cats_needed = 60
     level = 10 if target['size'] == 'small' else 20
@@ -116,7 +125,7 @@ def candidates(points, target, settings, start, cap=160):
         if target['size']=='unique':
             clears=[w for w in waves if w['role'] in ('clean','combined','all')]
             if len(clears)==1:
-                if clears[0]['crop'] < UNIQUE_SINGLE_CROP:return
+                if clears[0]['crop'] < single_crop_minimum(point_kinds[clears[0]['point']]):return
             elif len(clears)==2:
                 if len({w['point'] for w in clears})!=2 or sum(w['crop'] for w in clears) < UNIQUE_PAIR_CROP:return
             else:return
@@ -189,8 +198,8 @@ def candidates(points, target, settings, start, cap=160):
                 if cat['kind']!='cata':continue
                 for holder in holders:
                     if holder['kind']=='treasury':schedule([(ordered[0],'clean'),(ordered[1],'clean'),(cat,'cata'),(holder,'capture')])
-    if not result and target['size']=='unique' and not any(int(p.get('crop',0) or 0) >= UNIQUE_SINGLE_CROP for p in cleaners) and not pairs:
-        return [], 'Для уникального нужен офф от 60000 кропа или два оффа суммарно от 90000.', trimmed
+    if not result and target['size']=='unique' and not any(int(p.get('crop',0) or 0) >= single_crop_minimum(p['kind']) for p in cleaners) and not pairs:
+        return [], UNIQUE_CROP_HINT, trimmed
     if not result:
         return [], 'Конфликт героя/деревни либо невозможно уложиться в срок.', trimmed
     # One best route per exact resource set; a slower route has no benefit here.

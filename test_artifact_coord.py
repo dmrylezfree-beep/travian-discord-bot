@@ -833,6 +833,22 @@ class CatapultQuantityInputTests(unittest.TestCase):
         self.bot.sync_points();self.assertEqual(self.bot.points()[0]['cats'],59)
 
 class UniqueCropThresholdTests(unittest.TestCase):
+    def test_cavalry_can_clear_alone_at_40000_or_with_a_second_army(self):
+        t = target(size='unique')
+        catapults = point(3, kind='cata', cats=60)
+        hero = point(4, kind='treasury')
+        cavalry = point(1, kind='horse', speed=9, crop=39999)
+        other_offence = point(2, speed=7, siege='none', cats=0, crop=51000)
+        self.assertFalse(solve([cavalry, catapults, hero], [t], SETTINGS, NOW)['choices'])
+        pair = solve([cavalry, other_offence, catapults, hero], [t], SETTINGS, NOW)
+        self.assertEqual([w['role'] for w in pair['choices'][0]['waves']], ['clean', 'clean', 'cata', 'capture'])
+        other_offence['crop'] = 50000
+        self.assertFalse(solve([cavalry, other_offence, catapults, hero], [t], SETTINGS, NOW)['choices'])
+        cavalry['crop'] = 40000
+        result = solve([cavalry, catapults, hero], [t], SETTINGS, NOW)
+        self.assertEqual([w['role'] for w in result['choices'][0]['waves']], ['clean', 'cata', 'capture'])
+        self.assertFalse(solve([cavalry, catapults], [t], SETTINGS, NOW)['choices'])
+
     def test_single_crop_boundary_and_missing_crop(self):
         for crop,expected in ((0,False),(59999,False),(60000,True),(80000,True)):
             with self.subTest(crop=crop):
