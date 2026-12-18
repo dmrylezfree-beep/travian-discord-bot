@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-18T01:30:00.299173+00:00",
+  "created_at": "2026-12-18T02:30:06.489396+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -999,7 +999,7 @@
             "coordinates": "31 26",
             "arena": 11,
             "troops": {
-              "phalanx": 2200
+              "phalanx": 5700
             },
             "hero": {
               "present": false
@@ -1009,9 +1009,9 @@
             "coordinates": "183 138",
             "arena": 0,
             "troops": {
-              "phalanx": 15100,
+              "phalanx": 2400,
               "druidrider": 56,
-              "haeduan": 888
+              "haeduan": 1100
             },
             "hero": {
               "present": false
@@ -1021,8 +1021,8 @@
             "coordinates": "180 137",
             "arena": 15,
             "troops": {
-              "phalanx": 21000,
-              "druidrider": 7700
+              "phalanx": 23300,
+              "druidrider": 8600
             },
             "hero": {
               "present": true
@@ -1030,10 +1030,10 @@
           },
           {
             "coordinates": "181 134",
-            "arena": 7,
+            "arena": 10,
             "troops": {
-              "phalanx": 3500,
-              "druidrider": 600
+              "phalanx": 5800,
+              "druidrider": 1800
             },
             "hero": {
               "present": false
