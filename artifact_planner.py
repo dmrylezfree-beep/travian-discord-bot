@@ -10,6 +10,9 @@ import time
 
 KINDS = {'cata': 'Катоточка', 'off': 'Оффка с катапультами',
          'horse': 'Конка', 'treasury': 'Сокровищница'}
+UNIQUE_SINGLE_CROP = 60_000
+UNIQUE_PAIR_CROP = 90_000
+
 SIZES = {'small': 'малый', 'large': 'большой', 'unique': 'уникальный'}
 
 
@@ -113,9 +116,9 @@ def candidates(points, target, settings, start, cap=160):
         if target['size']=='unique':
             clears=[w for w in waves if w['role'] in ('clean','combined','all')]
             if len(clears)==1:
-                if clears[0]['crop']<70000:return
+                if clears[0]['crop'] < UNIQUE_SINGLE_CROP:return
             elif len(clears)==2:
-                if len({w['point'] for w in clears})!=2 or sum(w['crop'] for w in clears)<100000:return
+                if len({w['point'] for w in clears})!=2 or sum(w['crop'] for w in clears) < UNIQUE_PAIR_CROP:return
             else:return
         if target.get('deadline') and arrival > target['deadline']:
             return
@@ -154,7 +157,7 @@ def candidates(points, target, settings, start, cap=160):
         for first,second in combinations(cleaners,2):
             if resources(first)&resources(second):continue
             if min(int(first.get('crop',0) or 0),int(second.get('crop',0) or 0))<=0:continue
-            if int(first.get('crop',0) or 0)+int(second.get('crop',0) or 0)<100000:continue
+            if int(first.get('crop',0) or 0)+int(second.get('crop',0) or 0) < UNIQUE_PAIR_CROP:continue
             pairs.append((first,second))
         pairs.sort(key=lambda group:max(earliest(p) for p in group))
         if len(pairs)>48:trimmed=True
@@ -186,8 +189,8 @@ def candidates(points, target, settings, start, cap=160):
                 if cat['kind']!='cata':continue
                 for holder in holders:
                     if holder['kind']=='treasury':schedule([(ordered[0],'clean'),(ordered[1],'clean'),(cat,'cata'),(holder,'capture')])
-    if not result and target['size']=='unique' and not any(int(p.get('crop',0) or 0)>=70000 for p in cleaners) and not pairs:
-        return [], 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.', trimmed
+    if not result and target['size']=='unique' and not any(int(p.get('crop',0) or 0) >= UNIQUE_SINGLE_CROP for p in cleaners) and not pairs:
+        return [], 'Для уникального нужен офф от 60000 кропа или два оффа суммарно от 90000.', trimmed
     if not result:
         return [], 'Конфликт героя/деревни либо невозможно уложиться в срок.', trimmed
     # One best route per exact resource set; a slower route has no benefit here.

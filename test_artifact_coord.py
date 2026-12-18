@@ -834,7 +834,7 @@ class CatapultQuantityInputTests(unittest.TestCase):
 
 class UniqueCropThresholdTests(unittest.TestCase):
     def test_single_crop_boundary_and_missing_crop(self):
-        for crop,expected in ((0,False),(60000,False),(69999,False),(70000,True),(80000,True)):
+        for crop,expected in ((0,False),(59999,False),(60000,True),(80000,True)):
             with self.subTest(crop=crop):
                 r=solve([point(1,treasury=20,crop=crop)],[target(size='unique')],SETTINGS,NOW,seconds=.1)
                 self.assertEqual(bool(r['choices']),expected)
@@ -842,23 +842,23 @@ class UniqueCropThresholdTests(unittest.TestCase):
         self.assertFalse(solve([p],[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
     def test_two_fast_armies_crop_boundary_and_four_wave_train(self):
         for crop2,expected in ((39999,False),(40000,True),(50000,True)):
-            ps=[point(1,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=crop2,siege='none',cats=0,speed=6,player_id=202),point(3,kind='cata'),point(4,kind='treasury')]
+            ps=[point(1,crop=50000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=crop2,siege='none',cats=0,speed=6,player_id=202),point(3,kind='cata'),point(4,kind='treasury')]
             r=solve(ps,[target(size='unique')],dict(SETTINGS,gap=1),NOW,seconds=.1)
             self.assertEqual(bool(r['choices']),expected)
             if expected:
                 waves=r['choices'][0]['waves']
                 self.assertEqual([w['role'] for w in waves],['clean','clean','cata','capture'])
-                self.assertGreaterEqual(sum(w['crop'] for w in waves if w['role']=='clean'),100000)
+                self.assertGreaterEqual(sum(w['crop'] for w in waves if w['role']=='clean'),90000)
                 self.assertEqual([waves[i+1]['arrive']-waves[i]['arrive'] for i in range(3)],[1,1,1])
     def test_second_army_can_demolish_and_capture_or_use_separate_hero(self):
         for treasury,roles in ((20,['clean','all']),(0,['clean','combined','capture'])):
-            ps=[point(1,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=40000,treasury=treasury,player_id=202),point(3,kind='treasury',player_id=303)]
+            ps=[point(1,crop=50000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=40000,treasury=treasury,player_id=202),point(3,kind='treasury',player_id=303)]
             r=solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)
             self.assertEqual([w['role'] for w in r['choices'][0]['waves']],roles)
     def test_same_hero_or_two_variants_cannot_make_a_pair(self):
-        ps=[point(1,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=60000,siege='none',cats=0,speed=7,player_id=101),point(3,kind='cata'),point(4,kind='treasury')]
+        ps=[point(1,crop=50000,siege='none',cats=0,speed=7,player_id=101),point(2,crop=50000,siege='none',cats=0,speed=7,player_id=101),point(3,kind='cata'),point(4,kind='treasury')]
         self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
-        ps=[point(1,crop=60000,tribe_id=1,player_id=101),point(3,kind='cata'),point(4,kind='treasury')]
+        ps=[point(1,crop=50000,tribe_id=1,player_id=101),point(3,kind='cata'),point(4,kind='treasury')]
         self.assertFalse(solve(ps,[target(size='unique')],SETTINGS,NOW,seconds=.1)['choices'])
     def test_non_unique_does_not_require_unique_crop_threshold(self):
         for size in ('small','large'):

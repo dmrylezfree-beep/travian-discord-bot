@@ -45,7 +45,7 @@ TRANSLATIONS.update({' без катапульт и таранов': {'en': ' wi
 TRANSLATIONS.update({'Введите базовую скорость в клетках/час, без бонуса арены и сапог. Допустимо число от 1 до 100, например 14 или 7.5.': {'en': 'Enter base speed in fields/hour, excluding Tournament Square and boots bonuses. Enter 1–100, e.g. 14 or 7.5.', 'ja': '競技場と靴のボーナスを除く基本速度（マス/時）を1〜100で入力してください。例：14、7.5。'}, 'Скорость: число от 1 до 100.': {'en': 'Speed: a number from 1 to 100.', 'ja': '速度：1〜100の数値。'}, ' ⚡ Скорость': {'en': ' ⚡ Speed', 'ja': ' ⚡ 速度'}, '⚡ Скорость: ': {'en': '⚡ Speed: ', 'ja': '⚡ 速度：'}, ' кл/ч': {'en': ' fields/h', 'ja': ' マス/時'}})
 TRANSLATIONS.update({'🏺 План отправок #': {'en': '🏺 Departure plan #', 'ja': '🏺 出発計画 #'}, 'Рекомендация · время сервера': {'en': 'Recommendation · server time', 'ja': '提案・サーバー時間'}, 'Целей: ': {'en': 'Targets: ', 'ja': '目標：'}, '🚀 Отправка → 🏁 Приход': {'en': '🚀 Departure → 🏁 Arrival', 'ja': '🚀 出発 → 🏁 到着'}, '⚔️ Пробой без осадных + герой': {'en': '⚔️ Clear without siege + hero', 'ja': '⚔️ 掃討（攻城兵器なし）＋英雄'}, '⚔️ Пробой и снос + герой': {'en': '⚔️ Clear and demolish + hero', 'ja': '⚔️ 掃討・破壊＋英雄'}, '⚔️ Пробой, снос и захват + герой': {'en': '⚔️ Clear, demolish and capture + hero', 'ja': '⚔️ 掃討・破壊・占領＋英雄'}, '💥 Снос сокровищницы': {'en': '💥 Demolish Treasury', 'ja': '💥 宝物庫を破壊'}, '🏺 Захват героем': {'en': '🏺 Capture with hero', 'ja': '🏺 英雄で占領'}})
 TRANSLATIONS.update({'Введите количество доступных катапульт. Каждые 60 — одна цель: 59 → 0, 60–119 → 1, 120–179 → 2.': {'en': 'Enter available catapults. Every 60 covers one target: 59 → 0, 60–119 → 1, 120–179 → 2.', 'ja': '利用可能な投石機数を入力。60台ごとに目標1件：59→0、60〜119→1、120〜179→2。'}, 'Количество катапульт: целое число от 0 до 1000000.': {'en': 'Catapults: an integer from 0 to 1000000.', 'ja': '投石機数：0〜1000000の整数。'}, '💥 Катапульт: ': {'en': '💥 Catapults: ', 'ja': '💥 投石機：'}, ' · целей: ': {'en': ' · targets: ', 'ja': ' ・目標数：'}, ' 💥 Катапульты': {'en': ' 💥 Catapults', 'ja': ' 💥 投石機'}, ' катапульт': {'en': ' catapults', 'ja': ' 台の投石機'}, '✏️ Интервал приходов': {'en': '✏️ Arrival interval', 'ja': '✏️ 到着間隔'}, 'Введите интервал между приходами: целое число от 1 до 60 секунд.': {'en': 'Enter arrival interval: an integer from 1 to 60 seconds.', 'ja': '到着間隔を1〜60秒の整数で入力してください。'}, 'Введите одно целое число.': {'en': 'Enter one integer.', 'ja': '整数を一つ入力してください。'}, 'Интервал приходов: 1–60 секунд.': {'en': 'Arrival interval: 1–60 seconds.', 'ja': '到着間隔：1〜60秒。'}})
-TRANSLATIONS.update({'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.': {'en': 'Enter offence crop upkeep as an integer, e.g. 60000. For a unique: one army of at least 70000 or two totalling at least 100000.', 'ja': '攻撃軍の穀物消費量を整数で入力（例：60000）。ユニークは1軍70000以上、または2軍合計100000以上。'}, 'Кроп оффа: целое число от 0 до 1000000000.': {'en': 'Army crop upkeep: an integer from 0 to 1000000000.', 'ja': '攻撃軍の穀物消費量：0〜1000000000の整数。'}, '🌾 Офф по кропу: ': {'en': '🌾 Army crop upkeep: ', 'ja': '🌾 攻撃軍の穀物消費量：'}, 'не указан': {'en': 'not specified', 'ja': '未設定'}, ' 🌾 Кроп оффа': {'en': ' 🌾 Army crop upkeep', 'ja': ' 🌾 攻撃軍の穀物消費量'}, ' кропа': {'en': ' crop upkeep', 'ja': ' 穀物消費量'}, 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.': {'en': 'A unique requires one army of at least 70000 crop upkeep or two totalling at least 100000.', 'ja': 'ユニークは1軍70000以上、または2軍合計100000以上が必要です。'}})
+TRANSLATIONS.update({'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 60000 или два суммарно от 90000.': {'en': 'Enter offence crop upkeep as an integer, e.g. 60000. For a unique: one army of at least 60000 or two totalling at least 90000.', 'ja': '攻撃軍の穀物消費量を整数で入力（例：60000）。ユニークは1軍70000以上、または2軍合計100000以上。'}, 'Кроп оффа: целое число от 0 до 1000000000.': {'en': 'Army crop upkeep: an integer from 0 to 1000000000.', 'ja': '攻撃軍の穀物消費量：0〜1000000000の整数。'}, '🌾 Офф по кропу: ': {'en': '🌾 Army crop upkeep: ', 'ja': '🌾 攻撃軍の穀物消費量：'}, 'не указан': {'en': 'not specified', 'ja': '未設定'}, ' 🌾 Кроп оффа': {'en': ' 🌾 Army crop upkeep', 'ja': ' 🌾 攻撃軍の穀物消費量'}, ' кропа': {'en': ' crop upkeep', 'ja': ' 穀物消費量'}, 'Для уникального нужен офф от 60000 кропа или два оффа суммарно от 90000.': {'en': 'A unique requires one army of at least 60000 crop upkeep or two totalling at least 90000.', 'ja': 'ユニークは1軍70000以上、または2軍合計100000以上が必要です。'}})
 TRANSLATIONS.update({'⏸ Доступность деревень': {'en': '⏸ Village availability', 'ja': '⏸ 村の利用可否'}, 'Выключение действует на все роли координат до ручного включения.': {'en': 'Pausing excludes all roles at these coordinates until manually enabled.', 'ja': '手動で再開するまで、この座標のすべての役割を除外します。'}, '▶️ Включить ': {'en': '▶️ Enable ', 'ja': '▶️ 有効化 '}, '⏸ Выключить ': {'en': '⏸ Pause ', 'ja': '⏸ 停止 '}, '⏸ По координатам': {'en': '⏸ Pause coordinates', 'ja': '⏸ 座標を停止'}, '▶️ По координатам': {'en': '▶️ Enable coordinates', 'ja': '▶️ 座標を再開'}, 'Введите координаты через пробел: 74 17. Несколько деревень — с новой строки. Выключаются или включаются все роли этих координат.': {'en': 'Enter coordinates separated by a space: 74 17. One village per line. All roles at those coordinates are paused or enabled.', 'ja': '座標をスペース区切りで入力：74 17。複数は1行1村。この座標の全役割を停止・再開します。'}, 'Указаны незарегистрированные координаты. Ничего не изменено.': {'en': 'Unregistered coordinates entered. Nothing changed.', 'ja': '未登録の座標です。変更されていません。'}, 'выключена координатором': {'en': 'paused by coordinator', 'ja': '担当者が停止'}, 'Выберите действие кнопкой.': {'en': 'Select an action using a button.', 'ja': 'ボタンで操作を選択してください。'}})
 TRANSLATIONS.update({
     ' 🏺 Сокровищница': {'en': ' 🏺 Treasury', 'ja': ' 🏺 宝物庫'},
@@ -388,10 +388,10 @@ class Bot:
         self.members = {}
         self.ui_language = "ru"
         self.migrate_ui()
-        if not self.get('crop_rules_version',0):
+        if self.get('crop_rules_version', 0) < 2:
             with self.db:
                 self.db.execute("UPDATE plans SET phase='superseded' WHERE phase='draft'")
-                self.put('crop_rules_version',1)
+                self.put('crop_rules_version', 2)
 
     def migrate_ui(self):
         if self.get('ui_version', 1) >= 4:return
@@ -715,7 +715,7 @@ class Bot:
 
     def request_crop(self, uid, entry, edit=None):
         self.session(uid,dict(mode='crop_new',entry=entry,edit=edit))
-        self.send(uid,'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.')
+        self.send(uid,'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 60000 или два суммарно от 90000.')
 
     def can_edit(self, uid, point):
         return self.admin(uid) or uid in (point['owner'], point.get('registered_by'))
@@ -1084,7 +1084,7 @@ class Bot:
             point=next((p for p in self.points() if p['id']==int(parts[1])),None)
             if not point or point['kind'] not in ('off','horse') or not self.can_edit(uid,point):raise ValueError('Точка недоступна.')
             self.session(uid,dict(mode='crop_edit',point=point['id']))
-            self.send(uid,'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.')
+            self.send(uid,'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 60000 или два суммарно от 90000.')
         elif action=='cat_count':
             self.mutable()
             point=next((p for p in self.points() if p['id']==int(parts[1])),None)
