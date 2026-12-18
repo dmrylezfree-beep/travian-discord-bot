@@ -392,10 +392,10 @@ class Bot:
         self.members = {}
         self.ui_language = "ru"
         self.migrate_ui()
-        if self.get('crop_rules_version', 0) < 4:
+        if self.get('crop_rules_version', 0) < 5:
             with self.db:
                 self.db.execute("UPDATE plans SET phase='superseded' WHERE phase='draft'")
-                self.put('crop_rules_version', 4)
+                self.put('crop_rules_version', 5)
 
     def migrate_ui(self):
         if self.get('ui_version', 1) >= 4:return

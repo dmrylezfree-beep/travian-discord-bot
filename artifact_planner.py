@@ -163,9 +163,12 @@ def candidates(points, target, settings, start, cap=160):
                 add(used|rh,waves,a,0)
     if target['size']=='unique':
         pairs=[]
-        for first,second in combinations(cleaners,2):
+        needs_partner = [
+            point for point in cleaners
+            if 0 < int(point.get('crop', 0) or 0) < single_crop_minimum(point['kind'])
+        ]
+        for first,second in combinations(needs_partner,2):
             if resources(first)&resources(second):continue
-            if min(int(first.get('crop',0) or 0),int(second.get('crop',0) or 0))<=0:continue
             if int(first.get('crop',0) or 0)+int(second.get('crop',0) or 0) < UNIQUE_PAIR_CROP:continue
             pairs.append((first,second))
         pairs.sort(key=lambda group:max(earliest(p) for p in group))
