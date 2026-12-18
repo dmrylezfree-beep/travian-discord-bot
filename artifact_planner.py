@@ -233,7 +233,9 @@ def score(choices, start):
         i = c['priority']
         counts[i] += 1
         durations[i] += c['arrival'] - start
-    return tuple(value for n,duration in zip(counts,durations) for value in (-n,duration))
+    return tuple(value for n,duration in zip(counts,durations) for value in (-n,duration)) + (
+        sum(len(c.get('waves', ())) for c in choices if c['priority'] == 0),
+    )
 
 
 def solve(points, targets, settings, start, seconds=4, width=64):

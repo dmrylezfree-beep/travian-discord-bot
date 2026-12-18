@@ -848,6 +848,11 @@ class UniqueCropThresholdTests(unittest.TestCase):
         result = solve([cavalry, catapults, hero], [t], SETTINGS, NOW)
         self.assertEqual([w['role'] for w in result['choices'][0]['waves']], ['clean', 'cata', 'capture'])
         self.assertFalse(solve([cavalry, catapults], [t], SETTINGS, NOW)['choices'])
+        catapults.update(x=-60, arena=0)
+        cavalry['id'], other_offence['id'] = 2, 1
+        result = solve([cavalry, other_offence, catapults, hero], [t], SETTINGS, NOW)
+        self.assertEqual([w['role'] for w in result['choices'][0]['waves']], ['clean', 'cata', 'capture'])
+
 
     def test_single_crop_boundary_and_missing_crop(self):
         for crop,expected in ((0,False),(59999,False),(60000,True),(80000,True)):
