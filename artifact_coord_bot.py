@@ -47,6 +47,10 @@ TRANSLATIONS.update({'🏺 План отправок #': {'en': '🏺 Departure 
 TRANSLATIONS.update({'Введите количество доступных катапульт. Каждые 60 — одна цель: 59 → 0, 60–119 → 1, 120–179 → 2.': {'en': 'Enter available catapults. Every 60 covers one target: 59 → 0, 60–119 → 1, 120–179 → 2.', 'ja': '利用可能な投石機数を入力。60台ごとに目標1件：59→0、60〜119→1、120〜179→2。'}, 'Количество катапульт: целое число от 0 до 1000000.': {'en': 'Catapults: an integer from 0 to 1000000.', 'ja': '投石機数：0〜1000000の整数。'}, '💥 Катапульт: ': {'en': '💥 Catapults: ', 'ja': '💥 投石機：'}, ' · целей: ': {'en': ' · targets: ', 'ja': ' ・目標数：'}, ' 💥 Катапульты': {'en': ' 💥 Catapults', 'ja': ' 💥 投石機'}, ' катапульт': {'en': ' catapults', 'ja': ' 台の投石機'}, '✏️ Интервал приходов': {'en': '✏️ Arrival interval', 'ja': '✏️ 到着間隔'}, 'Введите интервал между приходами: целое число от 1 до 60 секунд.': {'en': 'Enter arrival interval: an integer from 1 to 60 seconds.', 'ja': '到着間隔を1〜60秒の整数で入力してください。'}, 'Введите одно целое число.': {'en': 'Enter one integer.', 'ja': '整数を一つ入力してください。'}, 'Интервал приходов: 1–60 секунд.': {'en': 'Arrival interval: 1–60 seconds.', 'ja': '到着間隔：1〜60秒。'}})
 TRANSLATIONS.update({'Введите размер оффа по кропу целым числом, например 60000. Для уника: один офф от 70000 или два суммарно от 100000.': {'en': 'Enter offence crop upkeep as an integer, e.g. 60000. For a unique: one army of at least 70000 or two totalling at least 100000.', 'ja': '攻撃軍の穀物消費量を整数で入力（例：60000）。ユニークは1軍70000以上、または2軍合計100000以上。'}, 'Кроп оффа: целое число от 0 до 1000000000.': {'en': 'Army crop upkeep: an integer from 0 to 1000000000.', 'ja': '攻撃軍の穀物消費量：0〜1000000000の整数。'}, '🌾 Офф по кропу: ': {'en': '🌾 Army crop upkeep: ', 'ja': '🌾 攻撃軍の穀物消費量：'}, 'не указан': {'en': 'not specified', 'ja': '未設定'}, ' 🌾 Кроп оффа': {'en': ' 🌾 Army crop upkeep', 'ja': ' 🌾 攻撃軍の穀物消費量'}, ' кропа': {'en': ' crop upkeep', 'ja': ' 穀物消費量'}, 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.': {'en': 'A unique requires one army of at least 70000 crop upkeep or two totalling at least 100000.', 'ja': 'ユニークは1軍70000以上、または2軍合計100000以上が必要です。'}})
 TRANSLATIONS.update({'⏸ Доступность деревень': {'en': '⏸ Village availability', 'ja': '⏸ 村の利用可否'}, 'Выключение действует на все роли координат до ручного включения.': {'en': 'Pausing excludes all roles at these coordinates until manually enabled.', 'ja': '手動で再開するまで、この座標のすべての役割を除外します。'}, '▶️ Включить ': {'en': '▶️ Enable ', 'ja': '▶️ 有効化 '}, '⏸ Выключить ': {'en': '⏸ Pause ', 'ja': '⏸ 停止 '}, '⏸ По координатам': {'en': '⏸ Pause coordinates', 'ja': '⏸ 座標を停止'}, '▶️ По координатам': {'en': '▶️ Enable coordinates', 'ja': '▶️ 座標を再開'}, 'Введите координаты через пробел: 74 17. Несколько деревень — с новой строки. Выключаются или включаются все роли этих координат.': {'en': 'Enter coordinates separated by a space: 74 17. One village per line. All roles at those coordinates are paused or enabled.', 'ja': '座標をスペース区切りで入力：74 17。複数は1行1村。この座標の全役割を停止・再開します。'}, 'Указаны незарегистрированные координаты. Ничего не изменено.': {'en': 'Unregistered coordinates entered. Nothing changed.', 'ja': '未登録の座標です。変更されていません。'}, 'выключена координатором': {'en': 'paused by coordinator', 'ja': '担当者が停止'}, 'Выберите действие кнопкой.': {'en': 'Select an action using a button.', 'ja': 'ボタンで操作を選択してください。'}})
+TRANSLATIONS.update({
+    ' 🏺 Сокровищница': {'en': ' 🏺 Treasury', 'ja': ' 🏺 宝物庫'},
+    '🏺 Захват оффом без осадных + герой': {'en': '🏺 Capture with army and hero, without siege', 'ja': '🏺 攻城兵器なしの攻撃軍と英雄で占領'},
+})
 _TRANSLATION_RE = re.compile('|'.join(('(?<![А-Яа-яЁё])' if k[0].isalpha() else '')+re.escape(k)+('(?![А-Яа-яЁё])' if k[-1].isalpha() else '') for k in sorted(TRANSLATIONS,key=len,reverse=True)))
 
 def translate(text, language):
@@ -577,6 +581,8 @@ class Bot:
                          button(f'#{p["id"]} ✏️ Изменить', f'edit:{p["id"]}')])
             if p['kind'] in ('horse','treasury'):
                 rows.append([button(f'#{p["id"]} ⚡ Скорость',f'point_speed:{p["id"]}')])
+            if p['kind'] == 'off':
+                rows.append([button(f'#{p["id"]} 🏺 Сокровищница', f'off_treasury_edit:{p["id"]}')])
             if p['kind']=='cata':rows.append([button(f'#{p["id"]} 💥 Катапульты',f'cat_count:{p["id"]}')])
             if p['kind'] in ('off','horse'):rows.append([button(f'#{p["id"]} 🌾 Кроп оффа',f'crop_edit:{p["id"]}')])
         prefix = 'allpoints' if all_points else 'points'
@@ -768,7 +774,8 @@ class Bot:
         roles={'clean':'⚔️ Пробой без осадных + герой',
                'combined':'⚔️ Пробой и снос + герой',
                'all':'⚔️ Пробой, снос и захват + герой',
-               'cata':'💥 Снос сокровищницы', 'capture':'🏺 Захват героем'}
+               'cata':'💥 Снос сокровищницы', 'capture':'🏺 Захват героем',
+               'off_capture':'🏺 Захват оффом без осадных + герой'}
         blocks=[]
         for choice in result['choices']:
             target=result['targets'][str(choice['target'])]
@@ -1053,6 +1060,24 @@ class Bot:
                     self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(p), p['id']))
                     self.changed()
                 self.send(uid, self.point_text(p))
+        elif action == 'off_treasury_edit':
+            point = next((p for p in self.points() if p['id'] == int(parts[1])), None)
+            if not point or point['kind'] != 'off' or not self.can_edit(uid, point):
+                raise ValueError('Точка недоступна.')
+            if len(parts) == 2:
+                labels = {'0': 'Нет сокровищницы', '10': 'Сокровищница 10', '20': 'Сокровищница 20'}
+                rows = [[button(label, f'off_treasury_edit:{point["id"]}:{level}')]
+                        for level, label in labels.items()]
+                self.send(uid, 'Есть ли в этой оффке пустая сокровищница? Выберите уровень.', rows)
+                return
+            if parts[2] not in ('0', '10', '20'):
+                raise ValueError('Сокровищница: 0, 10 или 20.')
+            self.mutable()
+            point.update(treasury=int(parts[2]), treasury_configured=True)
+            with self.db:
+                self.db.execute('UPDATE points SET data=? WHERE id=?', (json.dumps(point), point['id']))
+                self.changed()
+            self.send(uid, self.point_text(point))
         elif action=='crop_edit':
             self.mutable()
             point=next((p for p in self.points() if p['id']==int(parts[1])),None)

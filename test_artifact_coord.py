@@ -928,3 +928,32 @@ class CoordinatorAvailabilityTests(unittest.TestCase):
         with self.bot.db:self.bot.db.execute('UPDATE points SET data=? WHERE id=1',(json.dumps(p),))
         self.bot.set_availability(OWNER,[(1,0)],True);self.bot.set_availability(OWNER,[(1,0)],False)
         self.assertFalse(next(p for p in self.bot.planning_points() if p['id']==1)['active'])
+
+class OffenceTreasuryCaptureTests(unittest.TestCase):
+    setUp = BotTests.setUp
+
+    def test_external_catapults_can_make_capture_faster_than_solo(self):
+        t = target(x=1, y=1, size='unique')
+        capturer = point(1, x=90, y=20, tribe_id=1, treasury=20, player_id=101)
+        cleaner = point(2, x=4, y=1, siege='none', cats=0, speed=7, player_id=202)
+        catapults = point(3, x=3, y=1, kind='cata', cats=60, player_id=303)
+        solo = solve([capturer], [t], SETTINGS, NOW)['choices'][0]
+        train = solve([capturer, cleaner, catapults], [t], SETTINGS, NOW)['choices'][0]
+        self.assertEqual([wave['role'] for wave in train['waves']], ['clean', 'cata', 'off_capture'])
+        self.assertLess(train['arrival'], solo['arrival'])
+        self.assertEqual(train['waves'][-1]['point'], capturer['id'])
+        self.assertEqual(train['waves'][-1]['cats'], 0)
+        self.assertTrue(train['waves'][-1]['hero'])
+        self.assertEqual(len({wave['arrive'] for wave in train['waves']}), 3)
+        cleaner['player_id'] = capturer['player_id']
+        result = solve([capturer, cleaner, catapults], [t], SETTINGS, NOW)
+        self.assertEqual([wave['role'] for wave in result['choices'][0]['waves']], ['all'])
+
+    def test_edit_offence_treasury_from_point_card(self):
+        self.bot.quick_register(1, 'оффка с катапультами 74 17')
+        with self.assertRaises(ValueError):
+            self.bot.callback(2, 'off_treasury_edit:1:20')
+        self.bot.callback(1, 'off_treasury_edit:1')
+        before = self.bot.points()[0]
+        self.bot.callback(1, 'off_treasury_edit:1:20')
+        self.assertEqual(self.bot.points()[0], dict(before, treasury=20, treasury_configured=True))

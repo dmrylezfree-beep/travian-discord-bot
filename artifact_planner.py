@@ -96,6 +96,18 @@ def candidates(points, target, settings, start, cap=160):
     result = []
     times = {p['id']: travel(p, target) for p in eligible}
 
+    def fast_clear(point):
+        default_siege = 'none' if point['kind'] == 'horse' else 'cata'
+        return (point.get('siege', default_siege) == 'none'
+                and not point.get('cats', 0) and point['speed'] >= 6)
+
+    def capture_role(point):
+        if point['kind'] == 'treasury':
+            return 'capture'
+        if point['kind'] == 'off' and fast_clear(point):
+            return 'off_capture'
+        return None
+
     def earliest(p):
         return max(start, p.get('ready', 0)) + times[p['id']]
 
@@ -129,13 +141,14 @@ def candidates(points, target, settings, start, cap=160):
             add(resources(p), [wave(p, 'all', a)], a, 0)
         if p in siege and p.get('treasury',0) < level:
             for h in holders:
-                if h['kind']!='treasury':continue
+                role = capture_role(h)
+                if role is None:continue
                 rp,rh=resources(p),resources(h)
                 if rp & rh:continue
                 a=max(earliest(p)+gap,earliest(h))
-                add(rp|rh,[wave(p,'combined',a-gap),wave(h,'capture',a)],a,0)
+                add(rp|rh,[wave(p,'combined',a-gap),wave(h,role,a)],a,0)
         # A train starts with a fast clear, without catapults or rams.
-        if p.get('siege', 'none' if p['kind']=='horse' else 'cata') != 'none' or p.get('cats',0) or p['speed'] < 6:
+        if not fast_clear(p):
             continue
         for s in siege:
             if s['kind']!='cata':continue
@@ -143,11 +156,12 @@ def candidates(points, target, settings, start, cap=160):
             if rp & rs:continue
             used=rp|rs
             for h in holders:
-                if h['kind']!='treasury':continue
+                role = capture_role(h)
+                if role is None:continue
                 rh=resources(h)
                 if used & rh:continue
                 a=max(earliest(p)+2*gap,earliest(s)+gap,earliest(h))
-                waves=[wave(p,'clean',a-2*gap),wave(s,'cata',a-gap),wave(h,'capture',a)]
+                waves=[wave(p,'clean',a-2*gap),wave(s,'cata',a-gap),wave(h,role,a)]
                 add(used|rh,waves,a,0)
     if target['size']=='unique':
         pairs=[]
@@ -158,8 +172,6 @@ def candidates(points, target, settings, start, cap=160):
             pairs.append((first,second))
         pairs.sort(key=lambda group:max(earliest(p) for p in group))
         if len(pairs)>48:trimmed=True
-        def fast_clear(p):
-            return p.get('siege','none' if p['kind']=='horse' else 'cata')=='none' and not p.get('cats',0) and p['speed']>=6
         def schedule(sequence):
             arrival=max(earliest(p)+(len(sequence)-1-i)*gap for i,(p,role) in enumerate(sequence))
             waves=[wave(p,role,arrival-(len(sequence)-1-i)*gap) for i,(p,role) in enumerate(sequence)]
@@ -178,14 +190,16 @@ def candidates(points, target, settings, start, cap=160):
                     schedule([(first,'clean'),(last,'all')])
                 elif last.get('treasury',0)<level:
                     for holder in holders:
-                        if holder['kind']=='treasury':schedule([(first,'clean'),(last,'combined'),(holder,'capture')])
+                        role = capture_role(holder)
+                        if role:schedule([(first,'clean'),(last,'combined'),(holder,role)])
             # Two fast clears, followed by a catapult point and capture hero.
             if not all(fast_clear(p) for p in group):continue
             ordered=sorted(group,key=earliest)
             for cat in siege:
                 if cat['kind']!='cata':continue
                 for holder in holders:
-                    if holder['kind']=='treasury':schedule([(ordered[0],'clean'),(ordered[1],'clean'),(cat,'cata'),(holder,'capture')])
+                    role = capture_role(holder)
+                    if role:schedule([(ordered[0],'clean'),(ordered[1],'clean'),(cat,'cata'),(holder,role)])
     if not result and target['size']=='unique' and not any(int(p.get('crop',0) or 0)>=70000 for p in cleaners) and not pairs:
         return [], 'Для уникального нужен офф от 70000 кропа или два оффа суммарно от 100000.', trimmed
     if not result:
