@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-23T16:43:42.274114+00:00",
+  "created_at": "2026-12-23T17:43:49.695135+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -11466,11 +11466,14 @@
         "y": -7,
         "arena": 16,
         "arena_source": "manual",
-        "arena_updated_at": "2026-12-11T17:18:09Z",
+        "arena_updated_at": "2026-12-23T17:33:13Z",
         "arena_status": "confirmed",
         "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
-        "arena_base_speed": 3
+        "arena_base_speed": 3,
+        "arena_candidates": [],
+        "arena_candidate_votes": {},
+        "arena_consensus_operation": "operation_1798047127939384345"
       },
       "offer_15": {
         "offer_id": "offer_15",
@@ -11630,58 +11633,6 @@
     "data/attacks/scouts.json": [],
     "data/attacks/attacks.json": [
       {
-        "id": "attack_1",
-        "created_at": "2026-10-30T13:27:08Z",
-        "report_date": "30.10.2026",
-        "report_message_datetime": "2026-10-30T10:26:00",
-        "server_name": "Азия 8",
-        "server_url": "https://ts8.x1.asia.travian.com",
-        "own_player_uid": 653,
-        "own_player_name": "Ruslan1980",
-        "own_village_id": 29749,
-        "own_village_name": "Минск",
-        "own_coords": {
-          "x": 10,
-          "y": 8
-        },
-        "offer_id": "offer_9",
-        "offer_coords": {
-          "x": -121,
-          "y": 31
-        },
-        "offer_owner": "TERBİYECİ",
-        "waves": 1,
-        "arrival_datetime": "2026-10-30T22:00:00",
-        "arrival_datetime_text": "30.10.2026 22:00:00",
-        "detected_server_datetime": "2026-10-30T10:26:00",
-        "detected_server_datetime_text": "30.10.2026 10:26:00",
-        "offline_seconds": 600,
-        "offline_time_text": "00:10:00",
-        "possible_send_from_datetime": "2026-10-30T10:16:00",
-        "possible_send_from_datetime_text": "30.10.2026 10:16:00",
-        "possible_send_to_datetime": "2026-10-30T10:26:00",
-        "possible_send_to_datetime_text": "30.10.2026 10:26:00",
-        "operation_id": "operation_1",
-        "operation_arrival_datetime": "2026-10-30T22:00:00",
-        "operation_status": "closed",
-        "travel_time": "11:34:00",
-        "travel_seconds": 41640.0,
-        "min_travel_seconds": 41640.0,
-        "max_travel_seconds": 42240.0,
-        "min_travel_time": "11:34:00",
-        "max_travel_time": "11:44:00",
-        "distance": 133.0038,
-        "base_speed": 3.0,
-        "possible_arena_levels": [],
-        "possible_arena_text": "нет допустимых уровней",
-        "estimated_arena_level": 20,
-        "estimated_arena_difference_seconds": 9180.9,
-        "estimated_arena_theoretical_time": "14:12:01",
-        "arena_at_report": 0,
-        "arena_at_report_source": null,
-        "status": "new"
-      },
-      {
         "id": "attack_2",
         "created_at": "2026-12-11T17:20:01Z",
         "report_date": "10.12.2027",
@@ -11791,8 +11742,54 @@
         ]
       },
       "_shared": {
-        "last_arrival_datetime": "11.12.2027 07:55:00",
-        "last_arrival_updated_at": "2026-12-11T17:19:11Z"
+        "last_arrival_updated_at": "2026-12-11T17:19:11Z",
+        "enemy_center": {
+          "message_id": 116687,
+          "content": {
+            "text": "<b>Центр вражеских операций</b>\nПриход: <b>25.12.2026 20:00:00</b> по серверу.",
+            "reply_markup": {
+              "inline_keyboard": [
+                [
+                  {
+                    "text": "🕒 Время оперы",
+                    "callback_data": "enemy_time"
+                  }
+                ],
+                [
+                  {
+                    "text": "⭐ Внести важную деревню",
+                    "callback_data": "enemy_important"
+                  }
+                ],
+                [
+                  {
+                    "text": "📥 Сообщить об атаке",
+                    "callback_data": "attack_report"
+                  }
+                ],
+                [
+                  {
+                    "text": "🔎 Добавить скаут-проверку",
+                    "callback_data": "scout_report"
+                  }
+                ],
+                [
+                  {
+                    "text": "🔭 План скаут-проверок",
+                    "callback_data": "scout_plan"
+                  }
+                ],
+                [
+                  {
+                    "text": "📚 История скаутов",
+                    "callback_data": "scout_history"
+                  }
+                ]
+              ]
+            }
+          },
+          "last_pin": 1798047796.892682
+        }
       },
       "907765051": {
         "last_arrival_datetime": null,
