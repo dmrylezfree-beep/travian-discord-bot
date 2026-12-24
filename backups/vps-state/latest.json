@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-24T16:46:30.608255+00:00",
+  "created_at": "2026-12-24T17:46:35.375994+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -11727,60 +11727,6 @@
         "arena_at_report": 16,
         "arena_at_report_source": "manual",
         "status": "new"
-      },
-      {
-        "id": "attack_3",
-        "created_at": "2026-12-23T19:58:46Z",
-        "created_by": 149949023,
-        "simple_operation_id": "operation_1798055395033474778",
-        "operation_id": "operation_1798055395033474778",
-        "operation_status": "active",
-        "operation_arrival_datetime": "2026-12-24T17:33:54",
-        "arrival_datetime": "2026-12-24T17:33:54",
-        "arrival_datetime_text": "24.12.2026 17:33:54",
-        "detected_server_datetime": "2026-12-23T19:58:12",
-        "own_coords": {
-          "x": 103,
-          "y": 59
-        },
-        "offer_id": "offer_29",
-        "offer_coords": {
-          "x": -53,
-          "y": 27
-        },
-        "offer_owner": "seldomlose",
-        "waves": null,
-        "status": "new",
-        "base_speed": 3,
-        "arena_evidence": "remaining_time_bound",
-        "possible_arena_levels": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ],
-        "possible_arena_text": "0–10",
-        "estimated_arena_level": null,
-        "distance": 159.24823389915505,
-        "min_travel_seconds": 77742.0,
-        "max_travel_seconds": 191097.88067898605,
-        "travel_seconds": 77742.0,
-        "travel_time": "21:35:42",
-        "min_travel_time": "21:35:42",
-        "max_travel_time": "53:04:58",
-        "possible_send_from_datetime": "2026-12-22T12:28:56",
-        "possible_send_to_datetime": "2026-12-23T19:58:12",
-        "detected_server_datetime_text": "23.12.2026 19:58:12",
-        "reported_departure_arena": 11,
-        "reported_departure_difference_seconds": 1523.9122878168564,
-        "reported_departure_assumption": "Выход примерно в момент сообщения об атаке."
       }
     ],
     "data/attacks/important_villages.json": [
@@ -11844,7 +11790,7 @@
         "enemy_center": {
           "message_id": 116832,
           "content": {
-            "text": "<b>Центр вражеских операций</b>\nПриход: <b>24.12.2026 17:33:54</b> по серверу.",
+            "text": "<b>Центр вражеских операций</b>\nВремя вражеской оперы пока не внесено.",
             "reply_markup": {
               "inline_keyboard": [
                 [
@@ -11886,16 +11832,8 @@
               ]
             }
           },
-          "last_pin": 1798130782.3919706
-        },
-        "enemy_operation": {
-          "id": "operation_1798055395033474778",
-          "created_by": 149949023,
-          "arrival": "2026-12-24T17:33:54",
-          "updated_by": 149949023,
-          "updated_at": "2026-12-23T19:49:55Z"
-        },
-        "last_arrival_datetime": "24.12.2026 17:33:54"
+          "last_pin": 1798134383.2639065
+        }
       },
       "907765051": {
         "last_arrival_datetime": null,
