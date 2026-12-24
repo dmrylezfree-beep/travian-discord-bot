@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-24T19:46:44.564719+00:00",
+  "created_at": "2026-12-24T20:47:09.989976+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -11771,6 +11771,41 @@
         "player_name": "Баунт",
         "village_name": "Вдвоём в лесу",
         "village_id": 34596
+      },
+      {
+        "x": 67,
+        "y": 50,
+        "player_name": "ZL21",
+        "village_name": "Елка В",
+        "village_id": 31928
+      },
+      {
+        "x": 69,
+        "y": 43,
+        "player_name": "ZL21",
+        "village_name": "Мандарин Т",
+        "village_id": 29744
+      },
+      {
+        "x": 22,
+        "y": 63,
+        "player_name": "RyLeZ",
+        "village_name": "Смотрящий на районе",
+        "village_id": 29705
+      },
+      {
+        "x": 23,
+        "y": 63,
+        "player_name": "RyLeZ",
+        "village_name": "Слово пацана",
+        "village_id": 34366
+      },
+      {
+        "x": 53,
+        "y": 51,
+        "player_name": "Швайне",
+        "village_name": "Новая деревня",
+        "village_id": 36524
       }
     ],
     "data/attacks/preferences.json": {
@@ -11832,7 +11867,7 @@
               ]
             }
           },
-          "last_pin": 1798141596.8146825
+          "last_pin": 1798145175.2493749
         }
       },
       "907765051": {
