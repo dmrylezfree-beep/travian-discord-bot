@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-26T19:53:00.537004+00:00",
+  "created_at": "2026-12-26T20:53:05.146628+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -10882,6 +10882,25 @@
       }
     },
     "data/alliance_ops/targets.json": {
+      "-122|-50": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T20:08:57+00:00",
+        "map_missing": false,
+        "player": "itsBroken",
+        "player_id": 427,
+        "population": 722,
+        "priority": 1,
+        "tribe_id": 3,
+        "type": "Обычная",
+        "updated_at": "2026-12-26T20:08:57+00:00",
+        "village": "Freetown",
+        "village_id": 35326,
+        "x": -122,
+        "y": -50
+      },
       "-130|-44": {
         "alliance": "MIST",
         "alliance_id": 3,
@@ -10957,6 +10976,44 @@
         "village_id": 32087,
         "x": -138,
         "y": -29
+      },
+      "-163|-92": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T19:54:04+00:00",
+        "map_missing": false,
+        "player": "GoldHun",
+        "player_id": 116,
+        "population": 916,
+        "priority": 1,
+        "tribe_id": 1,
+        "type": "Столица",
+        "updated_at": "2026-12-26T19:54:04+00:00",
+        "village": "00 | Maqaba",
+        "village_id": 30892,
+        "x": -163,
+        "y": -92
+      },
+      "-164|-92": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T19:53:33+00:00",
+        "map_missing": false,
+        "player": "GoldHun",
+        "player_id": 116,
+        "population": 1051,
+        "priority": 1,
+        "tribe_id": 1,
+        "type": "Офф",
+        "updated_at": "2026-12-26T19:53:33+00:00",
+        "village": "01 | Salhiya",
+        "village_id": 32198,
+        "x": -164,
+        "y": -92
       },
       "-18|-53": {
         "alliance": "MIST",
@@ -11129,6 +11186,82 @@
         "x": -28,
         "y": -16
       },
+      "-32|-6": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T20:09:51+00:00",
+        "map_missing": false,
+        "player": "txswordmaker",
+        "player_id": 121,
+        "population": 760,
+        "priority": 1,
+        "tribe_id": 1,
+        "type": "Обычная",
+        "updated_at": "2026-12-26T20:09:51+00:00",
+        "village": "MISTy Mountain",
+        "village_id": 17632,
+        "x": -32,
+        "y": -6
+      },
+      "-33|-186": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T20:07:08+00:00",
+        "map_missing": false,
+        "player": "7Even",
+        "player_id": 911,
+        "population": 952,
+        "priority": 1,
+        "tribe_id": 3,
+        "type": "Столица",
+        "updated_at": "2026-12-26T20:07:08+00:00",
+        "village": "Hanging Gardens",
+        "village_id": 30504,
+        "x": -33,
+        "y": -186
+      },
+      "-34|-186": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T20:06:40+00:00",
+        "map_missing": false,
+        "player": "7Even",
+        "player_id": 911,
+        "population": 1027,
+        "priority": 1,
+        "tribe_id": 3,
+        "type": "Офф",
+        "updated_at": "2026-12-26T20:06:40+00:00",
+        "village": "HG 01",
+        "village_id": 32289,
+        "x": -34,
+        "y": -186
+      },
+      "-36|-58": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T20:08:27+00:00",
+        "map_missing": false,
+        "player": "Tkrist",
+        "player_id": 846,
+        "population": 670,
+        "priority": 1,
+        "tribe_id": 3,
+        "type": "Обычная",
+        "updated_at": "2026-12-26T20:08:27+00:00",
+        "village": "09",
+        "village_id": 36078,
+        "x": -36,
+        "y": -58
+      },
       "-38|-6": {
         "alliance": "MIST",
         "alliance_id": 3,
@@ -11204,6 +11337,25 @@
         "village_id": 30296,
         "x": -44,
         "y": 3
+      },
+      "-46|-83": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T19:56:18+00:00",
+        "map_missing": false,
+        "player": "Biddler",
+        "player_id": 103,
+        "population": 849,
+        "priority": 1,
+        "tribe_id": 1,
+        "type": "Обычная",
+        "updated_at": "2026-12-26T19:56:18+00:00",
+        "village": "Bernard",
+        "village_id": 35847,
+        "x": -46,
+        "y": -83
       },
       "-47|-98": {
         "alliance": "MIST",
@@ -11660,9 +11812,63 @@
         "village_id": 27054,
         "x": 56,
         "y": -5
+      },
+      "7|-103": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-26.sql",
+        "comment": "",
+        "created_at": "2026-12-26T20:05:23+00:00",
+        "map_missing": false,
+        "player": "BronzePeople",
+        "player_id": 80,
+        "population": 887,
+        "priority": 1,
+        "tribe_id": 3,
+        "type": "Обычная",
+        "updated_at": "2026-12-26T20:05:23+00:00",
+        "village": "05",
+        "village_id": 34848,
+        "x": 7,
+        "y": -103
       }
     },
     "data/alliance_ops/states.json": {
+      "317595036": {
+        "data": {
+          "alliance_key": "3",
+          "alliance_keys": [
+            "3"
+          ],
+          "alliance_name": "MIST",
+          "arrival_iso": "2026-12-28T20:00:00+00:00",
+          "base_speed": 3,
+          "offers": [
+            "304355451",
+            "5846903291",
+            "6284198504",
+            "1741139004",
+            "268694088",
+            "5019114411",
+            "320784442_63a49f19",
+            "5381927232"
+          ],
+          "offsets": {
+            "1741139004": 0,
+            "268694088": 0,
+            "304355451": 0,
+            "320784442_63a49f19": 0,
+            "5019114411": 0,
+            "5381927232": 0,
+            "5846903291": 0,
+            "6284198504": 0
+          },
+          "targets": {},
+          "time_zone": "Europe/London"
+        },
+        "step": "op_pick_targets",
+        "updated_at": "2026-12-26T20:38:27+00:00"
+      },
       "6962496754": {
         "data": {},
         "step": "reg_coords",
@@ -12368,7 +12574,7 @@
               ]
             }
           },
-          "last_pin": 1798314713.037005,
+          "last_pin": 1798318371.8307128,
           "obsolete_message_ids": []
         }
       },
