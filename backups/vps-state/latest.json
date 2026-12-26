@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-26T02:50:25.224220+00:00",
+  "created_at": "2026-12-26T03:50:27.907771+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -588,14 +588,14 @@
         "villages": [
           {
             "coordinates": "40 4",
-            "arena": 9,
+            "arena": 12,
             "troops": {
-              "druidrider": 3100,
-              "phalanx": 3000,
-              "haeduan": 150
+              "druidrider": 7000,
+              "phalanx": 26000,
+              "haeduan": 6000
             },
             "hero": {
-              "present": false
+              "present": true
             }
           },
           {
@@ -607,21 +607,43 @@
             "hero": {
               "present": false
             }
+          },
+          {
+            "coordinates": "40 5",
+            "arena": 10,
+            "troops": {
+              "phalanx": 10000,
+              "druidrider": 7500
+            },
+            "hero": {
+              "present": false
+            }
+          },
+          {
+            "coordinates": "48 11",
+            "arena": 2,
+            "troops": {
+              "phalanx": 4000
+            },
+            "hero": {
+              "present": false
+            }
           }
         ],
         "substitutes": [],
-        "state": {
-          "type": "send_draft",
-          "request_id": 110,
-          "draft": [],
-          "pending_amount": 18000
-        },
+        "state": null,
         "private_chat_id": 450280886,
         "private_notifications": true,
         "hero_inventory": {
-          "standards": [],
-          "boots": [],
-          "maps": []
+          "standards": [
+            15
+          ],
+          "boots": [
+            25
+          ],
+          "maps": [
+            30
+          ]
         },
         "travian_uid": 220,
         "last_request_confirmation": {
@@ -12116,7 +12138,7 @@
               ]
             }
           },
-          "last_pin": 1798253402.115675,
+          "last_pin": 1798256974.7418957,
           "obsolete_message_ids": []
         }
       },
