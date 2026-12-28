@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-28T16:58:55.103826+00:00",
+  "created_at": "2026-12-28T17:59:07.294457+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -10595,6 +10595,35 @@
         "x": 67,
         "y": 50
       },
+      "1279902812_8c1fdeed": {
+        "alliance": "Сокол",
+        "alliance_id": 8,
+        "arena": 12,
+        "army": {
+          "troops": {
+            "Вождь": 0,
+            "Дубинщик": 10000,
+            "Катапульта": 800,
+            "Копейщик": 0,
+            "Паладин": 0,
+            "Скаут": 0,
+            "Стенобитное орудие": 0,
+            "Тевтонская конница": 400,
+            "Топорщик": 0
+          },
+          "updated_at": "2026-12-28T17:43:52+00:00"
+        },
+        "player": "ZL21",
+        "player_id": 517,
+        "population": 882,
+        "registered_at": "2026-12-28T17:43:52+00:00",
+        "telegram_id": 1279902812,
+        "tribe_id": 2,
+        "village": "Приятное А",
+        "village_id": 22752,
+        "x": 51,
+        "y": 3
+      },
       "14175563": {
         "alliance": "Сокол",
         "alliance_id": 8,
@@ -11781,15 +11810,34 @@
       }
     },
     "data/alliance_ops/targets.json": {
+      "-104|-166": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-28.sql",
+        "comment": "",
+        "created_at": "2026-12-28T17:33:00+00:00",
+        "map_missing": false,
+        "player": "Oslo",
+        "player_id": 379,
+        "population": 1011,
+        "priority": 1,
+        "tribe_id": 2,
+        "type": "Офф",
+        "updated_at": "2026-12-28T17:33:00+00:00",
+        "village": "APPOLINAIRE",
+        "village_id": 32187,
+        "x": -104,
+        "y": -166
+      },
       "-122|-50": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T20:08:57+00:00",
         "map_missing": false,
-        "player": "itsBroken",
-        "player_id": 427,
+        "player": "The Oracle",
+        "player_id": 124,
         "population": 722,
         "priority": 1,
         "tribe_id": 3,
@@ -11803,7 +11851,7 @@
       "-130|-44": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:43:10+00:00",
         "map_missing": false,
@@ -11822,7 +11870,7 @@
       "-136|-28": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:32:01+00:00",
         "map_missing": false,
@@ -11841,7 +11889,7 @@
       "-137|-29": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:42:15+00:00",
         "map_missing": false,
@@ -11860,7 +11908,7 @@
       "-138|-29": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:42:27+00:00",
         "map_missing": false,
@@ -11879,7 +11927,7 @@
       "-163|-92": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:54:04+00:00",
         "map_missing": false,
@@ -11898,7 +11946,7 @@
       "-164|-92": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:53:33+00:00",
         "map_missing": false,
@@ -11917,7 +11965,7 @@
       "-18|-53": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:39:40+00:00",
         "map_missing": false,
@@ -11936,7 +11984,7 @@
       "-1|-91": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:51:38+00:00",
         "map_missing": false,
@@ -11955,7 +12003,7 @@
       "-1|-92": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:51:51+00:00",
         "map_missing": false,
@@ -11974,7 +12022,7 @@
       "-20|-8": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:38:28+00:00",
         "map_missing": false,
@@ -11993,7 +12041,7 @@
       "-22|-7": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T22:11:14+00:00",
         "map_missing": false,
@@ -12012,7 +12060,7 @@
       "-24|-43": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:39:55+00:00",
         "map_missing": false,
@@ -12031,7 +12079,7 @@
       "-27|-18": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:21:40+00:00",
         "map_missing": false,
@@ -12050,7 +12098,7 @@
       "-27|-20": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-04T09:23:30+00:00",
         "map_missing": false,
@@ -12069,7 +12117,7 @@
       "-28|-16": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T22:12:25+00:00",
         "map_missing": false,
@@ -12088,7 +12136,7 @@
       "-32|-6": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T20:09:51+00:00",
         "map_missing": false,
@@ -12107,7 +12155,7 @@
       "-33|-186": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T20:07:08+00:00",
         "map_missing": false,
@@ -12126,7 +12174,7 @@
       "-34|-186": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T20:06:40+00:00",
         "map_missing": false,
@@ -12145,7 +12193,7 @@
       "-36|-58": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T20:08:27+00:00",
         "map_missing": false,
@@ -12164,7 +12212,7 @@
       "-38|-6": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:49:37+00:00",
         "map_missing": false,
@@ -12183,7 +12231,7 @@
       "-38|-7": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:49:52+00:00",
         "map_missing": false,
@@ -12202,7 +12250,7 @@
       "-43|3": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T22:12:02+00:00",
         "map_missing": false,
@@ -12218,10 +12266,29 @@
         "x": -43,
         "y": 3
       },
+      "-44|-27": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-28.sql",
+        "comment": "",
+        "created_at": "2026-12-28T17:31:58+00:00",
+        "map_missing": false,
+        "player": "Goblin Merchant",
+        "player_id": 32,
+        "population": 999,
+        "priority": 1,
+        "tribe_id": 2,
+        "type": "Офф",
+        "updated_at": "2026-12-28T17:31:58+00:00",
+        "village": "02",
+        "village_id": 32137,
+        "x": -44,
+        "y": -27
+      },
       "-44|3": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:37:09+00:00",
         "map_missing": false,
@@ -12240,7 +12307,7 @@
       "-46|-83": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:56:18+00:00",
         "map_missing": false,
@@ -12259,7 +12326,7 @@
       "-47|-98": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:44:38+00:00",
         "map_missing": false,
@@ -12278,7 +12345,7 @@
       "-47|-99": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T23:10:42+00:00",
         "map_missing": false,
@@ -12297,7 +12364,7 @@
       "-4|77": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-04T16:57:55+00:00",
         "map_missing": false,
@@ -12316,7 +12383,7 @@
       "-53|-85": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:22:42+00:00",
         "map_missing": false,
@@ -12335,7 +12402,7 @@
       "-54|-126": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:13:05+00:00",
         "map_missing": false,
@@ -12354,7 +12421,7 @@
       "-54|-48": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:13:49+00:00",
         "map_missing": false,
@@ -12373,7 +12440,7 @@
       "-55|-127": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T23:30:07+00:00",
         "map_missing": false,
@@ -12392,7 +12459,7 @@
       "-55|-128": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:13:22+00:00",
         "map_missing": false,
@@ -12411,7 +12478,7 @@
       "-69|-24": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:39:14+00:00",
         "map_missing": false,
@@ -12427,10 +12494,29 @@
         "x": -69,
         "y": -24
       },
+      "-71|-37": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-28.sql",
+        "comment": "",
+        "created_at": "2026-12-28T17:33:46+00:00",
+        "map_missing": false,
+        "player": "Imperio Romano",
+        "player_id": 2948,
+        "population": 1148,
+        "priority": 1,
+        "tribe_id": 1,
+        "type": "Офф",
+        "updated_at": "2026-12-28T17:33:46+00:00",
+        "village": "[01] Roman Empire 36",
+        "village_id": 30420,
+        "x": -71,
+        "y": -37
+      },
       "-74|-68": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:18:06+00:00",
         "map_missing": false,
@@ -12449,7 +12535,7 @@
       "-74|-69": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:18:26+00:00",
         "map_missing": false,
@@ -12468,7 +12554,7 @@
       "-81|-197": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:46:57+00:00",
         "map_missing": false,
@@ -12487,7 +12573,7 @@
       "-81|-85": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T22:55:16+00:00",
         "map_missing": false,
@@ -12506,7 +12592,7 @@
       "-85|-31": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:39:30+00:00",
         "map_missing": false,
@@ -12525,7 +12611,7 @@
       "-89|-81": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:43:13+00:00",
         "map_missing": false,
@@ -12544,7 +12630,7 @@
       "-91|-195": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T19:47:16+00:00",
         "map_missing": false,
@@ -12563,7 +12649,7 @@
       "-96|-48": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-07T19:25:03+00:00",
         "map_missing": false,
@@ -12579,10 +12665,29 @@
         "x": -96,
         "y": -48
       },
+      "-97|-58": {
+        "alliance": "MIST",
+        "alliance_id": 3,
+        "alliance_snapshot": "map_2026-12-28.sql",
+        "comment": "",
+        "created_at": "2026-12-28T17:30:37+00:00",
+        "map_missing": false,
+        "player": "Milu",
+        "player_id": 514,
+        "population": 952,
+        "priority": 1,
+        "tribe_id": 2,
+        "type": "Столица",
+        "updated_at": "2026-12-28T17:30:37+00:00",
+        "village": "Jägermeister",
+        "village_id": 30507,
+        "x": -97,
+        "y": -58
+      },
       "0|78": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-04T16:57:08+00:00",
         "map_missing": false,
@@ -12601,7 +12706,7 @@
       "22|146": {
         "alliance": "RK2",
         "alliance_id": 44,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:22+00:00",
         "map_missing": false,
@@ -12620,7 +12725,7 @@
       "26|143": {
         "alliance": "RK2",
         "alliance_id": 44,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-11-24T08:52:02+00:00",
         "map_missing": false,
@@ -12639,7 +12744,7 @@
       "2|73": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-04T16:56:55+00:00",
         "map_missing": false,
@@ -12658,7 +12763,7 @@
       "32|-22": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-11-18T11:18:52+03:00",
         "map_missing": false,
@@ -12677,7 +12782,7 @@
       "38|66": {
         "alliance": "RK",
         "alliance_id": 21,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-04T16:58:37+00:00",
         "map_missing": false,
@@ -12696,7 +12801,7 @@
       "56|-5": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-04T17:10:12+00:00",
         "map_missing": false,
@@ -12715,7 +12820,7 @@
       "7|-103": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2026-12-27.sql",
+        "alliance_snapshot": "map_2026-12-28.sql",
         "comment": "",
         "created_at": "2026-12-26T20:05:23+00:00",
         "map_missing": false,
@@ -12740,33 +12845,58 @@
             "3"
           ],
           "alliance_name": "MIST",
-          "arrival_iso": "2026-12-28T20:00:00+00:00",
+          "arrival_iso": "2026-12-30T07:00:00+00:00",
           "base_speed": 3,
           "offers": [
+            "1279902812",
+            "268694088_6029fb0a",
             "304355451",
-            "5846903291",
-            "6284198504",
-            "1741139004",
-            "268694088",
-            "5019114411",
             "320784442_63a49f19",
-            "5381927232"
+            "5019114411",
+            "5225395817",
+            "5846903291"
           ],
           "offsets": {
-            "1741139004": 0,
-            "268694088": 0,
+            "1279902812": 0,
+            "268694088_6029fb0a": 0,
             "304355451": 0,
             "320784442_63a49f19": 0,
             "5019114411": 0,
-            "5381927232": 0,
-            "5846903291": 0,
-            "6284198504": 0
+            "5225395817": 0,
+            "5846903291": 0
           },
-          "targets": {},
+          "targets": {
+            "-104|-166": "spam",
+            "-130|-44": "spam",
+            "-136|-28": "spam",
+            "-137|-29": "spam",
+            "-18|-53": "spam",
+            "-1|-91": "spam",
+            "-1|-92": "spam",
+            "-20|-8": "spam",
+            "-22|-7": "spam",
+            "-24|-43": "spam",
+            "-27|-18": "spam",
+            "-27|-20": "spam",
+            "-28|-16": "spam",
+            "-38|-6": "spam",
+            "-38|-7": "spam",
+            "-44|-27": "spam",
+            "-47|-98": "spam",
+            "-47|-99": "spam",
+            "-54|-126": "spam",
+            "-55|-127": "spam",
+            "-71|-37": "spam",
+            "-74|-68": "spam",
+            "-74|-69": "spam",
+            "-81|-197": "spam",
+            "-85|-31": "spam",
+            "-97|-58": "spam"
+          },
           "time_zone": "Europe/London"
         },
         "step": "op_pick_targets",
-        "updated_at": "2026-12-26T20:38:27+00:00"
+        "updated_at": "2026-12-28T17:57:50+00:00"
       },
       "6962496754": {
         "data": {},
@@ -14093,7 +14223,7 @@
               ]
             }
           },
-          "last_pin": 1798477086.937643,
+          "last_pin": 1798480686.888126,
           "obsolete_message_ids": []
         }
       },
