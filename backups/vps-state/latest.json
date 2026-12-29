@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-29T10:00:44.645048+00:00",
+  "created_at": "2026-12-29T11:00:48.305026+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -20612,9 +20612,9 @@
         "offer_id": "offer_15",
         "x": -55,
         "y": -127,
-        "arena": 15,
+        "arena": 20,
         "arena_source": "manual",
-        "arena_updated_at": "2026-12-27T16:33:18Z",
+        "arena_updated_at": "2026-12-29T10:40:36Z",
         "arena_status": "confirmed",
         "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
@@ -20870,11 +20870,11 @@
         "offer_id": "offer_21",
         "x": -97,
         "y": -58,
-        "arena": 0,
-        "arena_source": "attack_range_consensus",
-        "arena_updated_at": "2026-12-27T16:34:15Z",
-        "arena_status": "range",
-        "arena_reason": "Диапазон по времени обнаружения и приходу; наиболее поддержанные уровни.",
+        "arena": 16,
+        "arena_source": "manual",
+        "arena_updated_at": "2026-12-29T10:47:50Z",
+        "arena_status": "confirmed",
+        "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
         "arena_candidates": [
           0,
@@ -21003,11 +21003,11 @@
         "offer_id": "offer_24",
         "x": -85,
         "y": -31,
-        "arena": 0,
-        "arena_source": "attack_range_consensus",
-        "arena_updated_at": "2026-12-27T15:36:29Z",
-        "arena_status": "range",
-        "arena_reason": "Диапазон по времени обнаружения и приходу; наиболее поддержанные уровни.",
+        "arena": 17,
+        "arena_source": "manual",
+        "arena_updated_at": "2026-12-29T10:49:10Z",
+        "arena_status": "confirmed",
+        "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
         "arena_candidates": [
           0,
@@ -21030,31 +21030,31 @@
           17
         ],
         "arena_candidate_votes": {
-          "0": 2,
-          "1": 2,
-          "2": 2,
-          "3": 2,
-          "4": 2,
-          "5": 2,
-          "6": 2,
-          "7": 2,
-          "8": 2,
-          "9": 2,
-          "10": 2,
-          "11": 2,
-          "12": 2,
-          "13": 2,
-          "14": 2,
-          "15": 2,
-          "16": 2,
-          "17": 2
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1
         },
-        "arena_consensus_operation": "operation_1798376496247632008",
+        "arena_consensus_operation": "operation_1798539959185702598",
         "arena_base_speed": 3,
         "arena_speed_multiplier": 1.0,
         "arena_point_estimate": 17,
         "arena_point_votes": {
-          "17": 2
+          "17": 1
         },
         "arena_point_assumption": "Выход примерно в момент сообщения об атаке."
       },
@@ -21091,11 +21091,11 @@
         "offer_id": "offer_26",
         "x": -47,
         "y": -99,
-        "arena": 0,
-        "arena_source": "attack_range_consensus",
-        "arena_updated_at": "2026-12-27T16:35:48Z",
-        "arena_status": "range",
-        "arena_reason": "Диапазон по времени обнаружения и приходу; наиболее поддержанные уровни.",
+        "arena": 15,
+        "arena_source": "manual",
+        "arena_updated_at": "2026-12-29T10:38:33Z",
+        "arena_status": "confirmed",
+        "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
         "arena_candidates": [
           0,
@@ -21216,11 +21216,11 @@
         "offer_id": "offer_30",
         "x": -104,
         "y": -166,
-        "arena": 0,
-        "arena_source": "attack_range_consensus",
-        "arena_updated_at": "2026-12-27T15:11:43Z",
-        "arena_status": "range",
-        "arena_reason": "Диапазон по времени обнаружения и приходу; наиболее поддержанные уровни.",
+        "arena": 19,
+        "arena_source": "manual",
+        "arena_updated_at": "2026-12-29T10:39:17Z",
+        "arena_status": "confirmed",
+        "arena_reason": "Установлено вручную через Telegram.",
         "manually_added": true,
         "arena_candidates": [
           0,
@@ -21241,38 +21241,37 @@
           15,
           16,
           17,
-          18
+          18,
+          19
         ],
         "arena_candidate_votes": {
-          "0": 6,
-          "1": 6,
-          "2": 6,
-          "3": 6,
-          "4": 6,
-          "5": 6,
-          "6": 6,
-          "7": 6,
-          "8": 6,
-          "9": 6,
-          "10": 6,
-          "11": 6,
-          "12": 6,
-          "13": 6,
-          "14": 6,
-          "15": 6,
-          "16": 6,
-          "17": 6,
-          "18": 6,
-          "19": 5,
-          "20": 4
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1
         },
-        "arena_consensus_operation": "operation_1798376496247632008",
+        "arena_consensus_operation": "operation_1798539959185702598",
         "arena_base_speed": 3,
         "arena_speed_multiplier": 1.0,
-        "arena_point_estimate": 20,
+        "arena_point_estimate": 19,
         "arena_point_votes": {
-          "20": 4,
-          "19": 2
+          "19": 1
         },
         "arena_point_assumption": "Выход примерно в момент сообщения об атаке."
       },
@@ -21523,7 +21522,134 @@
       }
     },
     "data/attacks/scouts.json": [],
-    "data/attacks/attacks.json": [],
+    "data/attacks/attacks.json": [
+      {
+        "id": "attack_1",
+        "created_at": "2026-12-29T10:28:28Z",
+        "created_by": 320784442,
+        "simple_operation_id": "operation_1798539959185702598",
+        "operation_id": "operation_1798539959185702598",
+        "operation_status": "active",
+        "operation_arrival_datetime": "2026-12-30T08:00:00",
+        "arrival_datetime": "2026-12-30T08:00:00",
+        "arrival_datetime_text": "30.12.2026 08:00:00",
+        "detected_server_datetime": "2026-12-29T10:28:02",
+        "own_coords": {
+          "x": 44,
+          "y": 51
+        },
+        "offer_id": "offer_30",
+        "offer_coords": {
+          "x": -104,
+          "y": -166
+        },
+        "offer_owner": "Oslo",
+        "waves": null,
+        "status": "new",
+        "base_speed": 3,
+        "speed_multiplier": 1.0,
+        "arena_evidence": "remaining_time_bound",
+        "possible_arena_levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "possible_arena_text": "0–19",
+        "estimated_arena_level": null,
+        "reported_departure_arena": 19,
+        "reported_departure_difference_seconds": 515.8885725817672,
+        "reported_departure_assumption": "Выход примерно в момент сообщения об атаке.",
+        "distance": 236.13555429032706,
+        "min_travel_seconds": 77518.0,
+        "max_travel_seconds": 283362.6651483925,
+        "travel_seconds": 77518.0,
+        "travel_time": "21:31:58",
+        "min_travel_time": "21:31:58",
+        "max_travel_time": "78:42:43",
+        "possible_send_from_datetime": "2026-12-27T01:17:17",
+        "possible_send_to_datetime": "2026-12-29T10:28:02",
+        "detected_server_datetime_text": "29.12.2026 10:28:02"
+      },
+      {
+        "id": "attack_2",
+        "created_at": "2026-12-29T10:49:10Z",
+        "created_by": 317595036,
+        "simple_operation_id": "operation_1798539959185702598",
+        "operation_id": "operation_1798539959185702598",
+        "operation_status": "active",
+        "operation_arrival_datetime": "2026-12-30T08:00:00",
+        "arrival_datetime": "2026-12-30T08:00:00",
+        "arrival_datetime_text": "30.12.2026 08:00:00",
+        "detected_server_datetime": "2026-12-29T10:48:47",
+        "own_coords": {
+          "x": 115,
+          "y": 41
+        },
+        "offer_id": "offer_24",
+        "offer_coords": {
+          "x": -85,
+          "y": -31
+        },
+        "offer_owner": "Kizaru",
+        "waves": null,
+        "status": "new",
+        "base_speed": 3,
+        "speed_multiplier": 1.0,
+        "arena_evidence": "remaining_time_bound",
+        "possible_arena_levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "possible_arena_text": "0–17",
+        "estimated_arena_level": null,
+        "reported_departure_arena": 17,
+        "reported_departure_difference_seconds": 244.80475164984819,
+        "reported_departure_assumption": "Выход примерно в момент сообщения об атаке.",
+        "distance": 212.56528408938277,
+        "min_travel_seconds": 76273.0,
+        "max_travel_seconds": 255078.34090725932,
+        "travel_seconds": 76273.0,
+        "travel_time": "21:11:13",
+        "min_travel_time": "21:11:13",
+        "max_travel_time": "70:51:18",
+        "possible_send_from_datetime": "2026-12-27T09:08:41",
+        "possible_send_to_datetime": "2026-12-29T10:48:47",
+        "detected_server_datetime_text": "29.12.2026 10:48:47"
+      }
+    ],
     "data/attacks/important_villages.json": [
       {
         "x": 16,
@@ -21615,6 +21741,13 @@
         "player_name": "mifikus",
         "village_name": "Деревня 2",
         "village_id": 35113
+      },
+      {
+        "x": 115,
+        "y": 41,
+        "player_name": "Gross",
+        "village_name": "N",
+        "village_id": 30320
       }
     ],
     "data/attacks/preferences.json": {
@@ -21632,9 +21765,9 @@
       "_shared": {
         "last_arrival_updated_at": "2026-12-11T17:19:11Z",
         "enemy_center": {
-          "message_id": 117830,
+          "message_id": 120191,
           "content": {
-            "text": "<b>Центр вражеских операций</b>\nВремя вражеской оперы пока не внесено.",
+            "text": "<b>Центр вражеских операций</b>\nПриход: <b>30.12.2026 08:00:00</b> по серверу.",
             "reply_markup": {
               "inline_keyboard": [
                 [
@@ -21682,9 +21815,20 @@
               ]
             }
           },
-          "last_pin": 1798538429.5593011,
-          "obsolete_message_ids": []
-        }
+          "last_pin": 1798542046.6616628,
+          "obsolete_message_ids": [
+            117830,
+            120173
+          ]
+        },
+        "enemy_operation": {
+          "id": "operation_1798539959185702598",
+          "created_by": 317595036,
+          "arrival": "2026-12-30T08:00:00",
+          "updated_by": 317595036,
+          "updated_at": "2026-12-29T10:25:59Z"
+        },
+        "last_arrival_datetime": "30.12.2026 08:00:00"
       },
       "907765051": {
         "last_arrival_datetime": null,
