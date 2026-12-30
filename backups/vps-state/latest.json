@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-30T22:05:40.732378+00:00",
+  "created_at": "2026-12-30T23:05:44.088333+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -37957,6 +37957,8 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-30T22:24:54+00:00",
+            "reminder_sent_for": "2026-12-30T22:24:54+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -38918,6 +38920,8 @@
             "offer_id": "1741139004",
             "offer_player": "Smailik",
             "offset": -1,
+            "reminder_minute_sent_for": "2026-12-30T22:31:53+00:00",
+            "reminder_sent_for": "2026-12-30T22:31:53+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -44780,6 +44784,8 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-30T22:22:06+00:00",
+            "reminder_sent_for": "2026-12-30T22:22:06+00:00",
             "speed": 3,
             "target_key": "-20|-8",
             "wave_plan": [
@@ -44808,6 +44814,8 @@
             "offer_id": "6284198504",
             "offer_player": "Dinos",
             "offset": -3,
+            "reminder_minute_sent_for": "2026-12-30T22:20:41+00:00",
+            "reminder_sent_for": "2026-12-30T22:20:41+00:00",
             "speed": 3,
             "target_key": "-22|-7",
             "wave_plan": [
@@ -45700,6 +45708,8 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-30T22:29:03+00:00",
+            "reminder_sent_for": "2026-12-30T22:29:03+00:00",
             "speed": 3,
             "target_key": "-27|-18",
             "wave_plan": [
@@ -45728,6 +45738,8 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-30T22:23:34+00:00",
+            "reminder_sent_for": "2026-12-30T22:23:34+00:00",
             "speed": 3,
             "target_key": "-27|-20",
             "wave_plan": [
@@ -45756,6 +45768,8 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-30T22:30:37+00:00",
+            "reminder_sent_for": "2026-12-30T22:30:37+00:00",
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -45835,6 +45849,8 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": 0,
+            "reminder_minute_sent_for": "2026-12-30T22:13:04+00:00",
+            "reminder_sent_for": "2026-12-30T22:13:04+00:00",
             "speed": 3,
             "target_key": "-38|-6",
             "wave_plan": [
@@ -45863,6 +45879,8 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-30T22:11:11+00:00",
+            "reminder_sent_for": "2026-12-30T22:11:11+00:00",
             "speed": 3,
             "target_key": "-38|-7",
             "wave_plan": [
@@ -47893,6 +47911,8 @@
             "offer_id": "907765051_fdf6a9a7",
             "offer_player": "Ruslan1980",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-30T22:26:26+00:00",
+            "reminder_sent_for": "2026-12-30T22:26:26+00:00",
             "speed": 3,
             "target_key": "-18|-53",
             "wave_plan": [
@@ -48000,6 +48020,8 @@
             "offer_id": "907765051_fdf6a9a7",
             "offer_player": "Ruslan1980",
             "offset": -2,
+            "reminder_minute_sent_for": "2026-12-30T22:42:24+00:00",
+            "reminder_sent_for": "2026-12-30T22:42:24+00:00",
             "speed": 3,
             "target_key": "-44|-27",
             "wave_plan": [
@@ -52331,7 +52353,7 @@
               ]
             }
           },
-          "last_pin": 1798668281.57699,
+          "last_pin": 1798671912.6728764,
           "obsolete_message_ids": [
             117830,
             120173
