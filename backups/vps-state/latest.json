@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2026-12-31T13:07:46.640613+00:00",
+  "created_at": "2026-12-31T14:07:52.944903+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -37390,152 +37390,6 @@
           }
         },
         "time_zone": "Europe/London"
-      },
-      "ee9f5e8e69bd478a": {
-        "arrival": "31.12.2026 10:05:20",
-        "arrival_iso": "2026-12-31T10:05:20+00:00",
-        "attacks": {
-          "1": {
-            "arena": 0,
-            "arrival": "31.12.2026 10:05:20",
-            "arrival_iso": "2026-12-31T10:05:20+00:00",
-            "comment": "ТЕСТ. Ничего не отправляйте в игре. Для проверки нажмите «Отправил» на сайте.",
-            "id": "1",
-            "mode": "spam",
-            "offer_id": "317595036",
-            "offer_player": "RyLeZ",
-            "offset": 0,
-            "reminder_sent_for": "2026-12-31T09:45:20+00:00",
-            "sent_at": "2026-12-31T09:41:12+00:00",
-            "speed": 3,
-            "target_key": "23|63",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "2": {
-            "arena": 0,
-            "arrival": "31.12.2026 10:59:42",
-            "arrival_iso": "2026-12-31T10:59:42+00:00",
-            "comment": "ТЕСТ. Ничего не отправляйте в игре. Для проверки нажмите «Отправил» на сайте.",
-            "id": "2",
-            "mode": "destroy",
-            "offer_id": "317595036",
-            "offer_player": "RyLeZ",
-            "offset": 3262,
-            "reminder_minute_sent_for": "2026-12-31T09:47:35+00:00",
-            "reminder_sent_for": "2026-12-31T09:47:35+00:00",
-            "speed": 3,
-            "target_key": "25|65",
-            "wave_plan": [
-              {
-                "text": "весь офф + все тараны + 220 катапульт"
-              },
-              {
-                "text": "100 пехоты + 220 катапульт"
-              },
-              {
-                "text": "100 пехоты + 220 катапульт"
-              },
-              {
-                "text": "100 пехоты + 220 катапульт"
-              }
-            ],
-            "waves": 4
-          },
-          "3": {
-            "arena": 0,
-            "arrival": "31.12.2026 13:43:19",
-            "arrival_iso": "2026-12-31T13:43:19+00:00",
-            "comment": "ТЕСТ. Ничего не отправляйте в игре. Для проверки нажмите «Отправил» на сайте.",
-            "id": "3",
-            "mode": "capture",
-            "offer_id": "317595036",
-            "offer_player": "RyLeZ",
-            "offset": 13079,
-            "reminder_minute_sent_for": "2026-12-31T09:50:05+00:00",
-            "reminder_sent_for": "2026-12-31T09:50:05+00:00",
-            "speed": 3,
-            "target_key": "16|73",
-            "wave_plan": [
-              {
-                "text": "весь офф"
-              },
-              {
-                "text": "вожди + сопровождение + катапульты"
-              }
-            ],
-            "waves": 2
-          }
-        },
-        "base_speed": 3,
-        "comment": "Проверка кабинета и Telegram",
-        "created_at": "2026-12-31T09:40:35+00:00",
-        "created_by": 317595036,
-        "creator_name": "RyLeZ",
-        "creator_username": null,
-        "enemy_alliance": "Тест",
-        "enemy_alliance_key": null,
-        "enemy_alliance_keys": [],
-        "id": "ee9f5e8e69bd478a",
-        "name": "ТЕСТ · Войска не отправлять",
-        "offers": {
-          "317595036": {
-            "arena": 0,
-            "army_snapshot": {},
-            "offset": 0,
-            "player": "RyLeZ",
-            "save_points": [],
-            "telegram_id": 317595036,
-            "village": "Че тут у вас",
-            "x": 22,
-            "y": 63
-          }
-        },
-        "published_at": "2026-12-31T09:40:35+00:00",
-        "status": "published",
-        "targets": {
-          "16|73": {
-            "comment": "Учебная цель",
-            "mode": "capture",
-            "player": "RyLeZ",
-            "type": "Столица",
-            "village": "Цыгане",
-            "x": 16,
-            "y": 73
-          },
-          "23|63": {
-            "comment": "Учебная цель",
-            "mode": "spam",
-            "player": "RyLeZ",
-            "type": "Столица",
-            "village": "Слово пацана",
-            "x": 23,
-            "y": 63
-          },
-          "25|65": {
-            "comment": "Учебная цель",
-            "mode": "destroy",
-            "player": "RyLeZ",
-            "type": "Столица",
-            "village": "Кащей",
-            "x": 25,
-            "y": 65
-          }
-        },
-        "time_zone": "Europe/London"
       }
     },
     "data/alliance_ops/targets.json": {
@@ -40327,7 +40181,7 @@
               ]
             }
           },
-          "last_pin": 1798722438.0662808,
+          "last_pin": 1798726025.202666,
           "obsolete_message_ids": [
             117830,
             120173
