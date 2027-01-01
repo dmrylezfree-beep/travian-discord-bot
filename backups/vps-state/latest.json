@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2027-01-01T06:09:33.394832+00:00",
+  "created_at": "2027-01-01T07:09:38.272744+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -37756,7 +37756,7 @@
         "alliance": "MIST",
         "alliance_id": 3,
         "alliance_snapshot": "map_2027-01-01.sql",
-        "comment": "",
+        "comment": "БАБС большой",
         "created_at": "2026-12-26T20:09:51+00:00",
         "map_missing": false,
         "player": "B&K",
@@ -37765,49 +37765,11 @@
         "priority": 1,
         "tribe_id": 1,
         "type": "Обычная",
-        "updated_at": "2026-12-26T20:09:51+00:00",
+        "updated_at": "2027-01-01T07:08:04+00:00",
         "village": "MISTy Mountain",
         "village_id": 17632,
         "x": -32,
         "y": -6
-      },
-      "-33|-186": {
-        "alliance": "MIST",
-        "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
-        "comment": "",
-        "created_at": "2026-12-26T20:07:08+00:00",
-        "map_missing": false,
-        "player": "7Even",
-        "player_id": 911,
-        "population": 952,
-        "priority": 1,
-        "tribe_id": 3,
-        "type": "Столица",
-        "updated_at": "2026-12-26T20:07:08+00:00",
-        "village": "Hanging Gardens",
-        "village_id": 30504,
-        "x": -33,
-        "y": -186
-      },
-      "-34|-186": {
-        "alliance": "MIST",
-        "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
-        "comment": "",
-        "created_at": "2026-12-26T20:06:40+00:00",
-        "map_missing": false,
-        "player": "7Even",
-        "player_id": 911,
-        "population": 1027,
-        "priority": 1,
-        "tribe_id": 3,
-        "type": "Офф",
-        "updated_at": "2026-12-26T20:06:40+00:00",
-        "village": "HG 01",
-        "village_id": 32289,
-        "x": -34,
-        "y": -186
       },
       "-36|-58": {
         "alliance": "MIST",
@@ -40158,7 +40120,7 @@
               ]
             }
           },
-          "last_pin": 1798783743.1764414,
+          "last_pin": 1798787372.2593987,
           "obsolete_message_ids": [
             117830,
             120173
