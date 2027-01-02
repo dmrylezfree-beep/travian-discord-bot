@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2027-01-02T05:12:44.266150+00:00",
+  "created_at": "2027-01-02T06:12:48.152919+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -11840,7 +11840,7 @@
       "1226011388": {
         "alliance": "Сокол",
         "alliance_id": 8,
-        "arena": 10,
+        "arena": 13,
         "army": {
           "troops": {
             "Вождь": 2,
@@ -22342,34 +22342,6 @@
             ],
             "waves": 4
           },
-          "45": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "45",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-18|-53",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "450": {
             "arena": 14,
             "arrival": "03.01.2027 07:54:59",
@@ -22594,34 +22566,6 @@
             "offset": -1,
             "speed": 3,
             "target_key": "-47|-99",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "46": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "46",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-1|-91",
             "wave_plan": [
               {
                 "text": "19 пехоты + 1 катапульта"
@@ -22906,34 +22850,6 @@
             ],
             "waves": 4
           },
-          "47": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "47",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-1|-92",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "470": {
             "arena": 14,
             "arrival": "03.01.2027 07:54:59",
@@ -23186,34 +23102,6 @@
             "offset": 0,
             "speed": 3,
             "target_key": "-130|-44",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "48": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "48",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-20|-8",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -23500,34 +23388,6 @@
               },
               {
                 "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "49": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "49",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-22|-7",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
               }
             ],
             "waves": 4
@@ -23828,34 +23688,6 @@
             ],
             "waves": 4
           },
-          "50": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "50",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-24|-43",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "500": {
             "arena": 15,
             "arrival": "03.01.2027 07:55:00",
@@ -24124,34 +23956,6 @@
             ],
             "waves": 4
           },
-          "51": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "51",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-27|-18",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "510": {
             "arena": 15,
             "arrival": "03.01.2027 07:55:00",
@@ -24413,34 +24217,6 @@
               }
             ],
             "waves": 2
-          },
-          "52": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "52",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-27|-20",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
           },
           "520": {
             "arena": 17,
@@ -24704,34 +24480,6 @@
             "offer_id": "926175327",
             "offer_player": "Roland",
             "offset": -1,
-            "speed": 3,
-            "target_key": "-28|-16",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "53": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "53",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
             "speed": 3,
             "target_key": "-28|-16",
             "wave_plan": [
@@ -25018,28 +24766,6 @@
             ],
             "waves": 4
           },
-          "54": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "54",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-32|-6",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "540": {
             "arena": 17,
             "arrival": "03.01.2027 07:54:59",
@@ -25308,28 +25034,6 @@
             ],
             "waves": 4
           },
-          "55": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "55",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-36|-58",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "550": {
             "arena": 17,
             "arrival": "03.01.2027 07:54:59",
@@ -25576,34 +25280,6 @@
             "offset": -1,
             "speed": 3,
             "target_key": "-138|-29",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "56": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "56",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-38|-6",
             "wave_plan": [
               {
                 "text": "19 пехоты + 1 катапульта"
@@ -25894,34 +25570,6 @@
             ],
             "waves": 4
           },
-          "57": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "57",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-38|-7",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "570": {
             "arena": 18,
             "arrival": "03.01.2027 07:54:59",
@@ -26180,34 +25828,6 @@
               },
               {
                 "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "58": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "58",
-            "mode": "capture",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-44|-27",
-            "wave_plan": [
-              {
-                "text": "весь офф"
-              },
-              {
-                "text": "вожди + сопровождение + катапульты"
               },
               {
                 "text": "19 пехоты + 1 катапульта"
@@ -26486,34 +26106,6 @@
             ],
             "waves": 4
           },
-          "59": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "59",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-47|-98",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "590": {
             "arena": 18,
             "arrival": "03.01.2027 07:54:59",
@@ -26782,34 +26374,6 @@
             ],
             "waves": 2
           },
-          "60": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "60",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-47|-99",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "600": {
             "arena": 15,
             "arrival": "03.01.2027 07:54:58",
@@ -27074,34 +26638,6 @@
             "offset": -2,
             "speed": 3,
             "target_key": "-1|-91",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "61": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "61",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-52|-30",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -27398,34 +26934,6 @@
             ],
             "waves": 4
           },
-          "62": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "62",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-53|-127",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "620": {
             "arena": 15,
             "arrival": "03.01.2027 07:54:58",
@@ -27706,34 +27214,6 @@
             ],
             "waves": 4
           },
-          "63": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "63",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-54|-126",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
           "630": {
             "arena": 15,
             "arrival": "03.01.2027 07:54:58",
@@ -27986,28 +27466,6 @@
             ],
             "waves": 4
           },
-          "64": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "64",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-54|-48",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
           "640": {
             "arena": 15,
             "arrival": "03.01.2027 07:54:58",
@@ -28020,140 +27478,6 @@
             "offset": -2,
             "speed": 3,
             "target_key": "7|-102",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "65": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "65",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-55|-127",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "66": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "66",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-55|-128",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "67": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "67",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-71|-37",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "68": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "68",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-74|-68",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "69": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "69",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-74|-69",
             "wave_plan": [
               {
                 "text": "19 любых юнитов + 1 катапульта"
@@ -28194,168 +27518,6 @@
               },
               {
                 "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "70": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "70",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-81|-85",
-            "wave_plan": [
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              },
-              {
-                "text": "19 пехоты + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "72": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "72",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-89|-81",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "73": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "73",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "-97|-58",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "74": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "74",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "59|-76",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 4
-          },
-          "75": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "75",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "6|-102",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              }
-            ],
-            "waves": 2
-          },
-          "76": {
-            "arena": 10,
-            "arrival": "03.01.2027 07:54:58",
-            "arrival_iso": "2027-01-03T07:54:58+00:00",
-            "comment": "",
-            "id": "76",
-            "mode": "spam",
-            "offer_id": "1226011388",
-            "offer_player": "Dynamo555",
-            "offset": -2,
-            "speed": 3,
-            "target_key": "7|-102",
-            "wave_plan": [
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
-              },
-              {
-                "text": "19 любых юнитов + 1 катапульта"
               }
             ],
             "waves": 4
@@ -29062,31 +28224,6 @@
             "village": "3rd",
             "x": 83,
             "y": 46
-          },
-          "1226011388": {
-            "arena": 10,
-            "army_snapshot": {
-              "troops": {
-                "Вождь": 2,
-                "Дубинщик": 45000,
-                "Катапульта": 1500,
-                "Копейщик": 0,
-                "Паладин": 0,
-                "Скаут": 0,
-                "Стенобитное орудие": 2000,
-                "Тевтонская конница": 6800,
-                "Топорщик": 0
-              },
-              "updated_at": "2026-12-29T05:04:38+00:00"
-            },
-            "cats20": false,
-            "offset": -2,
-            "player": "Dynamo555",
-            "save_points": [],
-            "telegram_id": 1226011388,
-            "village": "87",
-            "x": 61,
-            "y": -3
           },
           "1279902812": {
             "arena": 18,
@@ -30350,7 +29487,7 @@
       "-104|-166": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-28T17:33:00+00:00",
         "map_missing": false,
@@ -30369,7 +29506,7 @@
       "-120|-23": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка с леней",
         "created_at": "2027-01-01T20:45:23+00:00",
         "map_missing": false,
@@ -30388,7 +29525,7 @@
       "-122|-50": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "ЗАВ",
         "created_at": "2026-12-26T20:08:57+00:00",
         "map_missing": false,
@@ -30407,7 +29544,7 @@
       "-130|-44": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столоофф",
         "created_at": "2026-12-26T19:43:10+00:00",
         "map_missing": false,
@@ -30426,7 +29563,7 @@
       "-137|-29": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-07T19:42:15+00:00",
         "map_missing": false,
@@ -30445,7 +29582,7 @@
       "-137|-30": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Колесница",
         "created_at": "2027-01-01T06:02:30+00:00",
         "map_missing": false,
@@ -30464,7 +29601,7 @@
       "-138|-29": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T19:42:27+00:00",
         "map_missing": false,
@@ -30483,7 +29620,7 @@
       "-163|-92": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-26T19:54:04+00:00",
         "map_missing": false,
@@ -30502,7 +29639,7 @@
       "-164|-92": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Офф с пегасом",
         "created_at": "2026-12-26T19:53:33+00:00",
         "map_missing": false,
@@ -30521,7 +29658,7 @@
       "-167|-102": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка (мб чуха)",
         "created_at": "2026-12-28T18:08:20+00:00",
         "map_missing": false,
@@ -30540,7 +29677,7 @@
       "-167|-103": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-28T18:08:21+00:00",
         "map_missing": false,
@@ -30559,7 +29696,7 @@
       "-18|-53": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-26T19:39:40+00:00",
         "map_missing": false,
@@ -30578,7 +29715,7 @@
       "-1|-91": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-26T19:51:38+00:00",
         "map_missing": false,
@@ -30597,7 +29734,7 @@
       "-1|-92": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-26T19:51:51+00:00",
         "map_missing": false,
@@ -30616,7 +29753,7 @@
       "-20|-8": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-07T19:38:28+00:00",
         "map_missing": false,
@@ -30635,7 +29772,7 @@
       "-22|-7": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T22:11:14+00:00",
         "map_missing": false,
@@ -30654,7 +29791,7 @@
       "-24|-43": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-26T19:39:55+00:00",
         "map_missing": false,
@@ -30673,7 +29810,7 @@
       "-27|-18": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-07T19:21:40+00:00",
         "map_missing": false,
@@ -30692,7 +29829,7 @@
       "-27|-20": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка пробой",
         "created_at": "2026-12-04T09:23:30+00:00",
         "map_missing": false,
@@ -30711,7 +29848,7 @@
       "-28|-16": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T22:12:25+00:00",
         "map_missing": false,
@@ -30730,7 +29867,7 @@
       "-32|-6": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "БАБС большой",
         "created_at": "2026-12-26T20:09:51+00:00",
         "map_missing": false,
@@ -30749,7 +29886,7 @@
       "-36|-58": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "СЦИПА",
         "created_at": "2026-12-26T20:08:27+00:00",
         "map_missing": false,
@@ -30768,7 +29905,7 @@
       "-38|-6": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-26T19:49:37+00:00",
         "map_missing": false,
@@ -30787,7 +29924,7 @@
       "-38|-7": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-26T19:49:52+00:00",
         "map_missing": false,
@@ -30806,7 +29943,7 @@
       "-44|-27": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-28T17:31:58+00:00",
         "map_missing": false,
@@ -30825,7 +29962,7 @@
       "-47|-98": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-07T19:44:38+00:00",
         "map_missing": false,
@@ -30844,7 +29981,7 @@
       "-47|-99": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T23:10:42+00:00",
         "map_missing": false,
@@ -30863,7 +30000,7 @@
       "-52|-30": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-28T18:08:21+00:00",
         "map_missing": false,
@@ -30882,7 +30019,7 @@
       "-53|-127": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка с леней",
         "created_at": "2027-01-01T20:44:16+00:00",
         "map_missing": false,
@@ -30901,7 +30038,7 @@
       "-54|-126": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-26T19:13:05+00:00",
         "map_missing": false,
@@ -30920,7 +30057,7 @@
       "-54|-48": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "БАБС большой",
         "created_at": "2026-12-26T19:13:49+00:00",
         "map_missing": false,
@@ -30939,7 +30076,7 @@
       "-55|-127": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T23:30:07+00:00",
         "map_missing": false,
@@ -30958,7 +30095,7 @@
       "-55|-128": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Аппийка",
         "created_at": "2026-12-26T19:13:22+00:00",
         "map_missing": false,
@@ -30977,7 +30114,7 @@
       "-71|-37": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-28T17:33:46+00:00",
         "map_missing": false,
@@ -30996,7 +30133,7 @@
       "-74|-68": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T19:18:06+00:00",
         "map_missing": false,
@@ -31015,7 +30152,7 @@
       "-74|-69": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-07T19:18:26+00:00",
         "map_missing": false,
@@ -31034,7 +30171,7 @@
       "-81|-197": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-26T19:46:57+00:00",
         "map_missing": false,
@@ -31053,7 +30190,7 @@
       "-81|-85": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Оффка",
         "created_at": "2026-12-07T22:55:16+00:00",
         "map_missing": false,
@@ -31072,7 +30209,7 @@
       "-85|-31": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица + офф",
         "created_at": "2026-12-07T19:39:30+00:00",
         "map_missing": false,
@@ -31091,7 +30228,7 @@
       "-89|-81": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица",
         "created_at": "2026-12-07T19:43:13+00:00",
         "map_missing": false,
@@ -31110,7 +30247,7 @@
       "-97|-58": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Столица + офф",
         "created_at": "2026-12-28T17:30:37+00:00",
         "map_missing": false,
@@ -31129,7 +30266,7 @@
       "59|-76": {
         "alliance": "RK-H",
         "alliance_id": 10,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Стол+мельня",
         "created_at": "2027-01-01T07:22:37+00:00",
         "map_missing": false,
@@ -31148,7 +30285,7 @@
       "6|-102": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Мельня",
         "created_at": "2027-01-01T07:20:51+00:00",
         "map_missing": false,
@@ -31167,7 +30304,7 @@
       "7|-102": {
         "alliance": "MIST",
         "alliance_id": 3,
-        "alliance_snapshot": "map_2027-01-01.sql",
+        "alliance_snapshot": "map_2027-01-02.sql",
         "comment": "Стол + аппийка",
         "created_at": "2027-01-01T07:21:16+00:00",
         "map_missing": false,
@@ -31187,10 +30324,11 @@
     "data/alliance_ops/states.json": {
       "1226011388": {
         "data": {
-          "key": "1226011388"
+          "key": "1226011388",
+          "tribe_id": 2
         },
-        "step": "arena",
-        "updated_at": "2027-01-01T08:50:52+00:00"
+        "step": "army",
+        "updated_at": "2027-01-02T05:41:47+00:00"
       },
       "6962496754": {
         "data": {},
@@ -32895,7 +32033,7 @@
               ]
             }
           },
-          "last_pin": 1798866707.9582782,
+          "last_pin": 1798870339.8266895,
           "obsolete_message_ids": [
             117830,
             120173
