@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created_at": "2027-01-02T09:13:02.924761+00:00",
+  "created_at": "2027-01-02T10:13:07.622291+00:00",
   "documents": {
     "data/defence/players.json": {
       "1276571063": {
@@ -12131,7 +12131,7 @@
       "1420483474_aced209f": {
         "alliance": "Сокол",
         "alliance_id": 8,
-        "arena": 12,
+        "arena": 14,
         "army": {
           "troops": {
             "Императорская конница": 4600,
@@ -12854,16 +12854,16 @@
         "army": {
           "troops": {
             "Вождь": 0,
-            "Дубинщик": 20000,
+            "Дубинщик": 30000,
             "Катапульта": 1100,
             "Копейщик": 0,
             "Паладин": 0,
-            "Скаут": 60,
+            "Скаут": 0,
             "Стенобитное орудие": 1200,
-            "Тевтонская конница": 4500,
+            "Тевтонская конница": 5300,
             "Топорщик": 266
           },
-          "updated_at": "2026-12-30T07:01:33+00:00"
+          "updated_at": "2027-01-02T09:33:24+00:00"
         },
         "player": "Dinos",
         "player_id": 452,
@@ -13742,7 +13742,7 @@
             "waves": 2
           },
           "120": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13764,7 +13764,7 @@
             "waves": 2
           },
           "121": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13786,7 +13786,7 @@
             "waves": 2
           },
           "122": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13814,7 +13814,7 @@
             "waves": 4
           },
           "123": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13842,7 +13842,7 @@
             "waves": 4
           },
           "124": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13864,7 +13864,7 @@
             "waves": 2
           },
           "125": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13886,7 +13886,7 @@
             "waves": 2
           },
           "126": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13908,7 +13908,7 @@
             "waves": 2
           },
           "127": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13930,7 +13930,7 @@
             "waves": 2
           },
           "128": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -13958,7 +13958,7 @@
             "waves": 4
           },
           "129": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14008,7 +14008,7 @@
             "waves": 2
           },
           "130": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14030,7 +14030,7 @@
             "waves": 2
           },
           "131": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14058,7 +14058,7 @@
             "waves": 4
           },
           "132": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14086,7 +14086,7 @@
             "waves": 4
           },
           "133": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14108,7 +14108,7 @@
             "waves": 2
           },
           "134": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14130,7 +14130,7 @@
             "waves": 2
           },
           "135": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14152,7 +14152,7 @@
             "waves": 2
           },
           "136": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14174,7 +14174,7 @@
             "waves": 2
           },
           "137": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14196,7 +14196,7 @@
             "waves": 2
           },
           "138": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14224,7 +14224,7 @@
             "waves": 4
           },
           "139": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14274,7 +14274,7 @@
             "waves": 4
           },
           "140": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14302,7 +14302,7 @@
             "waves": 4
           },
           "141": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14324,7 +14324,7 @@
             "waves": 2
           },
           "142": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14352,7 +14352,7 @@
             "waves": 4
           },
           "143": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14374,7 +14374,7 @@
             "waves": 2
           },
           "144": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14396,7 +14396,7 @@
             "waves": 2
           },
           "145": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14418,7 +14418,7 @@
             "waves": 2
           },
           "146": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14446,7 +14446,7 @@
             "waves": 4
           },
           "147": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14468,7 +14468,7 @@
             "waves": 2
           },
           "148": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14490,7 +14490,7 @@
             "waves": 2
           },
           "149": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14546,7 +14546,7 @@
             "waves": 4
           },
           "150": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14574,7 +14574,7 @@
             "waves": 4
           },
           "151": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14602,7 +14602,7 @@
             "waves": 4
           },
           "152": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14630,7 +14630,7 @@
             "waves": 4
           },
           "153": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -14652,7 +14652,7 @@
             "waves": 2
           },
           "154": {
-            "arena": 12,
+            "arena": 14,
             "arrival": "03.01.2027 07:55:00",
             "arrival_iso": "2027-01-03T07:55:00+00:00",
             "comment": "",
@@ -15030,6 +15030,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -3,
+            "reminder_sent_for": "2027-01-02T10:17:57+00:00",
             "speed": 3,
             "target_key": "-167|-102",
             "wave_plan": [
@@ -15052,6 +15053,7 @@
             "offer_id": "304355451",
             "offer_player": "deversant",
             "offset": -3,
+            "reminder_sent_for": "2027-01-02T10:14:57+00:00",
             "speed": 3,
             "target_key": "-167|-103",
             "wave_plan": [
@@ -15988,6 +15990,7 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:15:56+00:00",
             "reminder_sent_for": "2027-01-02T09:15:56+00:00",
             "speed": 3,
             "target_key": "-122|-50",
@@ -16507,6 +16510,8 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T10:02:18+00:00",
+            "reminder_sent_for": "2027-01-02T10:02:18+00:00",
             "speed": 3,
             "target_key": "-47|-98",
             "wave_plan": [
@@ -16535,6 +16540,8 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:56:53+00:00",
+            "reminder_sent_for": "2027-01-02T09:56:53+00:00",
             "speed": 3,
             "target_key": "-47|-99",
             "wave_plan": [
@@ -16679,6 +16686,8 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T10:05:31+00:00",
+            "reminder_sent_for": "2027-01-02T10:05:31+00:00",
             "speed": 3,
             "target_key": "-81|-197",
             "wave_plan": [
@@ -16701,6 +16710,8 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:32:00+00:00",
+            "reminder_sent_for": "2027-01-02T09:32:00+00:00",
             "speed": 3,
             "target_key": "-81|-85",
             "wave_plan": [
@@ -16773,6 +16784,8 @@
             "offer_id": "317595036",
             "offer_player": "RyLeZ",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:23:10+00:00",
+            "reminder_sent_for": "2027-01-02T09:23:10+00:00",
             "speed": 3,
             "target_key": "-89|-81",
             "wave_plan": [
@@ -16907,6 +16920,7 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_sent_for": "2027-01-02T10:14:26+00:00",
             "speed": 3,
             "target_key": "-104|-166",
             "wave_plan": [
@@ -17101,6 +17115,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2027-01-02T09:54:08+00:00",
+            "reminder_sent_for": "2027-01-02T09:54:08+00:00",
+            "sent_at": "2027-01-02T09:54:50+00:00",
             "speed": 3,
             "target_key": "-163|-92",
             "wave_plan": [
@@ -17129,6 +17146,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2027-01-02T09:57:29+00:00",
+            "reminder_sent_for": "2027-01-02T09:57:29+00:00",
+            "sent_at": "2027-01-02T09:57:52+00:00",
             "speed": 3,
             "target_key": "-164|-92",
             "wave_plan": [
@@ -17151,6 +17171,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2027-01-02T09:41:54+00:00",
+            "reminder_sent_for": "2027-01-02T09:41:54+00:00",
+            "sent_at": "2027-01-02T09:42:32+00:00",
             "speed": 3,
             "target_key": "-167|-102",
             "wave_plan": [
@@ -17173,6 +17196,9 @@
             "offer_id": "320784442_63a49f19",
             "offer_player": "Котята",
             "offset": 0,
+            "reminder_minute_sent_for": "2027-01-02T09:39:17+00:00",
+            "reminder_sent_for": "2027-01-02T09:39:17+00:00",
+            "sent_at": "2027-01-02T09:39:38+00:00",
             "speed": 3,
             "target_key": "-167|-103",
             "wave_plan": [
@@ -18809,6 +18835,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:28:59+00:00",
+            "reminder_sent_for": "2027-01-02T09:28:59+00:00",
+            "sent_at": "2027-01-02T09:30:03+00:00",
             "speed": 3,
             "target_key": "-53|-127",
             "wave_plan": [
@@ -18831,6 +18860,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:28:58+00:00",
+            "reminder_sent_for": "2027-01-02T09:28:58+00:00",
+            "sent_at": "2027-01-02T09:29:53+00:00",
             "speed": 3,
             "target_key": "-54|-126",
             "wave_plan": [
@@ -18903,6 +18935,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:22:49+00:00",
+            "reminder_sent_for": "2027-01-02T09:22:49+00:00",
+            "sent_at": "2027-01-02T09:27:58+00:00",
             "speed": 3,
             "target_key": "-55|-127",
             "wave_plan": [
@@ -18925,6 +18960,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:19:45+00:00",
+            "reminder_sent_for": "2027-01-02T09:19:45+00:00",
+            "sent_at": "2027-01-02T09:27:51+00:00",
             "speed": 3,
             "target_key": "-55|-128",
             "wave_plan": [
@@ -19019,6 +19057,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:48:54+00:00",
+            "reminder_sent_for": "2027-01-02T09:48:54+00:00",
+            "sent_at": "2027-01-02T09:49:31+00:00",
             "speed": 3,
             "target_key": "-81|-85",
             "wave_plan": [
@@ -19069,6 +19110,9 @@
             "offer_id": "5019114411",
             "offer_player": "Gross",
             "offset": 1,
+            "reminder_minute_sent_for": "2027-01-02T09:54:30+00:00",
+            "reminder_sent_for": "2027-01-02T09:54:30+00:00",
+            "sent_at": "2027-01-02T09:55:07+00:00",
             "speed": 3,
             "target_key": "-89|-81",
             "wave_plan": [
@@ -19275,6 +19319,8 @@
             "offer_id": "5381927232",
             "offer_player": "WhoAmI",
             "offset": -1,
+            "reminder_minute_sent_for": "2027-01-02T10:08:16+00:00",
+            "reminder_sent_for": "2027-01-02T10:08:16+00:00",
             "speed": 3,
             "target_key": "-130|-44",
             "wave_plan": [
@@ -19353,6 +19399,7 @@
             "offer_id": "5381927232",
             "offer_player": "WhoAmI",
             "offset": -1,
+            "reminder_sent_for": "2027-01-02T10:15:53+00:00",
             "speed": 3,
             "target_key": "-138|-29",
             "wave_plan": [
@@ -21145,6 +21192,8 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T10:03:38+00:00",
+            "reminder_sent_for": "2027-01-02T10:03:38+00:00",
             "speed": 3,
             "target_key": "-89|-81",
             "wave_plan": [
@@ -21173,6 +21222,8 @@
             "offer_id": "5846903291",
             "offer_player": "BlackSky",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T10:07:41+00:00",
+            "reminder_sent_for": "2027-01-02T10:07:41+00:00",
             "speed": 3,
             "target_key": "-97|-58",
             "wave_plan": [
@@ -24131,6 +24182,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2027-01-02T09:22:03+00:00",
+            "reminder_sent_for": "2027-01-02T09:22:03+00:00",
             "speed": 3,
             "target_key": "-104|-166",
             "wave_plan": [
@@ -24297,6 +24350,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2027-01-02T09:32:19+00:00",
+            "reminder_sent_for": "2027-01-02T09:32:19+00:00",
             "speed": 3,
             "target_key": "-163|-92",
             "wave_plan": [
@@ -24325,6 +24380,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2027-01-02T09:35:46+00:00",
+            "reminder_sent_for": "2027-01-02T09:35:46+00:00",
             "speed": 3,
             "target_key": "-164|-92",
             "wave_plan": [
@@ -24347,6 +24404,8 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2027-01-02T09:18:43+00:00",
+            "reminder_sent_for": "2027-01-02T09:18:43+00:00",
             "speed": 3,
             "target_key": "-167|-102",
             "wave_plan": [
@@ -24369,6 +24428,7 @@
             "offer_id": "993572860",
             "offer_player": "Frontman",
             "offset": -1,
+            "reminder_minute_sent_for": "2027-01-02T09:15:55+00:00",
             "reminder_sent_for": "2027-01-02T09:15:55+00:00",
             "speed": 3,
             "target_key": "-167|-103",
@@ -25208,6 +25268,8 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T10:09:28+00:00",
+            "reminder_sent_for": "2027-01-02T10:09:28+00:00",
             "speed": 3,
             "target_key": "-120|-23",
             "wave_plan": [
@@ -25230,6 +25292,9 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T09:40:19+00:00",
+            "reminder_sent_for": "2027-01-02T09:40:19+00:00",
+            "sent_at": "2027-01-02T09:40:53+00:00",
             "speed": 3,
             "target_key": "-122|-50",
             "wave_plan": [
@@ -25920,6 +25985,9 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T09:59:31+00:00",
+            "reminder_sent_for": "2027-01-02T09:59:31+00:00",
+            "sent_at": "2027-01-02T10:00:39+00:00",
             "speed": 3,
             "target_key": "-53|-127",
             "wave_plan": [
@@ -25942,6 +26010,8 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T09:59:46+00:00",
+            "reminder_sent_for": "2027-01-02T09:59:46+00:00",
             "speed": 3,
             "target_key": "-54|-126",
             "wave_plan": [
@@ -25998,6 +26068,9 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T09:52:42+00:00",
+            "reminder_sent_for": "2027-01-02T09:52:42+00:00",
+            "sent_at": "2027-01-02T09:53:55+00:00",
             "speed": 3,
             "target_key": "-55|-127",
             "wave_plan": [
@@ -26020,6 +26093,9 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T09:49:03+00:00",
+            "reminder_sent_for": "2027-01-02T09:49:03+00:00",
+            "sent_at": "2027-01-02T09:51:33+00:00",
             "speed": 3,
             "target_key": "-55|-128",
             "wave_plan": [
@@ -26170,6 +26246,8 @@
             "offer_id": "5225395817",
             "offer_player": "Legion24ru",
             "offset": -2,
+            "reminder_minute_sent_for": "2027-01-02T10:03:58+00:00",
+            "reminder_sent_for": "2027-01-02T10:03:58+00:00",
             "speed": 3,
             "target_key": "-89|-81",
             "wave_plan": [
@@ -26576,6 +26654,7 @@
             "offer_id": "1279902812",
             "offer_player": "ZL21",
             "offset": 0,
+            "reminder_sent_for": "2027-01-02T10:17:13+00:00",
             "speed": 3,
             "target_key": "-167|-103",
             "wave_plan": [
@@ -27008,7 +27087,7 @@
             "y": 50
           },
           "1420483474_aced209f": {
-            "arena": 12,
+            "arena": 14,
             "army_snapshot": {
               "troops": {
                 "Императорская конница": 4600,
@@ -27333,7 +27412,6 @@
         },
         "published_at": "2027-01-01T23:10:22+00:00",
         "ready": {
-          "1420483474": "2027-01-02T09:08:03+00:00",
           "304355451": "2027-01-02T08:49:42+00:00",
           "5019114411": "2027-01-02T02:59:14+00:00",
           "5225395817": "2027-01-02T04:24:22+00:00",
@@ -30775,7 +30853,7 @@
               ]
             }
           },
-          "last_pin": 1798881166.497033,
+          "last_pin": 1798884729.757063,
           "obsolete_message_ids": [
             117830,
             120173
